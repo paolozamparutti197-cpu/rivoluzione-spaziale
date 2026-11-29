@@ -168,6 +168,19 @@ NAV_UTILITY_SECTIONS = [
 # breaking=True + company: mostra anche come Breaking news sulla pagina compagnia (mai in home).
 SITE_NEWS = [
     {
+        "date": "2026-11-29",
+        "date_label": "29 novembre 2026",
+        "tag": "SpaceX · Stazione Spaziale",
+        "title": "Falcon 9 lancia Cygnus XL verso la ISS: NG-25 porta cinque tonnellate e un pezzo di Torino",
+        "summary": "Oggi alle 16:47 ora italiana è previsto il decollo da Cape Canaveral della missione NG-25: la Cygnus XL di Northrop Grumman, con il modulo pressurizzato costruito a Torino da Thales Alenia Space, porta circa 5.000 kg di rifornimenti ed esperimenti alla Stazione. Booster B1096 al nono volo con rientro a Landing Zone 40, arrivo martedì 1 dicembre. Nella notte il Falcon 9 di USSF-380 da Vandenberg.",
+        "href": "../documenti%20per%20sito/spacex_ng25_cygnus_xl_iss.html",
+        "image": "../documenti%20per%20sito/assets_ng25_cygnus_xl/ng24-falcon9-lancio-slc40.jpg",
+        "image_alt": "Un Falcon 9 con la Cygnus XL della missione NG-24 decolla dal complesso SLC-40 di Cape Canaveral nell’aprile 2026",
+        "badge": "Breaking",
+        "breaking": True,
+        "company": "spacex",
+    },
+    {
         "date": "2026-11-27",
         "date_label": "27 novembre 2026",
         "tag": "SpaceX · Azionisti",
@@ -176,8 +189,8 @@ SITE_NEWS = [
         "href": "../documenti%20per%20sito/spacex_due_azioni_bambini_trump_accounts.html",
         "image": "../documenti%20per%20sito/assets_due_azioni_bambini/trump-accounts-studio-ovale.jpg",
         "image_alt": "Bambini e famiglie nello Studio Ovale durante l’annuncio sui Trump Accounts del 7 ottobre 2026",
-        "badge": "Breaking",
-        "breaking": True,
+        "badge": "Dossier archiviato",
+        "breaking": False,
         "company": "spacex",
     },
     {
