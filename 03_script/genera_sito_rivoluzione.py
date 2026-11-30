@@ -168,6 +168,19 @@ NAV_UTILITY_SECTIONS = [
 # breaking=True + company: mostra anche come Breaking news sulla pagina compagnia (mai in home).
 SITE_NEWS = [
     {
+        "date": "2026-11-30",
+        "date_label": "30 novembre 2026",
+        "tag": "SpaceX · Starlink",
+        "title": "Starlink e l’Iran: SpaceX e Pentagono smentiscono il Washington Post, il Congresso vuole risposte",
+        "summary": "Il Washington Post scrive che l’Iran avrebbe usato Starlink per coordinare le truppe e guidare droni contro le basi americane. SpaceX risponde che non è mai successo e chiede rettifica e scuse, il Pentagono nega l’esistenza del rapporto riservato citato, Trump non lo esclude. Il democratico Jim Himes, prossimo presidente della commissione Intelligence, annuncia domande a SpaceX.",
+        "href": "../documenti%20per%20sito/spacex_starlink_iran_washington_post.html",
+        "image": "../documenti%20per%20sito/assets_starlink_iran/starlink-terminale-militare.jpg",
+        "image_alt": "Militari statunitensi della Task Force 61/2 collegano un terminale Starlink durante un’esercitazione nel settembre 2023",
+        "badge": "Breaking",
+        "breaking": True,
+        "company": "spacex",
+    },
+    {
         "date": "2026-11-29",
         "date_label": "29 novembre 2026",
         "tag": "SpaceX · Stazione Spaziale",
@@ -176,8 +189,8 @@ SITE_NEWS = [
         "href": "../documenti%20per%20sito/spacex_ng25_cygnus_xl_iss.html",
         "image": "../documenti%20per%20sito/assets_ng25_cygnus_xl/ng24-falcon9-lancio-slc40.jpg",
         "image_alt": "Un Falcon 9 con la Cygnus XL della missione NG-24 decolla dal complesso SLC-40 di Cape Canaveral nell’aprile 2026",
-        "badge": "Breaking",
-        "breaking": True,
+        "badge": "Dossier archiviato",
+        "breaking": False,
         "company": "spacex",
     },
     {
