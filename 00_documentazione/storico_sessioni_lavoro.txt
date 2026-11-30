@@ -709,3 +709,33 @@ Punti aperti:
 - Dopo il publish il PC e' andato offline: la voce in storico_sessioni_lavoro.txt e il commit mirato
   sono rimasti in sospeso e vengono chiusi il 30/11, con HEAD nel frattempo avanzato a 47e91b5
   (Breaking Starlink Iran; archivia NG-25 Cygnus XL).
+
+30/11/2026 - Bot C: giro di recupero. SX-0728 Cygnus CRS-2 NG-25 (29/11 15:47:23 UTC, B1096-9, LZ-40)
+  e SX-0729 USSF-380 (30/11 04:22:05 UTC, B1082-27, OCISLY). Workbook 729/723 -> sito 728/723.
+- Prima della corsa: chiusa la voce 29/11 rimasta in sospeso (PC offline dopo 3d296e2). Fetch + allineamento
+  a 47e91b5 (Breaking Starlink Iran; archivia NG-25), backup 02_backup\storico_sessioni_lavoro_20261130_091850.txt,
+  commit mirato 42fc5a6 e push ff su main e gh-pages.
+- Stash non toccati: stash@{0} (codex-electron-update-local-breadcrumb), stash@{1} (pipeline 22/11),
+  stash@{2} (Codex, breadcrumb Flight 15).
+- All'avvio della sequenza 30/11: fetch exit 0, HEAD gia allineato a origin/main e origin/gh-pages = 42fc5a6.
+  AHEAD=0, BEHIND=0.
+- Workbook confermato: dashboard 729/723, 729 lanci principali, 723 successi. Excel riga 757 = nr 728
+  Cygnus CRS-2 NG-25 29/11 15:47:23; riga 758 = nr 729 USSF-380 30/11 04:22:05. Amos-6 presente (L1186).
+  lanci_spacex.html di B: mtime 2026-11-30 09:17:25; countdown_1 NG-25 Launch Successful 15:47:23Z,
+  countdown_2 USSF-380 Launch Successful 04:22:05Z, countdown_3 NROL-132 02/12 20:30Z.
+- Nessuna revisione nuova in 00_documentazione. Backup in 02_backup\pre_generazione_20261130.
+  genera_sito_rivoluzione.py exit 0; aggiorna_lanci_spacex_sito.py exit 0 (fonte 20 lanci, 2 T-0 / 18 NET;
+  primo NROL-132 NET 2/12 20:30 UTC, poi CHORUS 4/12 12:55 UTC; agenda +0/-3/0). Conteggio sito 728/723,
+  checks match true. 4 controlli README exit 0 (verifica_archivio: 742 schede, 741 decolli).
+- Controllo pre- e post-publish: restyling rimasto (spacex-restyle.css invariato, sx-hero, sx-dash, sx-status).
+  Breaking corrente (Starlink Iran, 47e91b5) invariata. css non sporco.
+- NG-25 e USSF-380 assenti da spacex.html e lanci-imminenti.html tra i prossimi lanci (0 occorrenze).
+  In storico-lanci e archivio risultano come lanci effettuati; ultimo SX-0729 USSF-380 30/11, successo.
+- Publish 39efee1 (765 file, create SX-0728.html e SX-0729.html) exit 0 su main e gh-pages (solo ff).
+  Push 42fc5a6..39efee1. Pages non ha confermato tutti i file entro 10 minuti (come di consueto).
+  Verifica manuale delle pagine chiave.
+- Verifica online anti-cache: SX-0728.html (Cygnus CRS-2 NG-25, 2026-11-29, 15:47:23, B1096) e
+  SX-0729.html (USSF-380, 2026-11-30, 04:22:05, B1082) HTTP 200; storico 728/723, ultimo USSF-380 SX-0729;
+  elenco con SX-0728 e SX-0729 in testa; spacex.html 728, restyle presente, spacex-restyle.css HTTP 200;
+  breaking Starlink Iran invariata. NG-25 e USSF-380 occ=0 in home e lanci-imminenti. Prima card e sx-next:
+  NROL-132 2026-12-02T20:30:00Z (21:30 Roma).
