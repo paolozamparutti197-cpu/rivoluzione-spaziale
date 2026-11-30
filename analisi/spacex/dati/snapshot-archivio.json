@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "imported": "2026-11-29",
-  "coverageEnd": "2026-11-24",
+  "imported": "2026-11-30",
+  "coverageEnd": "2026-11-30",
   "wikipedia": {
     "date": "2026-10-10",
     "principalLaunches": 713,
@@ -19,7 +19,7 @@
   "sources": [
     {
       "file": "01_workbook/lanci_spacex.xlsx",
-      "sha256": "7ae000172909ee4887214b70411421da277bfbadac8a2194713832e0492e6558"
+      "sha256": "d7f17a0220d0180ffe65387fc83eef05ef58ae8e53ecc858e3ff55864292b107"
     },
     {
       "file": "01_workbook/sviluppo_starship.xlsx",
@@ -31,12 +31,12 @@
     },
     {
       "file": "sezioni/storico-lanci.html",
-      "sha256": "ef1ee60de15dc63768aebf909d12a2c54501a9ae9411dccce423851e93a1f206"
+      "sha256": "9052c248dbe745c4a1f9b712e0cf37abbc8d901654e0284a59fe9e33ec2a241b"
     }
   ],
   "coverage": {
-    "principal": 727,
-    "principalLaunches": 726,
+    "principal": 729,
+    "principalLaunches": 728,
     "prelaunchEvents": 1,
     "starshipOverlap": 1,
     "additional": 28,
@@ -70472,6 +70472,140 @@
           "sourceRow": 756,
           "recovery": {
             "id": "SX-0727:booster:recupero",
+            "attempt": 1,
+            "landed": 1,
+            "physical": null,
+            "mode": "OCISLY",
+            "notes": "Flag di atterraggio del registro. Recupero fisico e sopravvivenza durante il trasporto non documentati separatamente."
+          }
+        }
+      ]
+    },
+    {
+      "id": "SX-0728",
+      "name": "Cygnus CRS-2 NG-25",
+      "date": "2026-11-29",
+      "family": "Falcon 9",
+      "launcher": "Falcon 9 bl 5",
+      "scope": "falcon",
+      "originalPhase": "Storico",
+      "class": "Cargo",
+      "pad": "SLC-40",
+      "padId": "PAD-SLC40",
+      "orbit": "LEO",
+      "source": "lanci_spacex.xlsx · elenco · riga 757",
+      "sourceRow": 757,
+      "references": [
+        "https://www.youtube.com/watch?v=p60kliiJUTs",
+        "https://ll.thespacedevs.com/2.3.0/launches/d74afbc7-0de5-491c-be05-4e9c31f736ac/"
+      ],
+      "sourceNote": "https://www.youtube.com/watch?v=p60kliiJUTs ; https://ll.thespacedevs.com/2.3.0/launches/d74afbc7-0de5-491c-be05-4e9c31f736ac/",
+      "video": "https://www.youtube.com/watch?v=p60kliiJUTs",
+      "notes": "Cargo Cygnus NG-25 (S.S. James \"Jim\" A. Lovell) di Northrop Grumman per la ISS (NASA, CRS-2). Booster B1096 al 9° volo, atterrato a LZ-40 (Cape Canaveral). Successo confermato da Launch Library 2 (Launch Successful).",
+      "issues": [
+        "Esito del carico non documentato separatamente."
+      ],
+      "programFlight": null,
+      "attempt": {
+        "id": "SX-0728:decollo",
+        "missionId": "SX-0728",
+        "status": "decollato",
+        "ordinal": null,
+        "cancelledAttempts": null
+      },
+      "launch": {
+        "id": "SX-0728:lancio",
+        "missionId": "SX-0728",
+        "attemptId": "SX-0728:decollo",
+        "outcome": "successo",
+        "timeUTC": "15:47:23"
+      },
+      "payload": {
+        "outcome": null,
+        "count": null,
+        "description": "Cygnus CRS-2 NG-25",
+        "source": "lanci_spacex.xlsx · elenco · riga 757"
+      },
+      "flights": [
+        {
+          "id": "SX-0728:booster",
+          "launchId": "SX-0728:lancio",
+          "role": "booster",
+          "serial": "B1096",
+          "serialOriginal": "B1096",
+          "ordinal": 9,
+          "ordinalOriginal": 9,
+          "source": "lanci_spacex.xlsx · elenco · riga 757",
+          "sourceRow": 757,
+          "recovery": {
+            "id": "SX-0728:booster:recupero",
+            "attempt": 1,
+            "landed": 1,
+            "physical": null,
+            "mode": "LZ-40",
+            "notes": "Flag di atterraggio del registro. Recupero fisico e sopravvivenza durante il trasporto non documentati separatamente."
+          }
+        }
+      ]
+    },
+    {
+      "id": "SX-0729",
+      "name": "USSF-380",
+      "date": "2026-11-30",
+      "family": "Falcon 9",
+      "launcher": "Falcon 9 bl 5",
+      "scope": "falcon",
+      "originalPhase": "Storico",
+      "class": "Commerciale/Istituzionale",
+      "pad": "SLC-4E",
+      "padId": "PAD-SLC4E",
+      "orbit": "LEO",
+      "source": "lanci_spacex.xlsx · elenco · riga 758",
+      "sourceRow": 758,
+      "references": [
+        "https://www.youtube.com/watch?v=6l2g2CgK1nM",
+        "https://ll.thespacedevs.com/2.3.0/launches/b0d27def-0a88-44c3-a947-1fd5b8503e2c/"
+      ],
+      "sourceNote": "https://www.youtube.com/watch?v=6l2g2CgK1nM ; https://ll.thespacedevs.com/2.3.0/launches/b0d27def-0a88-44c3-a947-1fd5b8503e2c/",
+      "video": "https://www.youtube.com/watch?v=6l2g2CgK1nM",
+      "notes": "Missione classificata della US Space Force (probabili satelliti Starshield, orbita bassa). Booster B1082 al 27° volo, atterrato su OCISLY. Successo confermato da Launch Library 2 (Launch Successful).",
+      "issues": [
+        "Esito del carico non documentato separatamente."
+      ],
+      "programFlight": null,
+      "attempt": {
+        "id": "SX-0729:decollo",
+        "missionId": "SX-0729",
+        "status": "decollato",
+        "ordinal": null,
+        "cancelledAttempts": null
+      },
+      "launch": {
+        "id": "SX-0729:lancio",
+        "missionId": "SX-0729",
+        "attemptId": "SX-0729:decollo",
+        "outcome": "successo",
+        "timeUTC": "04:22:05"
+      },
+      "payload": {
+        "outcome": null,
+        "count": null,
+        "description": "USSF-380",
+        "source": "lanci_spacex.xlsx · elenco · riga 758"
+      },
+      "flights": [
+        {
+          "id": "SX-0729:booster",
+          "launchId": "SX-0729:lancio",
+          "role": "booster",
+          "serial": "B1082",
+          "serialOriginal": "B1082",
+          "ordinal": 27,
+          "ordinalOriginal": 27,
+          "source": "lanci_spacex.xlsx · elenco · riga 758",
+          "sourceRow": 758,
+          "recovery": {
+            "id": "SX-0729:booster:recupero",
             "attempt": 1,
             "landed": 1,
             "physical": null,
