@@ -683,3 +683,29 @@ Punti aperti:
 - Verifica online anti-cache: SX-0726.html e SX-0727.html HTTP 200; storico 726/721, ultimo USSF-266 24/11 SX-0727;
   spacex.html 726, restyle presente, spacex-restyle.css HTTP 200; USSF-266 occ=0 in home e lanci-imminenti.
   Prima card e sx-next: USSF-380 2026-11-29T04:39:00Z (05:39 Roma).
+
+29/11/2026 - Bot C: giro manuale chiesto da Paolo. Nessun lancio nuovo nel workbook (resta 727/721 -> sito 726/721).
+  Aggiornamento NET: USSF-380 rinviato da 29/11 04:39Z a 30/11 02:26Z (03:26 ora di Roma).
+- Stash non toccati: stash@{0} (codex-electron-update-local-breadcrumb), stash@{1} (pipeline 22/11),
+  stash@{2} (Codex, breadcrumb Flight 15).
+- All'avvio: fetch exit 0, HEAD gia allineato a origin/main e origin/gh-pages = b2fb0f3
+  (Breaking NG-25: Falcon 9 lancia Cygnus XL verso la ISS...). AHEAD=0, BEHIND=0.
+- Workbook confermato 727/721, ultimo SX-0727 USSF-266 24/11 16:08:59, B1081-29, successo.
+  lanci_spacex.html di B: mtime 2026-11-29 09:52:46; primi Cygnus CRS-2 NG-25 29/11 15:47:23Z
+  e USSF-380 30/11 02:26:00Z.
+- Nessuna revisione nuova in 00_documentazione. Amos-6 presente. Backup in 02_backup\pre_generazione_20261129.
+  genera_sito_rivoluzione.py exit 0; aggiorna_lanci_spacex_sito.py exit 0 (fonte 23 lanci, 4 T-0 / 19 NET;
+  primo Cygnus NG-25 15:47 UTC, poi USSF-380 02:26 UTC; agenda +0/-0/3). 4 controlli README exit 0.
+- Controllo pre-publish: restyling rimasto (spacex-restyle.css invariato, sx-hero, sx-dash, sx-status).
+  Breaking corrente (NG-25 Cygnus XL) invariata. css non sporco.
+- USSF-380 non risulta lanciato: assente da storico-lanci e da archivio/spacex. Compare come prossimo T-0
+  (status 'Pronto al lancio', NET 2026-11-30T02:26:00Z) in spacex.html, lanci-imminenti.html e nel manifesto.
+- Publish 3d296e2 (300 file) exit 0 su main e gh-pages (solo ff). Push riuscito; Pages non ha confermato tutti i file
+  entro 10 minuti (come di consueto). Verifica manuale delle pagine chiave.
+- Verifica online anti-cache: storico 726/721, ultimo USSF-266 24/11 SX-0727; archivio elenco senza USSF-380
+  (ultimo SX-0727); spacex.html 726, restyle presente, spacex-restyle.css HTTP 200; breaking NG-25 invariata.
+  Prima card e sx-next: Cygnus CRS-2 NG-25 2026-11-29T15:47:23Z (16:47 Roma). Seconda card: USSF-380
+  2026-11-30T02:26:00Z (03:26 Roma). Nessun 2026-11-29T04:39:00Z rimasto. Nessuna timeline dedicata in errore.
+- Dopo il publish il PC e' andato offline: la voce in storico_sessioni_lavoro.txt e il commit mirato
+  sono rimasti in sospeso e vengono chiusi il 30/11, con HEAD nel frattempo avanzato a 47e91b5
+  (Breaking Starlink Iran; archivia NG-25 Cygnus XL).
