@@ -168,6 +168,19 @@ NAV_UTILITY_SECTIONS = [
 # breaking=True + company: mostra anche come Breaking news sulla pagina compagnia (mai in home).
 SITE_NEWS = [
     {
+        "date": "2026-12-02",
+        "date_label": "2 dicembre 2026",
+        "tag": "SpaceX · Starmind",
+        "title": "NVIDIA porta Vera Rubin in orbita: Kyber Galaxy, il supercomputer progettato con SpaceX per i satelliti Starmind",
+        "summary": "Alla GTC di Washington NVIDIA presenta la piattaforma Space Computing e Kyber Galaxy, un sistema Vera Rubin NVL72 riprogettato con SpaceX per i centri dati orbitali: 72 GPU Rubin e 36 CPU Vera in un terzo di massa e volume, tolleranza alle radiazioni, alimentazione solare e radiatori nel vuoto. Disponibilità prevista nel 2027, a bordo dei satelliti Starmind lanciati da Starship.",
+        "href": "../documenti%20per%20sito/spacex_nvidia_kyber_galaxy_spazio.html",
+        "image": "../documenti%20per%20sito/assets_nvidia_kyber_galaxy/nvidia-space-computing-orbita.jpg",
+        "image_alt": "Illustrazione NVIDIA di un satellite per il calcolo orbitale sopra il Nord America illuminato di notte",
+        "badge": "Breaking",
+        "breaking": True,
+        "company": "spacex",
+    },
+    {
         "date": "2026-11-30",
         "date_label": "30 novembre 2026",
         "tag": "SpaceX · Starlink",
@@ -176,8 +189,8 @@ SITE_NEWS = [
         "href": "../documenti%20per%20sito/spacex_starlink_iran_washington_post.html",
         "image": "../documenti%20per%20sito/assets_starlink_iran/starlink-terminale-militare.jpg",
         "image_alt": "Militari statunitensi della Task Force 61/2 collegano un terminale Starlink durante un’esercitazione nel settembre 2023",
-        "badge": "Breaking",
-        "breaking": True,
+        "badge": "Dossier archiviato",
+        "breaking": False,
         "company": "spacex",
     },
     {
