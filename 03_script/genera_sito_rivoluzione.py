@@ -168,6 +168,19 @@ NAV_UTILITY_SECTIONS = [
 # breaking=True + company: mostra anche come Breaking news sulla pagina compagnia (mai in home).
 SITE_NEWS = [
     {
+        "date": "2026-12-03",
+        "date_label": "3 dicembre 2026",
+        "tag": "SpaceX · Starlink",
+        "title": "Starlink fa rientrare mille satelliti: nuova regola di sicurezza, contatto continuo con Terra",
+        "summary": "Il 1° dicembre Starlink alza i propri criteri di sicurezza: ogni satellite dovrà restare sempre in contatto con il suolo. Circa mille satelliti, quasi il nove per cento della flotta operativa, vengono comandati verso un rientro controllato, con evitamento delle collisioni attivo fino alla fine e rientri sopra l’oceano aperto in coordinamento con lo US Space Command.",
+        "href": "../documenti%20per%20sito/spacex_starlink_deorbit_mille_satelliti.html",
+        "image": "../documenti%20per%20sito/assets_starlink_deorbit/starlink-stack-orbita.jpg",
+        "image_alt": "Stack di satelliti Starlink in orbita poco prima del rilascio",
+        "badge": "Breaking",
+        "breaking": True,
+        "company": "spacex",
+    },
+    {
         "date": "2026-12-02",
         "date_label": "2 dicembre 2026",
         "tag": "SpaceX · Starmind",
@@ -176,8 +189,8 @@ SITE_NEWS = [
         "href": "../documenti%20per%20sito/spacex_nvidia_kyber_galaxy_spazio.html",
         "image": "../documenti%20per%20sito/assets_nvidia_kyber_galaxy/nvidia-space-computing-orbita.jpg",
         "image_alt": "Illustrazione NVIDIA di un satellite per il calcolo orbitale sopra il Nord America illuminato di notte",
-        "badge": "Breaking",
-        "breaking": True,
+        "badge": "Dossier archiviato",
+        "breaking": False,
         "company": "spacex",
     },
     {
