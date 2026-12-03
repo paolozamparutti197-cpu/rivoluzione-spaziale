@@ -739,3 +739,28 @@ Punti aperti:
   elenco con SX-0728 e SX-0729 in testa; spacex.html 728, restyle presente, spacex-restyle.css HTTP 200;
   breaking Starlink Iran invariata. NG-25 e USSF-380 occ=0 in home e lanci-imminenti. Prima card e sx-next:
   NROL-132 2026-12-02T20:30:00Z (21:30 Roma).
+
+03/12/2026 - Bot C: aggiornamento orari prossimi lanci e countdown INDICATIVO Starship Flight 16 (richiesta di Paolo 3/12 19:54,
+  piu' correzione card hero sx-next 20:06). Nessun lancio nuovo: workbook 729/723 -> sito 728/723.
+- Fetch + ff 4e85c95 -> 2e414ff (breaking NVIDIA Kyber Galaxy, poi Starlink deorbit), nessuna sovrapposizione.
+  Nessuna revisione nuova in 00_documentazione. Stash non toccati (stash@{0}, stash@{1} pipeline 22/11, stash@{2} Codex F15).
+- lanci_spacex.html di B: mtime 2026-12-03 19:58:02. Primi: CHORUS 4/12 12:55Z, NROL-132 4/12 20:02Z, OneWeb 21 6/12 15:54Z,
+  NROL-53 10/12 14:01Z, USSF-xxx TH-4 13/12 00:20Z (ora di Roma +1). Il sito era fermo a NROL-132 2/12 20:30Z.
+- Modifica codice (backup 02_backup\pre_flight16_20261203): 03_script/genera_sito_rivoluzione.py
+  + FLIGHT16_COUNTDOWN (start 2026-12-16T23:30:00Z = 17/12 00:30 Roma, end +1h, nota e fonti verificate il 3/12);
+  + flight16_pending(data) (nasconde il blocco quando Flight 16 risulta volato) e flight16_countdown(data, style);
+  + render_spacex: scheda sotto il Prossimo T-0 nell'hero (wrapper sx-hero-side), asset countdown-finestra anche per F16;
+  + render_launches_page: scheda dopo "Prossimo in agenda" e asset countdown-finestra.
+  Riusa css/countdown-finestra.css e js/countdown-finestra.js (invariati); spacex-restyle.css non toccato.
+  Il countdown non entra in agenda, manifesto, storico, elenco o conteggi.
+- Fonti nota F16: FAA CADENA 3/12 (NET 16/12, senza orari ne' sito); avviso Guardia Costiera USA area di rientro
+  16/12 22:17Z - 17/12 01:44Z (nome missione errato); NASASpaceflight 3/12 possibile slittamento a inizio 2027
+  (B23 e S43 in test, static fire non fatto); sito (Pad 2 Starbase) non confermato. Nessuna notizia del sito citava il 17/12.
+- genera_sito_rivoluzione.py exit 0; aggiorna_lanci_spacex_sito.py exit 0 (20 lanci, 5 T-0 / 15 NET; agenda +7/-7/2).
+  Il countdown F16 resta dopo entrambi gli script (il secondo rigenera le pagine). 4 controlli README exit 0.
+- Publish 7652937 (763 file, incluso genera_sito_rivoluzione.py) exit 0 su main e gh-pages (solo ff). Pages non ha
+  confermato tutti i file entro 10 minuti (come di consueto); verifica manuale.
+- Verifica online anti-cache: card hero sx-next CHORUS data-iso 2026-12-04T12:55:00Z "4 dicembre 2026, 13:55 CET";
+  liste spacex.html e lanci-imminenti: CHORUS, NROL-132 2026-12-04T20:02:00Z (21:02 Roma), OneWeb 21, NROL-53, TH-4;
+  nessun 2/12 rimasto. Countdown F16 presente in entrambe (data-start 2026-12-16T23:30:00Z, INDICATIVO, nota).
+  Storico 728/723; Flight 16 assente da storico, elenco e manifesto. Restyle presente, breaking Starlink deorbit invariata.
