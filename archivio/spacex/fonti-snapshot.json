@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-03",
   "sources": [
     {
       "file": "01_workbook/lanci_spacex.xlsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "sezioni/storico-lanci.html",
-      "sha256": "9052c248dbe745c4a1f9b712e0cf37abbc8d901654e0284a59fe9e33ec2a241b"
+      "sha256": "bc15c63ff2eeddcdf101c49e3b387a8088ba746f4e78b7dd6ec82e93456e8c31"
     }
   ],
   "launches": [

@@ -27,6 +27,25 @@ FLIGHT15_WINDOW = {
     "source": "https://www.spacex.com/launches/starship-flight-15",
     "checked": "2026-11-08",
 }
+# Starship Flight 16: orario INDICATIVO, non annunciato da SpaceX. Il countdown e
+# separato dai lanci Falcon: non entra in agenda, manifesto, storico o conteggi.
+# Per rinvii cambiare "start" (UTC) e "checked"; "end" chiude il timer un'ora dopo.
+FLIGHT16_COUNTDOWN = {
+    "start": "2026-12-16T23:30:00Z",
+    "end": "2026-12-17T00:30:00Z",
+    "checked": "2026-12-03",
+    "note": ("Data e ora non annunciate da SpaceX. La slide FAA CADENA del 3 dicembre indica Flight 16 "
+             "NET 16 dicembre, senza orari né sito. Un avviso della Guardia Costiera USA (Pacifico) segnala "
+             "un'area di rientro Starship dalle 22:17 UTC del 16 dicembre alle 01:44 UTC del 17, compatibile "
+             "con le 23:30 UTC, ma riporta il nome missione sbagliato. Secondo NASASpaceflight (3 dicembre) "
+             "il volo potrebbe slittare a inizio 2027: Booster 23 e Ship 43 sono ancora in test e lo static "
+             "fire non è stato fatto. Sito di lancio (Pad 2 di Starbase) non confermato."),
+    "sources": (
+        ("FAA CADENA 3/12", "https://starshipdesk.com/filings/"),
+        ("Guardia Costiera USA", "https://starlust.org/starship-flight-16-coast-guard-issues-notice-for-mega-rockets-reentry-area-in-pacific-ocean/"),
+        ("NASASpaceflight 3/12", "https://www.youtube.com/watch?v=x_rFxgcgM6U"),
+    ),
+}
 ROME_TZ = ZoneInfo("Europe/Rome")
 MONTHS_IT = {
     1: "gennaio",
@@ -1926,6 +1945,47 @@ def flight15_window_countdown(data):
     </div>'''
 
 
+def flight16_pending(data):
+    # Il countdown sparisce quando Flight 16 risulta registrato come volato.
+    try:
+        completed = int(data["starship"]["metrics"]["voli"])
+        latest = max((int(item.get("volo_programma") or 0) for item in data["starshipOperational"]), default=0)
+    except (KeyError, TypeError, ValueError):
+        return False
+    return completed < 16 and latest < 16
+
+
+def flight16_countdown(data, style=""):
+    if not flight16_pending(data):
+        return ""
+    cfg = FLIGHT16_COUNTDOWN
+    start = datetime.fromisoformat(cfg["start"].replace("Z", "+00:00"))
+    italy = start.astimezone(ROME_TZ)
+    texas = start.astimezone(ZoneInfo("America/Chicago"))
+    utc = start.astimezone(timezone.utc)
+    date_label = f"{italy.day} {MONTHS_IT[italy.month]} {italy.year} · {italy:%H:%M} ora italiana"
+    zones = f"{utc:%H:%M} UTC del {utc.day} {MONTHS_IT[utc.month]} · {texas:%H:%M} in Texas ({texas.tzname()})"
+    links = " · ".join(f'<a href="{escape(url)}">{escape(label)}</a>' for label, url in cfg["sources"])
+    style_attr = f' style="{style}"' if style else ""
+    return f'''<div class="flight-window flight16-window" data-launch-window data-start="{cfg['start']}" data-end="{cfg['end']}" data-checked="{cfg['checked']}" aria-labelledby="flight16-window-title"{style_attr}>
+      <div class="flight-window-heading"><h4 id="flight16-window-title">Starship Flight 16 · orario indicativo</h4><span class="flight-window-badge">INDICATIVO</span></div>
+      <p class="flight-window-state" data-window-state role="status" aria-live="polite">Conto alla rovescia all’orario indicativo</p>
+      <div class="flight-window-digits" role="timer" aria-label="Tempo rimanente all’orario indicativo di Flight 16" aria-live="off">
+        <div><b data-window-part="days">--</b><span>giorni</span></div><div><b data-window-part="hours">--</b><span>ore</span></div><div><b data-window-part="minutes">--</b><span>minuti</span></div><div><b data-window-part="seconds">--</b><span>secondi</span></div>
+      </div>
+      <p class="flight-window-date"><time datetime="{cfg['start']}">{date_label}</time></p>
+      <p class="flight-window-zones">{zones}</p>
+      <p class="flight-window-note"><strong>INDICATIVO:</strong> {escape(cfg['note'])}</p>
+      <p class="flight-window-links">Fonti (verifica {cfg['checked']}): {links}</p>
+      <noscript><p class="flight-window-note">Per i secondi in tempo reale occorre JavaScript. Data e orario restano consultabili qui sopra.</p></noscript>
+    </div>'''
+
+
+FLIGHT16_HERO_STYLE = "background:rgba(8,12,16,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)"
+COUNTDOWN_ASSETS = ('<link rel="stylesheet" href="../css/countdown-finestra.css?v=20261108-1">'
+                    '<script src="../js/countdown-finestra.js?v=20261108-1" defer></script>')
+
+
 def percent(value):
     if value is None:
         return "n.d."
@@ -3724,6 +3784,9 @@ def render_spacex(data):
         else '<div class="panel"><p class="muted">Nessun T-0 puntuale disponibile al momento.</p></div>'
     )
     next_launch = sx_next_launch(upcoming_exact[0]) if upcoming_exact else ""
+    flight16_card = flight16_countdown(data, FLIGHT16_HERO_STYLE)
+    if flight16_card:
+        next_launch = f'<div class="sx-hero-side">{next_launch}{flight16_card}</div>'
     starship_stato = f"{starship_completed_count(data)} voli integrati nel dossier di sviluppo"
     flight15_date, _, _, flight15_time = flight15_window_times()
     pct = percent(f["tasso"])
@@ -3816,8 +3879,7 @@ def render_spacex(data):
 </section>
 </div>
 """
-    countdown_assets = ('<link rel="stylesheet" href="../css/countdown-finestra.css?v=20261108-1">'
-                        '<script src="../js/countdown-finestra.js?v=20261108-1" defer></script>') if flight15_pending(data) else ""
+    countdown_assets = COUNTDOWN_ASSETS if (flight15_pending(data) or flight16_pending(data)) else ""
     restyle_asset = f'<link rel="stylesheet" href="../css/spacex-restyle.css?v={SPACEX_RESTYLE_VERSION}">'
     return shell("SpaceX", "spacex", True, body, countdown_script() + sx_page_script(),
                  extra_head=restyle_asset + countdown_assets)
@@ -4272,6 +4334,7 @@ def render_launches_page(data):
       <div class="agenda-note"><b>{escape(next_label)}</b><span>prossimo appuntamento (UTC + Italia se T-0)</span></div>
     </div>
     {next_block}
+    {flight16_countdown(data)}
     {agenda_toolbar_html()}
   </div>
 </section>
@@ -4285,7 +4348,8 @@ def render_launches_page(data):
         True,
         body,
         agenda_script(),
-        f'<meta name="space-data-version" content="{version}">',
+        f'<meta name="space-data-version" content="{version}">'
+        + (COUNTDOWN_ASSETS if flight16_pending(data) else ""),
     )
 
 
