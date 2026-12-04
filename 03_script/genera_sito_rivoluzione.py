@@ -187,6 +187,19 @@ NAV_UTILITY_SECTIONS = [
 # breaking=True + company: mostra anche come Breaking news sulla pagina compagnia (mai in home).
 SITE_NEWS = [
     {
+        "date": "2026-12-04",
+        "date_label": "4 dicembre 2026",
+        "tag": "SpaceX · Starbase",
+        "title": "Boca Chica, SpaceX presenta l’offerta per il parco statale: seduta speciale l’11 dicembre",
+        "summary": "SpaceX conferma un’offerta formale per comprare circa 1.300 acri del Boca Chica State Park attorno a Starbase: prezzo «premium», un nuovo parco statale nella valle del Rio Grande e 5 milioni di dollari per i parchi locali. La commissione dei parchi del Texas convoca una seduta speciale per l’11 dicembre, senza voto, contro la richiesta della governatrice eletta Gina Hinojosa di aspettare.",
+        "href": "../documenti%20per%20sito/spacex_boca_chica_offerta_parco.html",
+        "image": "../documenti%20per%20sito/assets_boca_chica_offerta/bco-spiaggia-torre.jpg",
+        "image_alt": "Boca Chica Beach con la torre di lancio di Starship dietro le dune",
+        "badge": "Breaking",
+        "breaking": True,
+        "company": "spacex",
+    },
+    {
         "date": "2026-12-03",
         "date_label": "3 dicembre 2026",
         "tag": "SpaceX · Starlink",
@@ -195,8 +208,8 @@ SITE_NEWS = [
         "href": "../documenti%20per%20sito/spacex_starlink_deorbit_mille_satelliti.html",
         "image": "../documenti%20per%20sito/assets_starlink_deorbit/starlink-stack-orbita.jpg",
         "image_alt": "Stack di satelliti Starlink in orbita poco prima del rilascio",
-        "badge": "Breaking",
-        "breaking": True,
+        "badge": "Dossier archiviato",
+        "breaking": False,
         "company": "spacex",
     },
     {
