@@ -187,6 +187,19 @@ NAV_UTILITY_SECTIONS = [
 # breaking=True + company: mostra anche come Breaking news sulla pagina compagnia (mai in home).
 SITE_NEWS = [
     {
+        "date": "2026-12-05",
+        "date_label": "5 dicembre 2026",
+        "tag": "SpaceX · Starship",
+        "title": "Ship 43 accende il primo Raptor per Flight 16, Booster 24 si prepara a partire per la Florida",
+        "summary": "Static fire a un motore per Ship 43, che simula la frenata di rientro: Flight 16 è indicato non prima del 16 dicembre. Booster 24 diventa il primo Super Heavy coricato per il viaggio via mare verso il Kennedy Space Center, in vista del primo lancio di Starship dal 39A.",
+        "href": "../documenti%20per%20sito/spacex_starship_s43_b24_florida.html",
+        "image": "../documenti%20per%20sito/assets_starship_s43_b24/s43-static-fire-1.jpg",
+        "image_alt": "Ship 43 durante lo static fire a un motore a Massey's, avvolta dal vapore",
+        "badge": "Breaking",
+        "breaking": True,
+        "company": "spacex",
+    },
+    {
         "date": "2026-12-04",
         "date_label": "4 dicembre 2026",
         "tag": "SpaceX · Starbase",
@@ -195,8 +208,8 @@ SITE_NEWS = [
         "href": "../documenti%20per%20sito/spacex_boca_chica_offerta_parco.html",
         "image": "../documenti%20per%20sito/assets_boca_chica_offerta/bco-spiaggia-torre.jpg",
         "image_alt": "Boca Chica Beach con la torre di lancio di Starship dietro le dune",
-        "badge": "Breaking",
-        "breaking": True,
+        "badge": "Dossier archiviato",
+        "breaking": False,
         "company": "spacex",
     },
     {
