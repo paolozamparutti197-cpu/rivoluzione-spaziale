@@ -781,3 +781,20 @@ Punti aperti:
   commit mirato rimasti in sospeso, chiusi in serata. Verifica online anti-cache: hero .sx-next NROL-132 2026-12-05T19:48:00Z
   (20:48 Roma), poi OneWeb 21 2026-12-07T15:50:00Z; storico 729/724 ultimo MDA CHORUS; SX-0730.html 200 (B1090, LZ-40);
   CHORUS assente dai prossimi; countdown Flight 16 presente; spacex-restyle.css 200.
+
+05/12/2026 (sera, corsa urgente 22:46) - Bot C: SX-0731 NROL-132 (5/12 21:00 UTC, B1088-21, OCISLY, successo). Workbook 731/725 -> sito 730/725.
+- Richiesta di Paolo (22:36) via paolospacex: considerare riuscito il lancio di mezz'ora prima e aggiornare subito, senza aspettare le 23:30.
+- All'avvio: fetch exit 0, HEAD = origin/main = origin/gh-pages = a5991ae (nessun ff necessario). Il --publish del mattino risultava exit 0
+  (log osservato al rientro del PC). Modifiche locali (58 file tracciati incluso 03_script/lanci_spaziali_html.py) lasciate dove sono,
+  non committate; stash non toccati (stash@{0}, stash@{1} pipeline 22/11, stash@{2} Codex F15).
+- Voce 5/12 mattina chiusa prima: commit a52328a, push ff su main e gh-pages.
+- lanci_spacex.html di B: 22:45:49; NROL-132 ancora in testa con NET 2026-12-05T21:00Z (passato). Nessun codice modificato: il filtro NET-passato lo ha
+  escluso (fonte 19 lanci, 3 T-0 / 16 NET; primo OneWeb 21 7/12 15:50 UTC). Passi 1 e 2 exit 0 (agenda +0/-1/0), 4 controlli README exit 0
+  (744 schede, 743 decolli). Nessuna revisione nuova in 00_documentazione.
+- Controllo pre-publish: restyling intatto (spacex-restyle.css, sx-hero, sx-dash), countdown INDICATIVO Flight 16 presente, breaking Starship S43/B24 invariata.
+- Publish 68c3aff (22 file, creata SX-0731.html) exit 0 su main e gh-pages (solo ff); Pages ha confermato 13 pagine.
+- Verifica online anti-cache: hero .sx-next OneWeb 21 data-iso 2026-12-07T15:50:00Z "7 dicembre 2026, 16:50 CET"; lanci-imminenti "Prossimo in agenda" OneWeb 21;
+  NROL-132 assente dai prossimi; storico 730/725, ultimo NROL-132; SX-0731.html 200 (21:00, B1088, OCISLY); countdown Flight 16 presente in spacex.html
+  e lanci-imminenti.html; spacex-restyle.css 200.
+- Anomalia: la fonte LL2 ora elenca "Starlink Group 31-3 (Starship Flight 16)" come NET dicembre 2026; compare come card NET in lanci-imminenti.html e nel
+  manifesto (non in spacex.html ne' nello storico), senza effetto sui conteggi. Non modificato codice.
