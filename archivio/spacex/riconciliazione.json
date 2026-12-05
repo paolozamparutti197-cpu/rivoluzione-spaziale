@@ -2,8 +2,8 @@
   "date": "2026-12-05",
   "schemaErrors": [],
   "sourceCounts": {
-    "principal": 730,
-    "principalLaunches": 729,
+    "principal": 731,
+    "principalLaunches": 730,
     "prelaunchEvents": 1,
     "starshipOverlap": 1,
     "additional": 28,
@@ -12,46 +12,46 @@
     "prototypeHops": "fuori dal perimetro"
   },
   "statistics": {
-    "missions": 743,
-    "launches": 742,
-    "launchDecided": 729,
-    "launchSuccess": 724,
+    "missions": 744,
+    "launches": 743,
+    "launchDecided": 730,
+    "launchSuccess": 725,
     "payloadDecided": 2,
     "payloadSuccess": 2,
-    "boosterFlights": 769,
+    "boosterFlights": 770,
     "knownBoosters": 116,
     "missingSerial": 5,
-    "reflights": 648,
+    "reflights": 649,
     "ordinalUnknown": 16,
-    "recoveryAttempts": 711,
-    "recoveryDecided": 711,
-    "landingSuccess": 686,
-    "landingRateNumerator": 686,
+    "recoveryAttempts": 712,
+    "recoveryDecided": 712,
+    "landingSuccess": 687,
+    "landingRateNumerator": 687,
     "recoveryUnknown": 10,
     "physicalRecoveries": 4,
     "physicalKnown": 8,
-    "gaps": 733
+    "gaps": 734
   },
   "legacyComparison": [
     {
       "label": "lanci principali",
-      "workbook": 729,
-      "correctedArchive": 729,
-      "site": 729,
+      "workbook": 730,
+      "correctedArchive": 730,
+      "site": 730,
       "matches": true
     },
     {
       "label": "successi",
-      "workbook": 724,
-      "correctedArchive": 724,
-      "site": 724,
+      "workbook": 725,
+      "correctedArchive": 725,
+      "site": 725,
       "matches": true
     },
     {
       "label": "atterraggi booster",
-      "workbook": 683,
-      "correctedArchive": 683,
-      "site": 683,
+      "workbook": 684,
+      "correctedArchive": 684,
+      "site": 684,
       "matches": true
     }
   ],
@@ -74,9 +74,9 @@
     "Il generico successo del lancio non viene usato per riempire gli esiti payload mancanti."
   ],
   "workbookFlags": {
-    "recoveryAttempts": 706,
-    "landingSuccess": 683,
-    "reflightFlags": 628
+    "recoveryAttempts": 707,
+    "landingSuccess": 684,
+    "reflightFlags": 629
   },
   "findings": [
     {
@@ -8084,6 +8084,28 @@
       "text": "Esito del carico non documentato separatamente.",
       "sources": [
         "lanci_spacex.xlsx · elenco · riga 759"
+      ],
+      "action": "Originali conservati; nessuna sostituzione automatica."
+    },
+    {
+      "id": "SX-0731:payload-mancante",
+      "missionId": "SX-0731",
+      "date": "2026-12-05",
+      "kind": "segnalazione",
+      "text": "Esito del carico non documentato separatamente.",
+      "sources": [
+        "lanci_spacex.xlsx · elenco · riga 760"
+      ],
+      "action": "Originali conservati; nessuna sostituzione automatica."
+    },
+    {
+      "id": "SX-0731:conferma-pendente",
+      "missionId": "SX-0731",
+      "date": "2026-12-05",
+      "kind": "segnalazione",
+      "text": "Successo generale registrato su indicazione dell’utente; conferma ufficiale del rilascio ancora pendente.",
+      "sources": [
+        "lanci_spacex.xlsx · elenco · riga 760"
       ],
       "action": "Originali conservati; nessuna sostituzione automatica."
     },
@@ -16120,36 +16142,36 @@
     }
   ],
   "principalStatistics": {
-    "missions": 730,
-    "launches": 729,
-    "launchDecided": 729,
-    "launchSuccess": 724,
+    "missions": 731,
+    "launches": 730,
+    "launchDecided": 730,
+    "launchSuccess": 725,
     "payloadDecided": 2,
     "payloadSuccess": 2,
-    "boosterFlights": 756,
+    "boosterFlights": 757,
     "knownBoosters": 105,
     "missingSerial": 5,
-    "reflights": 646,
+    "reflights": 647,
     "ordinalUnknown": 5,
-    "recoveryAttempts": 708,
-    "recoveryDecided": 708,
-    "landingSuccess": 683,
-    "landingRateNumerator": 683,
+    "recoveryAttempts": 709,
+    "recoveryDecided": 709,
+    "landingSuccess": 684,
+    "landingRateNumerator": 684,
     "recoveryUnknown": 0,
     "physicalRecoveries": 0,
     "physicalKnown": 4,
-    "gaps": 729
+    "gaps": 730
   },
   "latestComparison": {
     "workbook": {
-      "id": "SX-0730",
-      "date": "2026-12-04",
-      "name": "MDA CHORUS"
+      "id": "SX-0731",
+      "date": "2026-12-05",
+      "name": "NROL-132"
     },
     "site": {
-      "date": "2026-12-04",
-      "name": "MDA CHORUS",
-      "id": "SX-0730"
+      "date": "2026-12-05",
+      "name": "NROL-132",
+      "id": "SX-0731"
     },
     "matches": true
   }

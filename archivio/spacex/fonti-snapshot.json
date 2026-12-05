@@ -3,7 +3,7 @@
   "sources": [
     {
       "file": "01_workbook/lanci_spacex.xlsx",
-      "sha256": "89ece696fff9ee028af0810481dcd33cd97dc1b01ac76dd3fdc9aa500d5558af"
+      "sha256": "90bbb343be1f85fbc8ac26478c896012c6f7e9d7e17342f55e90b72b31448cf3"
     },
     {
       "file": "01_workbook/sviluppo_starship.xlsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "sezioni/storico-lanci.html",
-      "sha256": "a530e6c48653465c7f9c9461a95d61c18b4986f6cef3cfe7eb87d25d58ac610b"
+      "sha256": "2b9b2b9f99ad654044cf307840a9172ae9bbeeb15be495603eecccc3035e57f8"
     }
   ],
   "launches": [
@@ -31850,6 +31850,48 @@
       "voli_ship": null,
       "note_missione": "Costellazione di osservazione della Terra MDA CHORUS di MDA Space: due satelliti radar SAR (C-band e X-band), con rideshare ICEYE-1, ICEYE-2 e Rose (SEOPS). Booster B1090 al 15° volo, atterrato a LZ-40 (Cape Canaveral). Successo confermato da Launch Library 2 (Launch Successful).",
       "fonti_missione": "https://www.spacex.com/launches/mdachorus ; https://ll.thespacedevs.com/2.3.0/launches/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/",
+      "esito_definito_num": 1,
+      "esito_orbita": null,
+      "esito_payload": null,
+      "numero_payload": null
+    },
+    {
+      "source_row": 760,
+      "nr": 731,
+      "data": "2026-12-05",
+      "year": 2026,
+      "lanciatore": "Falcon 9 bl 5",
+      "cliente": "NROL-132",
+      "stato": "successo",
+      "video": "lancio",
+      "orbita": "LEO",
+      "landing": "OCISLY",
+      "booster": "B1088",
+      "voli": 21,
+      "dove": "SLC-4E",
+      "s.bl 5": 2026,
+      "s.f.h.": null,
+      "tipo_record": "Lancio principale",
+      "data_evento": "2026-12-05",
+      "anno_mese": "2026-12-01",
+      "famiglia_lanciatore": "Falcon 9",
+      "classe_missione": "Commerciale/Istituzionale",
+      "esito_lancio_num": 1,
+      "tentativo_recupero": 1,
+      "recupero_riuscito": 1,
+      "booster_riutilizzato": 1,
+      "area_lancio": "Vandenberg",
+      "video_url": "https://www.spacex.com/launches/nrol132",
+      "id_lancio": "SX-0731",
+      "fase_programma": "Storico",
+      "volo_programma": null,
+      "versione_veicolo": null,
+      "pad_id": "PAD-SLC4E",
+      "ora_utc": "21:00:00",
+      "ship": null,
+      "voli_ship": null,
+      "note_missione": "Missione NROL-132 del National Reconnaissance Office (sedicesimo lotto di satelliti della costellazione di ricognizione), decollo 21:00:00 UTC da Vandenberg SLC-4E, orbita LEO. Booster B1088 al 21° volo, atterrato su OCISLY. Successo registrato su indicazione di Paolo del 5/12/2026 22:41, in attesa di conferma ufficiale LL2 (al momento della registrazione: Launch in Flight).",
+      "fonti_missione": "https://www.spacex.com/launches/nrol132 ; https://ll.thespacedevs.com/2.3.0/launches/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/",
       "esito_definito_num": 1,
       "esito_orbita": null,
       "esito_payload": null,

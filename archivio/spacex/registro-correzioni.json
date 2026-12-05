@@ -19630,5 +19630,31 @@
     "action": "Originali conservati; nessuna sostituzione automatica.",
     "status": "presente",
     "lastSeen": "2026-12-05"
+  },
+  {
+    "id": "SX-0731:payload-mancante",
+    "missionId": "SX-0731",
+    "date": "2026-12-05",
+    "kind": "segnalazione",
+    "text": "Esito del carico non documentato separatamente.",
+    "sources": [
+      "lanci_spacex.xlsx · elenco · riga 760"
+    ],
+    "action": "Originali conservati; nessuna sostituzione automatica.",
+    "status": "presente",
+    "lastSeen": "2026-12-05"
+  },
+  {
+    "id": "SX-0731:conferma-pendente",
+    "missionId": "SX-0731",
+    "date": "2026-12-05",
+    "kind": "segnalazione",
+    "text": "Successo generale registrato su indicazione dell’utente; conferma ufficiale del rilascio ancora pendente.",
+    "sources": [
+      "lanci_spacex.xlsx · elenco · riga 760"
+    ],
+    "action": "Originali conservati; nessuna sostituzione automatica.",
+    "status": "presente",
+    "lastSeen": "2026-12-05"
   }
 ]

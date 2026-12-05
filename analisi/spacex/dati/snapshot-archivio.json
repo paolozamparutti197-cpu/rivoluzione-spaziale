@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "imported": "2026-12-05",
-  "coverageEnd": "2026-12-04",
+  "coverageEnd": "2026-12-05",
   "wikipedia": {
     "date": "2026-10-10",
     "principalLaunches": 713,
@@ -19,7 +19,7 @@
   "sources": [
     {
       "file": "01_workbook/lanci_spacex.xlsx",
-      "sha256": "89ece696fff9ee028af0810481dcd33cd97dc1b01ac76dd3fdc9aa500d5558af"
+      "sha256": "90bbb343be1f85fbc8ac26478c896012c6f7e9d7e17342f55e90b72b31448cf3"
     },
     {
       "file": "01_workbook/sviluppo_starship.xlsx",
@@ -31,12 +31,12 @@
     },
     {
       "file": "sezioni/storico-lanci.html",
-      "sha256": "a530e6c48653465c7f9c9461a95d61c18b4986f6cef3cfe7eb87d25d58ac610b"
+      "sha256": "2b9b2b9f99ad654044cf307840a9172ae9bbeeb15be495603eecccc3035e57f8"
     }
   ],
   "coverage": {
-    "principal": 730,
-    "principalLaunches": 729,
+    "principal": 731,
+    "principalLaunches": 730,
     "prelaunchEvents": 1,
     "starshipOverlap": 1,
     "additional": 28,
@@ -70677,6 +70677,74 @@
             "landed": 1,
             "physical": null,
             "mode": "LZ-40",
+            "notes": "Flag di atterraggio del registro. Recupero fisico e sopravvivenza durante il trasporto non documentati separatamente."
+          }
+        }
+      ]
+    },
+    {
+      "id": "SX-0731",
+      "name": "NROL-132",
+      "date": "2026-12-05",
+      "family": "Falcon 9",
+      "launcher": "Falcon 9 bl 5",
+      "scope": "falcon",
+      "originalPhase": "Storico",
+      "class": "Commerciale/Istituzionale",
+      "pad": "SLC-4E",
+      "padId": "PAD-SLC4E",
+      "orbit": "LEO",
+      "source": "lanci_spacex.xlsx · elenco · riga 760",
+      "sourceRow": 760,
+      "references": [
+        "https://www.spacex.com/launches/nrol132",
+        "https://ll.thespacedevs.com/2.3.0/launches/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/"
+      ],
+      "sourceNote": "https://www.spacex.com/launches/nrol132 ; https://ll.thespacedevs.com/2.3.0/launches/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/",
+      "video": "https://www.spacex.com/launches/nrol132",
+      "notes": "Missione NROL-132 del National Reconnaissance Office (sedicesimo lotto di satelliti della costellazione di ricognizione), decollo 21:00:00 UTC da Vandenberg SLC-4E, orbita LEO. Booster B1088 al 21° volo, atterrato su OCISLY. Successo registrato su indicazione di Paolo del 5/12/2026 22:41, in attesa di conferma ufficiale LL2 (al momento della registrazione: Launch in Flight).",
+      "issues": [
+        "Esito del carico non documentato separatamente.",
+        "Successo generale registrato su indicazione dell’utente; conferma ufficiale del rilascio ancora pendente."
+      ],
+      "programFlight": null,
+      "attempt": {
+        "id": "SX-0731:decollo",
+        "missionId": "SX-0731",
+        "status": "decollato",
+        "ordinal": null,
+        "cancelledAttempts": null
+      },
+      "launch": {
+        "id": "SX-0731:lancio",
+        "missionId": "SX-0731",
+        "attemptId": "SX-0731:decollo",
+        "outcome": "successo",
+        "timeUTC": "21:00:00"
+      },
+      "payload": {
+        "outcome": null,
+        "count": null,
+        "description": "NROL-132",
+        "source": "lanci_spacex.xlsx · elenco · riga 760"
+      },
+      "flights": [
+        {
+          "id": "SX-0731:booster",
+          "launchId": "SX-0731:lancio",
+          "role": "booster",
+          "serial": "B1088",
+          "serialOriginal": "B1088",
+          "ordinal": 21,
+          "ordinalOriginal": 21,
+          "source": "lanci_spacex.xlsx · elenco · riga 760",
+          "sourceRow": 760,
+          "recovery": {
+            "id": "SX-0731:booster:recupero",
+            "attempt": 1,
+            "landed": 1,
+            "physical": null,
+            "mode": "OCISLY",
             "notes": "Flag di atterraggio del registro. Recupero fisico e sopravvivenza durante il trasporto non documentati separatamente."
           }
         }
