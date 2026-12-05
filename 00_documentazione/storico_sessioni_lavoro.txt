@@ -764,3 +764,20 @@ Punti aperti:
   liste spacex.html e lanci-imminenti: CHORUS, NROL-132 2026-12-04T20:02:00Z (21:02 Roma), OneWeb 21, NROL-53, TH-4;
   nessun 2/12 rimasto. Countdown F16 presente in entrambe (data-start 2026-12-16T23:30:00Z, INDICATIVO, nota).
   Storico 728/723; Flight 16 assente da storico, elenco e manifesto. Restyle presente, breaking Starlink deorbit invariata.
+
+05/12/2026 (mattina) - Bot C: SX-0730 MDA CHORUS (4/12 12:55 UTC, B1090-15, LZ-40, successo). Workbook 730/724 -> sito 729/724.
+- All'avvio: fetch + ff 4e85c95.. gia' su 7652937/d70a1d8; origin aveva due commit nuovi di Grok Bot: 2c77828 (4/12, breaking Boca Chica,
+  offerta formale per il parco statale; archivia Starlink deorbit) e e0388e6 (5/12, breaking Starship, Ship 43 static fire per Flight 16 e
+  Booster 24 verso la Florida; archivia offerta parco). Le modifiche locali (55 file tracciati: pagine documenti per sito con navigazione
+  rigenerata, README.md, README.txt, inventario_file.txt, prompt_aggiornamento_lanci_spacex.txt, 03_script/lanci_spaziali_html.py)
+  sono lavoro vecchio non committato e sono rimaste dove sono. Unico file sovrapposto al ff: spacex_starlink_deorbit_mille_satelliti.html
+  (solo navigazione), ripristinato a HEAD dopo il backup. Backup in 02_backup\pre_ff_20261205 (patch completo, git_status, 56 file tracciati,
+  16 file non tracciati chiave; le cartelle output/outputs/tmp/storia/arianspacelab/ulalab non copiate, non in conflitto).
+- Stash non toccati (stash@{0}, stash@{1} pipeline 22/11, stash@{2} Codex F15). Nessuna revisione nuova in 00_documentazione.
+- lanci_spacex.html di B: 5/12 09:44:43; CHORUS ancora in testa con NET passato, escluso dal filtro. Passi 1 e 2 exit 0 (fonte 20 lanci,
+  4 T-0 / 16 NET; agenda +1/-1/2), 4 controlli README exit 0 (743 schede, 742 decolli).
+- Restyling intatto, countdown INDICATIVO Flight 16 presente, breaking Starship S43/B24 (e0388e6) invariata.
+- Publish a5991ae (exit 0, osservato poi) su main e gh-pages (solo ff). Il PC e' andato offline durante l'attesa Pages: voce e
+  commit mirato rimasti in sospeso, chiusi in serata. Verifica online anti-cache: hero .sx-next NROL-132 2026-12-05T19:48:00Z
+  (20:48 Roma), poi OneWeb 21 2026-12-07T15:50:00Z; storico 729/724 ultimo MDA CHORUS; SX-0730.html 200 (B1090, LZ-40);
+  CHORUS assente dai prossimi; countdown Flight 16 presente; spacex-restyle.css 200.
