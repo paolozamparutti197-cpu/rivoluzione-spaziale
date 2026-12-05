@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-05",
   "sources": [
     {
       "file": "01_workbook/lanci_spacex.xlsx",
-      "sha256": "d7f17a0220d0180ffe65387fc83eef05ef58ae8e53ecc858e3ff55864292b107"
+      "sha256": "89ece696fff9ee028af0810481dcd33cd97dc1b01ac76dd3fdc9aa500d5558af"
     },
     {
       "file": "01_workbook/sviluppo_starship.xlsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "sezioni/storico-lanci.html",
-      "sha256": "bc15c63ff2eeddcdf101c49e3b387a8088ba746f4e78b7dd6ec82e93456e8c31"
+      "sha256": "a530e6c48653465c7f9c9461a95d61c18b4986f6cef3cfe7eb87d25d58ac610b"
     }
   ],
   "launches": [
@@ -31808,6 +31808,48 @@
       "voli_ship": null,
       "note_missione": "Missione classificata della US Space Force (probabili satelliti Starshield, orbita bassa). Booster B1082 al 27° volo, atterrato su OCISLY. Successo confermato da Launch Library 2 (Launch Successful).",
       "fonti_missione": "https://www.youtube.com/watch?v=6l2g2CgK1nM ; https://ll.thespacedevs.com/2.3.0/launches/b0d27def-0a88-44c3-a947-1fd5b8503e2c/",
+      "esito_definito_num": 1,
+      "esito_orbita": null,
+      "esito_payload": null,
+      "numero_payload": null
+    },
+    {
+      "source_row": 759,
+      "nr": 730,
+      "data": "2026-12-04",
+      "year": 2026,
+      "lanciatore": "Falcon 9 bl 5",
+      "cliente": "MDA CHORUS",
+      "stato": "successo",
+      "video": "lancio",
+      "orbita": "LEO",
+      "landing": "LZ-40",
+      "booster": "B1090",
+      "voli": 15,
+      "dove": "SLC-40",
+      "s.bl 5": 2026,
+      "s.f.h.": null,
+      "tipo_record": "Lancio principale",
+      "data_evento": "2026-12-04",
+      "anno_mese": "2026-12-01",
+      "famiglia_lanciatore": "Falcon 9",
+      "classe_missione": "Commerciale/Istituzionale",
+      "esito_lancio_num": 1,
+      "tentativo_recupero": 1,
+      "recupero_riuscito": 1,
+      "booster_riutilizzato": 1,
+      "area_lancio": "Cape Canaveral",
+      "video_url": "https://www.spacex.com/launches/mdachorus",
+      "id_lancio": "SX-0730",
+      "fase_programma": "Storico",
+      "volo_programma": null,
+      "versione_veicolo": null,
+      "pad_id": "PAD-SLC40",
+      "ora_utc": "12:55:00",
+      "ship": null,
+      "voli_ship": null,
+      "note_missione": "Costellazione di osservazione della Terra MDA CHORUS di MDA Space: due satelliti radar SAR (C-band e X-band), con rideshare ICEYE-1, ICEYE-2 e Rose (SEOPS). Booster B1090 al 15° volo, atterrato a LZ-40 (Cape Canaveral). Successo confermato da Launch Library 2 (Launch Successful).",
+      "fonti_missione": "https://www.spacex.com/launches/mdachorus ; https://ll.thespacedevs.com/2.3.0/launches/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/",
       "esito_definito_num": 1,
       "esito_orbita": null,
       "esito_payload": null,

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "imported": "2026-12-03",
-  "coverageEnd": "2026-11-30",
+  "imported": "2026-12-05",
+  "coverageEnd": "2026-12-04",
   "wikipedia": {
     "date": "2026-10-10",
     "principalLaunches": 713,
@@ -19,7 +19,7 @@
   "sources": [
     {
       "file": "01_workbook/lanci_spacex.xlsx",
-      "sha256": "d7f17a0220d0180ffe65387fc83eef05ef58ae8e53ecc858e3ff55864292b107"
+      "sha256": "89ece696fff9ee028af0810481dcd33cd97dc1b01ac76dd3fdc9aa500d5558af"
     },
     {
       "file": "01_workbook/sviluppo_starship.xlsx",
@@ -31,12 +31,12 @@
     },
     {
       "file": "sezioni/storico-lanci.html",
-      "sha256": "bc15c63ff2eeddcdf101c49e3b387a8088ba746f4e78b7dd6ec82e93456e8c31"
+      "sha256": "a530e6c48653465c7f9c9461a95d61c18b4986f6cef3cfe7eb87d25d58ac610b"
     }
   ],
   "coverage": {
-    "principal": 729,
-    "principalLaunches": 728,
+    "principal": 730,
+    "principalLaunches": 729,
     "prelaunchEvents": 1,
     "starshipOverlap": 1,
     "additional": 28,
@@ -70610,6 +70610,73 @@
             "landed": 1,
             "physical": null,
             "mode": "OCISLY",
+            "notes": "Flag di atterraggio del registro. Recupero fisico e sopravvivenza durante il trasporto non documentati separatamente."
+          }
+        }
+      ]
+    },
+    {
+      "id": "SX-0730",
+      "name": "MDA CHORUS",
+      "date": "2026-12-04",
+      "family": "Falcon 9",
+      "launcher": "Falcon 9 bl 5",
+      "scope": "falcon",
+      "originalPhase": "Storico",
+      "class": "Commerciale/Istituzionale",
+      "pad": "SLC-40",
+      "padId": "PAD-SLC40",
+      "orbit": "LEO",
+      "source": "lanci_spacex.xlsx · elenco · riga 759",
+      "sourceRow": 759,
+      "references": [
+        "https://www.spacex.com/launches/mdachorus",
+        "https://ll.thespacedevs.com/2.3.0/launches/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/"
+      ],
+      "sourceNote": "https://www.spacex.com/launches/mdachorus ; https://ll.thespacedevs.com/2.3.0/launches/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/",
+      "video": "https://www.spacex.com/launches/mdachorus",
+      "notes": "Costellazione di osservazione della Terra MDA CHORUS di MDA Space: due satelliti radar SAR (C-band e X-band), con rideshare ICEYE-1, ICEYE-2 e Rose (SEOPS). Booster B1090 al 15° volo, atterrato a LZ-40 (Cape Canaveral). Successo confermato da Launch Library 2 (Launch Successful).",
+      "issues": [
+        "Esito del carico non documentato separatamente."
+      ],
+      "programFlight": null,
+      "attempt": {
+        "id": "SX-0730:decollo",
+        "missionId": "SX-0730",
+        "status": "decollato",
+        "ordinal": null,
+        "cancelledAttempts": null
+      },
+      "launch": {
+        "id": "SX-0730:lancio",
+        "missionId": "SX-0730",
+        "attemptId": "SX-0730:decollo",
+        "outcome": "successo",
+        "timeUTC": "12:55:00"
+      },
+      "payload": {
+        "outcome": null,
+        "count": null,
+        "description": "MDA CHORUS",
+        "source": "lanci_spacex.xlsx · elenco · riga 759"
+      },
+      "flights": [
+        {
+          "id": "SX-0730:booster",
+          "launchId": "SX-0730:lancio",
+          "role": "booster",
+          "serial": "B1090",
+          "serialOriginal": "B1090",
+          "ordinal": 15,
+          "ordinalOriginal": 15,
+          "source": "lanci_spacex.xlsx · elenco · riga 759",
+          "sourceRow": 759,
+          "recovery": {
+            "id": "SX-0730:booster:recupero",
+            "attempt": 1,
+            "landed": 1,
+            "physical": null,
+            "mode": "LZ-40",
             "notes": "Flag di atterraggio del registro. Recupero fisico e sopravvivenza durante il trasporto non documentati separatamente."
           }
         }
