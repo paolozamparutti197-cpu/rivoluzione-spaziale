@@ -187,6 +187,19 @@ NAV_UTILITY_SECTIONS = [
 # breaking=True + company: mostra anche come Breaking news sulla pagina compagnia (mai in home).
 SITE_NEWS = [
     {
+        "date": "2026-12-08",
+        "date_label": "8 dicembre 2026",
+        "tag": "SpaceX · Tesla · Borsa",
+        "title": "SpaceX e Tesla rinunciano alla fusione: nessun accordo sul prezzo",
+        "summary": "Il 7 dicembre le due società di Musk hanno comunicato alla SEC la fine delle trattative: i comitati speciali non hanno trovato un accordo sulla valutazione e sono stati sciolti. Tesla perde il 10 per cento in Borsa, SpaceX quasi il 3 e prosegue con la sua strategia da sola.",
+        "href": "../documenti%20per%20sito/spacex_tesla_fusione_saltata.html",
+        "image": "../documenti%20per%20sito/assets_spacex_tesla_fusione/stf-starman-roadster.jpg",
+        "image_alt": "Il Roadster Tesla con il manichino Starman nello spazio dopo il primo lancio del Falcon Heavy, foto SpaceX CC0",
+        "badge": "Breaking",
+        "breaking": True,
+        "company": "spacex",
+    },
+    {
         "date": "2026-12-05",
         "date_label": "5 dicembre 2026",
         "tag": "SpaceX · Starship",
@@ -195,8 +208,8 @@ SITE_NEWS = [
         "href": "../documenti%20per%20sito/spacex_starship_s43_b24_florida.html",
         "image": "../documenti%20per%20sito/assets_starship_s43_b24/s43-static-fire-1.jpg",
         "image_alt": "Ship 43 durante lo static fire a un motore a Massey's, avvolta dal vapore",
-        "badge": "Breaking",
-        "breaking": True,
+        "badge": "Dossier archiviato",
+        "breaking": False,
         "company": "spacex",
     },
     {
