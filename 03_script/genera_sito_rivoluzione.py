@@ -187,6 +187,19 @@ NAV_UTILITY_SECTIONS = [
 # breaking=True + company: mostra anche come Breaking news sulla pagina compagnia (mai in home).
 SITE_NEWS = [
     {
+        "date": "2026-12-10",
+        "date_label": "10 dicembre 2026",
+        "tag": "SpaceX · Intelligenza artificiale",
+        "title": "Doppio sì al supercalcolo SpaceX: Colossus 3 passa in Arizona, Starbase firma lo sconto fiscale",
+        "summary": "Nella notte del 9 dicembre la commissione urbanistica della contea di Cochise approva con 7 voti a 2 il permesso per Colossus 3, il campus da 50 miliardi e 6 gigawatt, con acqua a saldo zero e niente raffreddamento evaporativo. Starbase approva lo sconto fiscale per il sito da 24 miliardi e promette tasse comunali a zero nel 2027. Restano ricorsi, accordi e permessi.",
+        "href": "../documenti%20per%20sito/spacex_cochise_starbase_voti.html",
+        "image": "../documenti%20per%20sito/assets_spacex_cochise_starbase_voti/colossus3-rendering-cochise.jpg",
+        "image_alt": "Rendering SpaceX del campus di supercalcolo Colossus 3 nella contea di Cochise, Arizona, accanto alla Willcox Playa",
+        "badge": "Breaking",
+        "breaking": True,
+        "company": "spacex",
+    },
+    {
         "date": "2026-12-08",
         "date_label": "8 dicembre 2026",
         "tag": "SpaceX · Tesla · Borsa",
@@ -195,8 +208,8 @@ SITE_NEWS = [
         "href": "../documenti%20per%20sito/spacex_tesla_fusione_saltata.html",
         "image": "../documenti%20per%20sito/assets_spacex_tesla_fusione/stf-starman-roadster.jpg",
         "image_alt": "Il Roadster Tesla con il manichino Starman nello spazio dopo il primo lancio del Falcon Heavy, foto SpaceX CC0",
-        "badge": "Breaking",
-        "breaking": True,
+        "badge": "Dossier archiviato",
+        "breaking": False,
         "company": "spacex",
     },
     {
