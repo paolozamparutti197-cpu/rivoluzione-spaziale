@@ -187,6 +187,19 @@ NAV_UTILITY_SECTIONS = [
 # breaking=True + company: mostra anche come Breaking news sulla pagina compagnia (mai in home).
 SITE_NEWS = [
     {
+        "date": "2026-12-11",
+        "date_label": "11 dicembre 2026",
+        "tag": "SpaceX · Starship",
+        "title": "Starship come un aereo di linea: SpaceX presenta Cleared e punta a 10.000 lanci l’anno",
+        "summary": "SpaceX pubblica il suo piano per far convivere Starship e aviazione: Cleared, strumento gratuito che dice in tempo reale alle compagnie aeree quando il cielo è libero, e corridoi di lancio attivi solo al passaggio del razzo. Obiettivo oltre 10.000 lanci e rientri l’anno negli USA dal 2030; il CFO Bret Johnsen promette Starship più volte a settimana entro fine 2027.",
+        "href": "../documenti%20per%20sito/spacex_starship_spazio_aereo.html",
+        "image": "../documenti%20per%20sito/assets_starship_spazio_aereo/ssa-booster-catch.jpg",
+        "image_alt": "Un Super Heavy afferrato dai bracci della torre di lancio a Starbase, ottobre 2024",
+        "badge": "Breaking",
+        "breaking": True,
+        "company": "spacex",
+    },
+    {
         "date": "2026-12-10",
         "date_label": "10 dicembre 2026",
         "tag": "SpaceX · Intelligenza artificiale",
@@ -195,8 +208,8 @@ SITE_NEWS = [
         "href": "../documenti%20per%20sito/spacex_cochise_starbase_voti.html",
         "image": "../documenti%20per%20sito/assets_spacex_cochise_starbase_voti/colossus3-rendering-cochise.jpg",
         "image_alt": "Rendering SpaceX del campus di supercalcolo Colossus 3 nella contea di Cochise, Arizona, accanto alla Willcox Playa",
-        "badge": "Breaking",
-        "breaking": True,
+        "badge": "Dossier archiviato",
+        "breaking": False,
         "company": "spacex",
     },
     {
