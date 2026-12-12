@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-12",
   "sources": [
     {
       "file": "01_workbook/lanci_spacex.xlsx",
-      "sha256": "7314d5c6dc610a5f8c3624f7069d383f97e2b33b82cf0ba8e9dcf271c7e4e6fb"
+      "sha256": "dd272afd76e272b2c3a43615a53d7add1462f99a5256cf033752a06010323b62"
     },
     {
       "file": "01_workbook/sviluppo_starship.xlsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "sezioni/storico-lanci.html",
-      "sha256": "d6d9f9d453e229983f953cba07c818edefd37ec9f4692e6a42367df5add565ae"
+      "sha256": "7c4ff00d2360c70fa294fb681ca88152fb8d956bc4896deb3b6825396feb0ac4"
     }
   ],
   "launches": [
@@ -31934,6 +31934,48 @@
       "voli_ship": null,
       "note_missione": "Lotto di 32 satelliti per la costellazione di comunicazioni OneWeb (Eutelsat OneWeb), in orbita polare. Booster B1095 al 9° volo, atterrato a LZ-4 (Vandenberg). Successo confermato da Launch Library 2 (Launch Successful).",
       "fonti_missione": "https://www.spacex.com/launches/oneweblaunch21 ; https://ll.thespacedevs.com/2.3.0/launches/b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c/",
+      "esito_definito_num": 1,
+      "esito_orbita": null,
+      "esito_payload": null,
+      "numero_payload": null
+    },
+    {
+      "source_row": 762,
+      "nr": 733,
+      "data": "2026-12-11",
+      "year": 2026,
+      "lanciatore": "Falcon 9 bl 5",
+      "cliente": "NROL-53",
+      "stato": "successo",
+      "video": "lancio",
+      "orbita": "LEO",
+      "landing": "LZ-4",
+      "booster": "B1097",
+      "voli": 15,
+      "dove": "SLC-4E",
+      "s.bl 5": 2026,
+      "s.f.h.": null,
+      "tipo_record": "Lancio principale",
+      "data_evento": "2026-12-11",
+      "anno_mese": "2026-12-01",
+      "famiglia_lanciatore": "Falcon 9",
+      "classe_missione": "Commerciale/Istituzionale",
+      "esito_lancio_num": 1,
+      "tentativo_recupero": 1,
+      "recupero_riuscito": 1,
+      "booster_riutilizzato": 1,
+      "area_lancio": "Vandenberg",
+      "video_url": "https://www.spacex.com/launches/nrol53",
+      "id_lancio": "SX-0733",
+      "fase_programma": "Storico",
+      "volo_programma": null,
+      "versione_veicolo": null,
+      "pad_id": "PAD-SLC4E",
+      "ora_utc": "14:00:00",
+      "ship": null,
+      "voli_ship": null,
+      "note_missione": "Missione NROL-53 del National Reconnaissance Office, carico classificato (probabile satellite radar di nuova generazione, lancio verso orbita retrograda), decollo 14:00:00 UTC da Vandenberg SLC-4E, orbita LEO. Booster B1097 al 15° volo, atterrato a LZ-4. Successo confermato da Launch Library 2 (Launch Successful).",
+      "fonti_missione": "https://www.spacex.com/launches/nrol53 ; https://ll.thespacedevs.com/2.3.0/launches/8fca9e92-5fe8-405e-8713-a4c9ccff9c95/",
       "esito_definito_num": 1,
       "esito_orbita": null,
       "esito_payload": null,
