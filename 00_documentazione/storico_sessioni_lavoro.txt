@@ -798,3 +798,24 @@ Punti aperti:
   e lanci-imminenti.html; spacex-restyle.css 200.
 - Anomalia: la fonte LL2 ora elenca "Starlink Group 31-3 (Starship Flight 16)" come NET dicembre 2026; compare come card NET in lanci-imminenti.html e nel
   manifesto (non in spacex.html ne' nello storico), senza effetto sui conteggi. Non modificato codice.
+
+08/12/2026 (giro mattina, non pubblicato) - Bot C: SX-0732 OneWeb 21 nel workbook (732/726 -> sito atteso 731/726).
+- Richiesta di Paolo (09:14) via paolospacex; alle 09:31 Paolo ha sollecitato ("e' passato troppo tempo"), poi ha fermato tutto
+  ("blocca tutto che non va") e spostato il giro al 9/12 09:07. Nessun commit di publish. I file rigenerati in locale (731/726) sono rimasti non committati.
+- Pulizia nota NROL-132 ("su indicazione di Paolo"), chiesta da Paolo il 6/12 00:12, non completata in questo giro.
+
+12/12/2026 (pomeriggio, corsa urgente 16:11) - Bot C: SX-0733 NROL-53 (11/12/2026, successo). Workbook 733/727 -> sito 732/727.
+- Richiesta di Paolo (15:53): "aggorna excel e prossimi lanci sul sito". Publish autorizzato (regola permanente).
+- All'avvio: fetch + ff-only d2c4a47 -> 51f667b (breaking SpaceX Tesla, Cochise/Starbase, Starship spazio aereo di altri agenti). Unico file
+  sovrapposto: documenti per sito/spacex_tesla_fusione_saltata.html, salvato in 02_backup\pre_ff_20261212 e ripristinato a HEAD. Stash non toccati
+  (stash@{0}, stash@{1} pipeline 22/11, stash@{2} Codex F15).
+- lanci_spacex.html di B: 16:11; NROL-53 rimosso dai prossimi, primo USSF-321 14/12 00:11Z (01:11 Roma).
+- genera_sito_rivoluzione.py exit 0; aggiorna_lanci_spacex_sito.py exit 0 (agenda +3/-3/3). Controlli: sito 732/727, ultimo NROL-53 (SX-0733);
+  card hero .sx-next USSF-321 data-iso 2026-12-14T00:11:00Z; restyling intatto (spacex-restyle.css invariato, sx-hero, sx-dash);
+  countdown INDICATIVO Flight 16 presente (2026-12-16T23:30:00Z).
+- Publish da82529 (300 file, creata SX-0733.html) su main e gh-pages (solo ff). Salto di corrente: il PC e' andato offline durante --publish,
+  exit code non osservato; non rilanciato. Verificato su GitHub: main e gh-pages = da82529 (16:24 Roma).
+- Verifica online anti-cache: spacex.html, storico-lanci.html e archivio/spacex/missioni/SX-0733.html 200; storico 732/727; hero USSF-321
+  2026-12-14T00:11:00Z; SX-0733 NROL-53; restyling e countdown Flight 16 presenti.
+- 16:43: PC riacceso. Controllo: nessun lock attivo (.git/objects/maintenance.lock del 20/10/2026, stantio, lasciato); HEAD = origin/main =
+  origin/gh-pages = da82529; file generati tutti committati; modifiche locali non correlate lasciate dove sono; stash intatti.
