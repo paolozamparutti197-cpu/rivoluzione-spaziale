@@ -3475,7 +3475,7 @@ def page_hero(title, eyebrow, copy, construction=False):
 """
 
 
-SPACEX_RESTYLE_VERSION = "20261115-restyle-2"
+SPACEX_RESTYLE_VERSION = "20261213-editorial-1"
 
 # Immagini della sezione SpaceX (path relativi da sezioni/). Per cambiarle basta
 # sostituire src/alt/credit qui: layout e stile restano invariati.
@@ -3534,12 +3534,12 @@ SPACEX_DOORS = [
 # altre pagine del sito non cambiano. Il markup dei lanci e delle breaking resta
 # quello condiviso: qui viene solo rivestito.
 SPACEX_RESTYLE_CSS = r""".spacex-page{--sx-accent:var(--accent,#69c8ff);--sx-gold:var(--gold,#f2b84b);--sx-coral:#ff7a66;--sx-card:#0b1015;--sx-edge:rgba(255,255,255,.12);--sx-edge-strong:rgba(255,255,255,.24);--sx-radius:16px;--sx-ease:cubic-bezier(.2,.7,.2,1);--sx-gutter:clamp(18px,4vw,56px);--sx-orbits:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800' fill='none' stroke='%2369c8ff'%3E%3Cg stroke-opacity='.17' transform='rotate(-24 400 400)'%3E%3Cellipse cx='400' cy='400' rx='380' ry='150'/%3E%3Cellipse cx='400' cy='400' rx='296' ry='110'/%3E%3Cellipse cx='400' cy='400' rx='206' ry='70'/%3E%3C/g%3E%3Ccircle cx='400' cy='400' r='30' stroke-opacity='.3'/%3E%3Ccircle cx='747' cy='246' r='4.5' fill='%23f2b84b' stroke='none'/%3E%3Ccircle cx='131' cy='520' r='3' fill='%2369c8ff' stroke='none'/%3E%3C/svg%3E")}
-.spacex-page section{padding:clamp(56px,7vw,104px) var(--sx-gutter);border-top:0}
+.spacex-page section{padding:clamp(48px,6vw,80px) var(--sx-gutter);border-top:0;scroll-margin-top:100px}
 .spacex-page .sx-wrap{max-width:1240px;margin:0 auto}
 
 /* Intestazioni di sezione */
 .spacex-page .section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:clamp(28px,3.6vw,48px)}
-.spacex-page .section-head h2{font-size:clamp(30px,4.2vw,56px);letter-spacing:-.015em}
+.spacex-page .section-head h2{font-size:clamp(30px,3.4vw,44px);line-height:1.12;letter-spacing:-.035em;font-weight:780;text-transform:none;text-wrap:balance}
 .spacex-page .section-head h2::before{content:"";display:block;width:44px;height:3px;margin-bottom:18px;border-radius:2px;background:var(--sx-accent)}
 .spacex-page .section-head p{max-width:none;font-size:16px;line-height:1.62}
 
@@ -3550,19 +3550,19 @@ SPACEX_RESTYLE_CSS = r""".spacex-page{--sx-accent:var(--accent,#69c8ff);--sx-gol
 .spacex-page a:focus-visible,.spacex-page button:focus-visible{outline:2px solid var(--sx-gold);outline-offset:3px}
 
 /* Hero */
-.spacex-page .sx-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:min(84vh,780px);padding:0;overflow:hidden}
+.spacex-page .sx-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(560px,72vh,720px);padding:0;overflow:hidden}
 .spacex-page .sx-hero-media{position:absolute;inset:0;z-index:-2;background:#0a1320}
-.spacex-page .sx-hero-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:66% 36%;animation:sxDrift 28s var(--sx-ease) both}
+.spacex-page .sx-hero-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:66% 36%}
 .spacex-page .sx-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,6,7,.9) 0%,rgba(5,6,7,.6) 36%,rgba(5,6,7,.06) 72%),linear-gradient(180deg,rgba(5,6,7,.4) 0%,transparent 26%,transparent 52%,rgba(5,6,7,.8) 86%,var(--bg) 100%)}
-.spacex-page .sx-hero-inner{width:100%;max-width:calc(1240px + 2*var(--sx-gutter));margin:0 auto;padding:clamp(120px,17vh,190px) var(--sx-gutter) clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:32px 56px;align-items:end}
+.spacex-page .sx-hero-inner{width:100%;max-width:calc(1240px + 2*var(--sx-gutter));margin:0 auto;padding:100px var(--sx-gutter) 64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:32px 64px;align-items:end}
 .spacex-page .sx-hero .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .spacex-page .sx-hero .eyebrow::before{content:"";width:34px;height:2px;background:var(--sx-gold)}
-.spacex-page .sx-hero h1{font-size:clamp(64px,12.5vw,176px);line-height:.84;letter-spacing:-.035em;text-shadow:0 10px 50px rgba(0,0,0,.5)}
-.spacex-page .sx-hero .subtitle{max-width:560px;margin-top:26px;font-size:clamp(17px,1.7vw,21px);line-height:1.5;color:#e3e9ee;text-shadow:0 2px 18px rgba(0,0,0,.6)}
-.spacex-page .sx-credit{position:absolute;top:14px;right:var(--sx-gutter);margin:0;font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.6);text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.spacex-page .sx-hero h1{font-size:clamp(72px,11vw,148px);line-height:1;letter-spacing:-.055em;font-weight:850;text-transform:none;text-shadow:0 10px 50px rgba(0,0,0,.5)}
+.spacex-page .sx-hero .subtitle{max-width:530px;margin-top:22px;font-size:clamp(17px,1.65vw,21px);line-height:1.65;font-weight:450;color:#e3e9ee;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.spacex-page .sx-credit{position:absolute;top:18px;right:var(--sx-gutter);margin:0;padding:5px 9px;border-radius:4px;background:rgba(0,0,0,.4);font-size:11px;letter-spacing:.04em;color:#d4dde5;text-shadow:0 1px 6px rgba(0,0,0,.8)}
 
 /* Scheda "Prossimo T-0" nell'hero */
-.spacex-page .sx-next{display:grid;gap:6px;padding:22px 22px 18px;border:1px solid var(--sx-edge-strong);border-radius:var(--sx-radius);background:rgba(8,12,16,.62);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 30px 60px -30px rgba(0,0,0,.8);transition:transform .3s var(--sx-ease),border-color .3s ease}
+.spacex-page .sx-next{display:grid;gap:7px;min-width:0;padding:26px 24px 20px;border:1px solid rgba(147,201,232,.4);border-top:3px solid var(--sx-accent);border-radius:16px;background:rgba(8,15,23,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 24px 64px rgba(0,0,0,.3);transition:transform .3s var(--sx-ease),border-color .3s ease}
 .spacex-page .sx-next:hover{transform:translateY(-3px);border-color:var(--sx-accent)}
 .spacex-page .sx-next-label{display:flex;align-items:center;gap:10px;color:var(--sx-gold);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.15em}
 .spacex-page .sx-next-label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green,#78d58c);animation:sxPing 2s ease-out infinite}
@@ -3580,28 +3580,28 @@ SPACEX_RESTYLE_CSS = r""".spacex-page{--sx-accent:var(--accent,#69c8ff);--sx-gol
 .spacex-page .breaking-news-section{padding-block:clamp(48px,6vw,84px);background:radial-gradient(70% 120% at 0% 0%,rgba(233,95,69,.11),transparent 62%)}
 .spacex-page .breaking-news-section .section-head h2{display:flex;align-items:center;gap:16px}
 .spacex-page .breaking-news-section .section-head h2::before{flex:none;width:12px;height:12px;margin:0;border-radius:50%;background:var(--sx-coral);animation:sxPingCoral 1.8s ease-out infinite}
-.spacex-page .breaking-card{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0;padding:0;border-radius:20px;overflow:hidden;transition:transform .35s var(--sx-ease),border-color .3s ease,box-shadow .35s ease}
+.spacex-page .breaking-card{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0;padding:0;border-radius:18px;overflow:hidden;transition:transform .3s var(--sx-ease),border-color .3s ease,box-shadow .3s ease}
 .spacex-page .breaking-card:hover{box-shadow:0 34px 70px -40px rgba(233,95,69,.55)}
-.spacex-page .breaking-card img{min-height:380px;border:0;border-radius:0;transition:filter .5s ease}
+.spacex-page .breaking-card img{min-height:340px;max-height:520px;border:0;border-radius:0;transition:filter .5s ease}
 .spacex-page .breaking-card:hover img{filter:brightness(1.08) saturate(1.08)}
 .spacex-page .breaking-card>div{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(24px,3.4vw,52px)}
 .spacex-page .breaking-card small{display:flex;align-items:center;gap:9px;margin-bottom:16px}
 .spacex-page .breaking-card small::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--sx-coral)}
-.spacex-page .breaking-card h3{font-size:clamp(24px,2.7vw,38px);line-height:1.08;letter-spacing:-.012em}
+.spacex-page .breaking-card h3{font-size:clamp(24px,2.65vw,36px);line-height:1.18;letter-spacing:-.025em;text-wrap:balance}
 .spacex-page .breaking-card p{margin-top:16px;font-size:16px;line-height:1.6}
 .spacex-page .breaking-card .button{margin-top:26px}
 
 /* Cruscotto */
-.spacex-page .sx-dash{padding-block:clamp(40px,5vw,68px);border-block:1px solid var(--line);background:var(--sx-orbits) no-repeat right -170px center/720px auto,linear-gradient(180deg,rgba(105,200,255,.055),rgba(105,200,255,0) 70%)}
-.spacex-page .sx-dash-title{margin:0 0 30px;display:flex;align-items:center;gap:12px;color:var(--sx-gold);font-size:13px;font-weight:900;letter-spacing:.15em;line-height:1.2}
+.spacex-page .sx-dash{padding-block:32px 42px;border-block:1px solid var(--line);background:linear-gradient(180deg,#0d1822,#080e14)}
+.spacex-page .sx-dash-title{margin:0 0 22px;display:flex;align-items:center;gap:12px;color:#c3d6e5;font-size:12px;font-weight:750;letter-spacing:.16em;line-height:1.4;text-transform:uppercase}
 .spacex-page .sx-dash-title::before{content:"";width:34px;height:2px;background:var(--sx-gold)}
-.spacex-page .sx-dash-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:0;align-items:center}
-.spacex-page .sx-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.spacex-page .sx-kpi{padding:6px 26px;border-left:1px solid var(--sx-edge)}
-.spacex-page .sx-kpi:first-child{padding-left:0;border-left:0}
-.spacex-page .sx-kpi b{display:block;font-size:clamp(40px,5vw,68px);font-weight:900;line-height:.95;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.spacex-page .sx-kpi span{display:block;margin-top:14px;color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;line-height:1.4}
-.spacex-page .sx-status{padding-left:32px;border-left:1px solid var(--sx-edge)}
+.spacex-page .sx-dash-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.spacex-page .sx-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.spacex-page .sx-kpi{min-width:0;padding:22px 18px;border:1px solid rgba(159,190,213,.2);border-radius:12px;background:rgba(255,255,255,.025)}
+.spacex-page .sx-kpi:first-child{padding-left:18px;border-left:1px solid rgba(159,190,213,.2)}
+.spacex-page .sx-kpi b{display:block;color:#f5f9fc;font-size:clamp(32px,3.8vw,52px);font-weight:750;line-height:1.08;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.spacex-page .sx-kpi span{display:block;margin-top:10px;color:#b9c9d6;font-size:13px;font-weight:450;line-height:1.45}
+.spacex-page .sx-status{min-width:0;padding:0;border:0;display:flex;flex-direction:column;justify-content:center}
 .spacex-page .sx-status .dash-label{margin:0 0 12px}
 .spacex-page .status-stack .metric{position:relative;min-height:0;padding:16px 46px 16px 18px;border:1px solid var(--sx-edge-strong);border-radius:12px;background:rgba(8,12,16,.7);transition:border-color .25s ease,transform .25s var(--sx-ease)}
 .spacex-page .status-stack .metric b{margin-bottom:5px;font-size:17px;line-height:1.3}
@@ -3620,7 +3620,7 @@ SPACEX_RESTYLE_CSS = r""".spacex-page{--sx-accent:var(--accent,#69c8ff);--sx-gol
 .spacex-page .sx-door-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,16,21,.1) 30%,rgba(11,16,21,.8) 82%,var(--sx-card) 100%)}
 .spacex-page .sx-door-num{position:absolute;left:18px;top:16px;z-index:1;padding:6px 10px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(5,6,7,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:700 12px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em}
 .spacex-page .sx-door-body{position:relative;display:flex;flex-direction:column;flex:1;gap:10px;margin-top:-40px;padding:0 24px 22px}
-.spacex-page .sx-door h3{margin:0;font-size:clamp(24px,2.3vw,31px);text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
+.spacex-page .sx-door h3{margin:0;font-size:clamp(23px,2.1vw,29px);font-weight:750;letter-spacing:-.025em;line-height:1.15;text-wrap:balance}
 .spacex-page .sx-door-body>p{margin:0 0 10px;color:var(--muted);font-size:15px;line-height:1.55}
 .spacex-page .sx-links{display:grid;margin-top:auto;border-top:1px solid var(--sx-edge)}
 .spacex-page .sx-links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--sx-edge);color:#e6ebf0;font-size:15px;font-weight:650;transition:color .2s ease,padding-left .25s var(--sx-ease)}
@@ -3629,10 +3629,10 @@ SPACEX_RESTYLE_CSS = r""".spacex-page{--sx-accent:var(--accent,#69c8ff);--sx-gol
 .spacex-page .sx-links a:hover{color:#fff;padding-left:8px}
 .spacex-page .sx-links a:hover::after{transform:translateX(4px)}
 .spacex-page .sx-links a.primary{color:var(--sx-accent);font-weight:800}
-.spacex-page .sx-photo-credits{margin:18px 0 0;color:rgba(174,182,189,.7);font-size:11px;letter-spacing:.04em}
+.spacex-page .sx-photo-credits{margin:18px 0 0;color:#aab8c4;font-size:11px;letter-spacing:.03em}
 
 /* Prossimi lanci */
-.spacex-page .sx-launches{background:var(--sx-orbits) no-repeat left -260px top -220px/640px auto;border-top:1px solid var(--line)}
+.spacex-page .sx-launches{background:linear-gradient(180deg,#0b131b,var(--bg));border-top:1px solid var(--line)}
 .spacex-page .launch-grid{gap:20px}
 .spacex-page .launch{position:relative;overflow:hidden;min-height:0;gap:14px;padding:26px 24px 22px;border:1px solid var(--sx-edge);border-radius:var(--sx-radius);background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02));transition:transform .35s var(--sx-ease),border-color .3s ease,box-shadow .35s ease}
 .spacex-page .launch::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--sx-accent),rgba(105,200,255,0) 85%)}
@@ -3641,7 +3641,7 @@ SPACEX_RESTYLE_CSS = r""".spacex-page{--sx-accent:var(--accent,#69c8ff);--sx-gol
 .spacex-page .launch-top{align-items:center}
 .spacex-page .launch .pill{background:rgba(105,200,255,.12)}
 .spacex-page .launch .pill.net{background:rgba(242,184,75,.12)}
-.spacex-page .launch h3{margin:2px 0 0;font-size:clamp(24px,2.3vw,31px);line-height:1.05;letter-spacing:-.012em}
+.spacex-page .launch h3{margin:2px 0 0;font-size:clamp(24px,2.1vw,30px);line-height:1.16;letter-spacing:-.025em;overflow-wrap:anywhere}
 .spacex-page .launch-meta{grid-template-columns:1fr;gap:0;border-top:1px solid var(--sx-edge)}
 .spacex-page .launch-meta div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:10px 0;border:0;border-bottom:1px solid var(--sx-edge);border-radius:0;background:none}
 .spacex-page .launch-meta b{flex:none;margin:0}
@@ -3649,7 +3649,7 @@ SPACEX_RESTYLE_CSS = r""".spacex-page{--sx-accent:var(--accent,#69c8ff);--sx-gol
 .spacex-page .launch-summary p{line-height:1.55}
 .spacex-page .source-links a,.spacex-page .source-links .ics-btn{transition:border-color .2s ease,background .2s ease,color .2s ease}
 .spacex-page .source-links a:hover{border-color:var(--sx-accent);color:#fff}
-.spacex-page .launch .countdown{gap:8px;padding-top:4px}
+.spacex-page .launch .countdown{gap:8px;padding-top:12px;margin-top:auto}
 .spacex-page .launch .timebox{padding:10px 4px 8px;border:1px solid rgba(105,200,255,.2);border-radius:10px;background:rgba(105,200,255,.07)}
 .spacex-page .launch .timebox strong{font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .spacex-page .sx-launches-actions{margin-top:34px}
@@ -3665,17 +3665,12 @@ main:has(>.spacex-page)>.reader-tools .reader-quick input::placeholder{color:#9f
 main:has(>.spacex-page)>.reader-tools .reader-quick button{min-height:38px;padding:7px 16px;font-size:14px}
 main:has(>.spacex-page)>.reader-tools .reader-context{flex-basis:100%;margin-top:2px}
 
-/* Comparsa allo scroll: attiva solo con JavaScript (classe sx-js su html) */
-html.sx-js .spacex-page .sx-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .8s var(--sx-ease);transition-delay:var(--sx-delay,0ms)}
-html.sx-js .spacex-page .sx-reveal.is-in{opacity:1;transform:none}
-
-@keyframes sxDrift{from{transform:scale(1.1)}to{transform:scale(1)}}
 @keyframes sxPing{0%{box-shadow:0 0 0 0 rgba(120,213,140,.65)}70%,100%{box-shadow:0 0 0 10px rgba(120,213,140,0)}}
 @keyframes sxPingCoral{0%{box-shadow:0 0 0 0 rgba(255,122,102,.65)}70%,100%{box-shadow:0 0 0 13px rgba(255,122,102,0)}}
 
 @media (max-width:1120px){
 .spacex-page .sx-dash-grid{grid-template-columns:1fr;gap:30px}
-.spacex-page .sx-status{padding:26px 0 0;border-left:0;border-top:1px solid var(--sx-edge)}
+.spacex-page .sx-status{padding:0;border:0}
 .spacex-page .sx-doors{grid-template-columns:1fr}
 .spacex-page .sx-door{flex-direction:row}
 .spacex-page .sx-door-media{flex:0 0 40%;aspect-ratio:auto;min-height:260px}
@@ -3685,9 +3680,9 @@ html.sx-js .spacex-page .sx-reveal.is-in{opacity:1;transform:none}
 @media (max-width:900px){
 .spacex-page .section-head{grid-template-columns:1fr}
 .spacex-page .sx-hero{min-height:0}
-.spacex-page .sx-hero-inner{grid-template-columns:1fr;padding-top:clamp(150px,34vh,300px)}
+.spacex-page .sx-hero-inner{grid-template-columns:1fr;padding-top:180px;padding-bottom:40px;gap:30px}
 .spacex-page .sx-hero::before{background:linear-gradient(180deg,rgba(5,6,7,.3) 0%,rgba(5,6,7,.15) 30%,rgba(5,6,7,.86) 62%,var(--bg) 100%)}
-.spacex-page .sx-hero h1{font-size:clamp(56px,19vw,128px)}
+.spacex-page .sx-hero h1{font-size:clamp(68px,17vw,116px)}
 .spacex-page .sx-next{max-width:460px}
 .spacex-page .breaking-card{grid-template-columns:1fr}
 .spacex-page .breaking-card img{min-height:0;aspect-ratio:16/9}
@@ -3697,11 +3692,11 @@ body:has(.spacex-page) .nav{flex-wrap:nowrap;justify-content:flex-start;max-widt
 body:has(.spacex-page) .nav::-webkit-scrollbar{display:none}
 body:has(.spacex-page) .nav a{flex:none}
 main:has(>.spacex-page)>.reader-tools .reader-quick{flex-basis:100%}
-.spacex-page .sx-kpis{grid-template-columns:1fr}
-.spacex-page .sx-kpi,.spacex-page .sx-kpi:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:14px 0;border-left:0;border-bottom:1px solid var(--sx-edge)}
-.spacex-page .sx-kpi:first-child{padding-top:0}
-.spacex-page .sx-kpi:last-child{border-bottom:0}
-.spacex-page .sx-kpi span{margin:0;text-align:right}
+.spacex-page .sx-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.spacex-page .sx-kpi,.spacex-page .sx-kpi:first-child{display:block;padding:16px 10px;border:1px solid rgba(159,190,213,.2)}
+.spacex-page .sx-kpi:first-child{padding-top:16px}
+.spacex-page .sx-kpi b{font-size:clamp(22px,6.7vw,34px)}
+.spacex-page .sx-kpi span{margin:8px 0 0;text-align:left;font-size:11px}
 .spacex-page .sx-dash{background-position:right -300px center,0 0}
 .spacex-page .sx-door{flex-direction:column}
 .spacex-page .sx-door-media{flex:none;aspect-ratio:16/9;min-height:0}
@@ -3712,6 +3707,56 @@ main:has(>.spacex-page)>.reader-tools .reader-quick{flex-basis:100%}
 @media (prefers-reduced-motion:reduce){
 .spacex-page *,.spacex-page *::before,.spacex-page *::after{animation:none!important;transition:none!important}
 html.sx-js .spacex-page .sx-reveal{opacity:1;transform:none}
+}
+
+/* Accessi immediati e countdown Starship separato dall'hero. */
+.spacex-page .sx-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.spacex-page .sx-hero-actions .button{justify-content:center;min-height:46px;padding:14px 20px}
+.spacex-page .sx-hero-actions .button.secondary{background:rgba(7,15,23,.65);border-color:rgba(255,255,255,.4)}
+.spacex-page .sx-flight-brief{margin-top:28px}
+.spacex-page .sx-flight-brief .flight16-window{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:6px 40px;margin:0;padding:24px 26px;border:1px solid rgba(242,184,75,.35);border-left:3px solid var(--sx-gold);border-radius:12px;background:#111b25}
+.spacex-page .sx-flight-brief .flight-window-heading{grid-column:1;grid-row:1;justify-content:flex-start;flex-wrap:wrap}
+.spacex-page .sx-flight-brief .flight-window-heading h4{font-size:15px;letter-spacing:0;text-transform:none;color:#f5d58b}
+.spacex-page .sx-flight-brief .flight-window-badge{color:#f5d58b;border-color:rgba(242,184,75,.45)}
+.spacex-page .sx-flight-brief .flight-window-state{grid-column:1;grid-row:2;margin:4px 0;font-size:13px}
+.spacex-page .sx-flight-brief .flight-window-digits{grid-column:2;grid-row:1/5;align-self:center;gap:8px}
+.spacex-page .sx-flight-brief .flight-window-digits b{font-size:30px;font-weight:750;letter-spacing:-.03em}
+.spacex-page .sx-flight-brief .flight-window-date{grid-column:1;grid-row:3;margin:4px 0;font-size:18px}
+.spacex-page .sx-flight-brief .flight-window-zones{grid-column:1;grid-row:4;font-size:12px}
+.spacex-page .sx-flight-brief .flight-window-note,.spacex-page .sx-flight-brief .flight-window-links,.spacex-page .sx-flight-brief noscript{grid-column:1/-1;font-size:13px;line-height:1.7;color:#bdcbd6}
+.spacex-page .sx-flight-brief .flight-window-note{padding-top:14px;margin-top:14px;border-top:1px solid var(--sx-edge)}
+.spacex-page .sx-flight-brief .flight-window-links{margin-bottom:0}
+.spacex-page .sx-launch-details{border-block:1px solid var(--sx-edge)}
+.spacex-page .sx-launch-details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;list-style:none;color:#b6def5;font-size:13px;font-weight:650;cursor:pointer}
+.spacex-page .sx-launch-details summary::-webkit-details-marker{display:none}
+.spacex-page .sx-launch-details summary::after{content:"+";font:400 22px/1 system-ui}
+.spacex-page .sx-launch-details[open] summary::after{content:"−"}
+.spacex-page .sx-launch-details[open] .launch-summary{padding:4px 0 16px}
+.spacex-page .sx-launch-details summary:focus-visible{outline:2px solid var(--sx-gold);outline-offset:3px}
+.spacex-page .sx-next,.spacex-page .launch,.spacex-page .sx-door{overflow-wrap:break-word}
+body:has(.spacex-page) .nav a{min-height:28px;display:inline-flex;align-items:center}
+body:has(.spacex-page) .nav a.active{color:var(--accent);box-shadow:0 2px 0 var(--accent)}
+@media(max-width:900px){
+.spacex-page .sx-next{width:100%;max-width:none}
+.spacex-page .sx-hero::before{background:linear-gradient(180deg,rgba(5,6,7,.2),rgba(5,6,7,.7) 32%,#050607 86%)}
+}
+@media(max-width:680px){
+main:has(>.spacex-page)>.reader-tools .reader-quick{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;width:100%}
+main:has(>.spacex-page)>.reader-tools .reader-quick label{min-width:0}
+main:has(>.spacex-page)>.reader-tools .reader-quick input{min-height:44px;font-size:16px}
+main:has(>.spacex-page)>.reader-tools .reader-quick button{min-height:44px}
+.spacex-page .sx-flight-brief .flight16-window{display:flex;flex-direction:column;gap:6px;padding:20px 16px}
+.spacex-page .sx-flight-brief .flight-window-digits{width:100%;margin:12px 0 4px}
+.spacex-page .sx-flight-brief .flight-window-heading{justify-content:space-between}
+.spacex-page .sx-flight-brief .flight-window-note{margin-top:10px}
+.spacex-page .sx-hero-inner{padding-top:140px}
+.spacex-page .sx-hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spacex-page .sx-hero-actions .button{font-size:10px;letter-spacing:.045em;padding:12px 8px}
+.spacex-page .breaking-card>div{padding:24px 20px}
+.spacex-page .breaking-card img{max-height:300px}
+.spacex-page .sx-next-clock b{font-size:28px}
+body:has(.spacex-page) .topbar{flex-wrap:wrap;gap:14px}
+body:has(.spacex-page) .nav{width:100%;min-width:0}
 }
 """
 
@@ -3762,83 +3807,34 @@ def sx_next_launch(item):
 
 
 def sx_page_script():
-    # Dopo countdown_script(): riusa la sua countdown(iso) per l'orologio dell'hero.
+    # I valori dello storico restano sempre visibili, senza animazioni da zero.
+    # countdown_script() fornisce la stessa funzione usata nell'agenda.
     return r"""<script>
 (function(){
   var root = document.querySelector('.spacex-page');
-  if (!root) return;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  var next = root.querySelector('.sx-next[data-iso]');
-  if (next && typeof countdown === 'function') {
-    var cells = {};
-    ['d','h','m','s'].forEach(function(k){ cells[k] = next.querySelector('[data-u="' + k + '"]'); });
-    if (Number.isFinite(new Date(next.dataset.iso).getTime())) {
-      var tickNext = function(){
-        var parts = countdown(next.dataset.iso);
-        ['d','h','m','s'].forEach(function(k, i){ if (cells[k]) cells[k].textContent = parts[i]; });
-      };
-      tickNext();
-      setInterval(tickNext, 1000);
-    }
-  }
-
-  function countUp(el){
-    var original = el.textContent;
-    var target = parseFloat(el.getAttribute('data-value'));
-    var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
-    var suffix = el.getAttribute('data-suffix') || '';
-    if (!Number.isFinite(target)) return;
-    var start = null, dur = 1400;
-    function fmt(v){
-      var s = v.toFixed(dec);
-      if (dec === 0) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-      return s + suffix;
-    }
-    function step(ts){
-      if (start === null) start = ts;
-      var p = Math.min(1, (ts - start) / dur);
-      el.textContent = p < 1 ? fmt(target * (1 - Math.pow(1 - p, 4))) : original;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    el.textContent = fmt(0);
-    requestAnimationFrame(step);
-  }
-
-  if (reduce || !('IntersectionObserver' in window)) return;
-  document.documentElement.classList.add('sx-js');
-  var groups = ['.section-head', '.breaking-card', '.sx-dash-title', '.sx-kpi', '.sx-status', '.sx-door', '.launch', '.sx-launches-actions'];
-  var seen = new Map();
-  groups.forEach(function(sel){
-    root.querySelectorAll(sel).forEach(function(el){
-      var n = seen.get(el.parentNode) || 0;
-      seen.set(el.parentNode, n + 1);
-      el.style.setProperty('--sx-delay', Math.min(n, 5) * 90 + 'ms');
-      el.classList.add('sx-reveal');
-    });
+  var next = root && root.querySelector('.sx-next[data-iso]');
+  if (!next || typeof countdown !== 'function') return;
+  if (!Number.isFinite(new Date(next.dataset.iso).getTime())) return;
+  var cells = ['d','h','m','s'].map(function(k){
+    return next.querySelector('[data-u="' + k + '"]');
   });
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if (!entry.isIntersecting) return;
-      var el = entry.target;
-      io.unobserve(el);
-      el.classList.add('is-in');
-      var num = el.querySelector('.sx-count[data-value]');
-      if (num) countUp(num);
-      // A comparsa finita si tolgono le classi, così tornano le transizioni di hover.
-      setTimeout(function(){
-        el.classList.remove('sx-reveal', 'is-in');
-        el.style.removeProperty('--sx-delay');
-      }, 1700);
+  function tickNext(){
+    var parts = countdown(next.dataset.iso);
+    cells.forEach(function(cell, i){
+      if (cell && cell.textContent !== parts[i]) cell.textContent = parts[i];
     });
-  }, {rootMargin: '0px 0px -8% 0px', threshold: 0.08});
-  root.querySelectorAll('.sx-reveal').forEach(function(el){ io.observe(el); });
+  }
+  tickNext();
+  setInterval(tickNext, 1000);
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden) tickNext();
+  });
 })();
 </script>"""
 
 
 def render_spacex(data):
-    # Restyling novembre 2026: stesso contenuto di prima (porte raggruppate, cruscotto,
+    # Restyling dicembre 2026: stesso contenuto di prima (porte raggruppate, cruscotto,
     # anteprima lanci), rivestito da css/spacex-restyle.css. Le porte restano qui, non
     # in nav globale. Non appiattire in un unico mucchio di bottoni o metriche-romanzo.
     f = data["falcon"]["metrics"]
@@ -3849,9 +3845,15 @@ def render_spacex(data):
         else '<div class="panel"><p class="muted">Nessun T-0 puntuale disponibile al momento.</p></div>'
     )
     next_launch = sx_next_launch(upcoming_exact[0]) if upcoming_exact else ""
-    flight16_card = flight16_countdown(data, FLIGHT16_HERO_STYLE)
-    if flight16_card:
-        next_launch = f'<div class="sx-hero-side">{next_launch}{flight16_card}</div>'
+    # La programmazione indicativa di Starship resta separata dal T-0 Falcon.
+    flight16_card = flight16_countdown(data)
+    flight16_brief = f'<div class="sx-flight-brief">{flight16_card}</div>' if flight16_card else ""
+    # Anteprime più snelle; testo e fonti restano leggibili anche senza JavaScript.
+    upcoming_block = re.sub(
+        r'<div class="launch-summary">([\s\S]*?)</div>',
+        r'<details class="sx-launch-details"><summary>Missione e aggiornamenti</summary><div class="launch-summary">\1</div></details>',
+        upcoming_block,
+    )
     starship_stato = f"{starship_completed_count(data)} voli integrati nel dossier di sviluppo"
     flight15_date, _, _, flight15_time = flight15_window_times()
     pct = percent(f["tasso"])
@@ -3896,15 +3898,15 @@ def render_spacex(data):
   <p class="sx-credit">Foto: {escape(hero['credit'])}</p>
   <div class="sx-hero-inner">
     <div class="sx-hero-copy">
-      <p class="eyebrow">Sezione attiva</p>
+      <p class="eyebrow">Rivoluzione Spaziale · Dossier SpaceX</p>
       <h1>SpaceX</h1>
-      <p class="subtitle">L&#x27;area SpaceX raccoglie la parte viva del sito: agenda dei lanci, storico Falcon, riuso dei booster e sviluppo Starship.</p>
+      <p class="subtitle">Lanci, riuso, persone e nuove frontiere. Tutta SpaceX, dai primi Falcon alle sfide di Starship.</p>
+      <nav class="sx-hero-actions" aria-label="Accessi rapidi SpaceX"><a class="button" href="lanci-imminenti.html">Segui i lanci</a><a class="button secondary" href="#esplora-spacex">Esplora la sezione</a></nav>
     </div>
     {next_launch}
   </div>
 </section>
-{render_company_breaking("spacex")}
-<section class="sx-dash">
+<section class="sx-dash" id="cruscotto-spacex">
   <div class="sx-wrap">
     <h2 class="sx-dash-title">Cruscotto rapido</h2>
     <div class="sx-dash-grid">
@@ -3914,14 +3916,16 @@ def render_spacex(data):
         <div class="status-stack">{starship_status}</div>
       </div>
     </div>
+    {flight16_brief}
     {flight15_window_countdown(data)}
   </div>
 </section>
-<section class="sx-machine">
+{render_company_breaking("spacex")}
+<section class="sx-machine" id="esplora-spacex">
   <div class="sx-wrap">
     <div class="section-head">
-      <h2>Macchina operativa</h2>
-      <p>SpaceX non viene trattata come una semplice azienda di lanci. Qui e il primo laboratorio della nuova industria spaziale: cadenza, costi, recupero, riuso, infrastrutture e sviluppo rapido nello stesso sistema.</p>
+      <h2>Esplora SpaceX</h2>
+      <p>Segui le missioni, consulta i dati o entra nei capitoli della storia. Tre percorsi per orientarti fra notizie, infrastrutture e approfondimenti.</p>
     </div>
     <div class="sx-doors">
 {doors}
@@ -3933,7 +3937,7 @@ def render_spacex(data):
   <div class="sx-wrap">
     <div class="section-head">
       <h2>Prossimi lanci</h2>
-      <p>Anteprima dei T-0 piu vicini, ripulita dai voli gia avvenuti e allineata alla pagina agenda. Per finestre NET e fonti complete resta la sezione dedicata.</p>
+      <p>I prossimi decolli, con gli orari italiani in evidenza. Apri i dettagli delle missioni o consulta l’agenda completa per finestre e fonti.</p>
     </div>
     {upcoming_block}
     <div class="actions sx-launches-actions">
