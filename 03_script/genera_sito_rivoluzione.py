@@ -2030,7 +2030,7 @@ def flight16_pending(data):
     return completed < 16 and latest < 16
 
 
-def flight16_countdown(data, style=""):
+def flight16_countdown(data, style="", *, compact=False):
     if not flight16_pending(data):
         return ""
     cfg = FLIGHT16_COUNTDOWN
@@ -2042,17 +2042,24 @@ def flight16_countdown(data, style=""):
     zones = f"{utc:%H:%M} UTC del {utc.day} {MONTHS_IT[utc.month]} · {texas:%H:%M} in Texas ({texas.tzname()})"
     links = " · ".join(f'<a href="{escape(url)}">{escape(label)}</a>' for label, url in cfg["sources"])
     style_attr = f' style="{style}"' if style else ""
+    title = "Starship Flight 16 · prima finestra NOTAM"
+    badge = "NON È IL T-0"
+    if compact:
+        title = "Flight 16"
+        badge = "T-0 da confermare"
+    details = '<details class="sx-notices"><summary>Avvisi FAA, FCC e fonti</summary>' if compact else ""
+    close_details = "</details>" if compact else ""
     return f'''<div class="flight-window flight16-window" data-launch-window data-window-kind="notice" data-start="{cfg['start']}" data-end="{cfg['end']}" data-checked="{cfg['checked']}" aria-labelledby="flight16-window-title"{style_attr}>
-      <div class="flight-window-heading"><h4 id="flight16-window-title">Starship Flight 16 · prima finestra NOTAM</h4><span class="flight-window-badge">NON È IL T-0</span></div>
-      <p class="flight-window-state" data-window-state role="status" aria-live="polite">Conto alla rovescia alla finestra di sicurezza</p>
+      <div class="flight-window-heading"><h4 id="flight16-window-title">{title}</h4><span class="flight-window-badge">{badge}</span></div>
+      <p class="flight-window-state" data-window-state role="status" aria-live="polite">{"Prima finestra di sicurezza NOTAM, non l’orario di decollo" if compact else "Conto alla rovescia alla finestra di sicurezza"}</p>
       <div class="flight-window-digits" role="timer" aria-label="Tempo rimanente alla prima finestra NOTAM di Flight 16, non al decollo" aria-live="off">
         <div><b data-window-part="days">--</b><span>giorni</span></div><div><b data-window-part="hours">--</b><span>ore</span></div><div><b data-window-part="minutes">--</b><span>minuti</span></div><div><b data-window-part="seconds">--</b><span>secondi</span></div>
       </div>
       <p class="flight-window-date"><time datetime="{cfg['start']}">{date_label}</time></p>
       <p class="flight-window-zones">{zones}</p>
-      <p class="flight-window-note"><strong>FINESTRA TECNICA, T-0 NON CONFERMATO:</strong> {escape(cfg['note'])}</p>
+      {details}<p class="flight-window-note"><strong>FINESTRA TECNICA, T-0 NON CONFERMATO:</strong> {escape(cfg['note'])}</p>
       <p class="flight-window-note"><strong>FCC:</strong> {escape(cfg['fcc_note'])}</p>
-      <p class="flight-window-links">Fonti (verifica {cfg['checked']}): {links}</p>
+      <p class="flight-window-links">Fonti (verifica {cfg['checked']}): {links}</p>{close_details}
       <noscript><p class="flight-window-note">Per i secondi in tempo reale occorre JavaScript. Data e orario restano consultabili qui sopra.</p></noscript>
     </div>'''
 
@@ -2433,6 +2440,11 @@ def render_company_breaking(company_slug):
     if not items:
         return ""
     cards = "\n".join(story_breaking_card_html(item) for item in items)
+    if company_slug == "spacex":
+        return f'''<section class="sx-news" id="breaking-news" aria-labelledby="sx-news-title">
+  <div class="sx-heading"><h2 id="sx-news-title"><span class="sx-flash">{sx_icon("news")}</span>Breaking news</h2><a href="notizie.html">Tutte le notizie</a></div>
+  <div class="story-list">{cards}</div>
+</section>'''
     return f"""
 <section class="breaking-news-section" id="breaking-news">
   <div class="inner">
@@ -2635,7 +2647,7 @@ def launch_slug(item):
     return slug or "lancio"
 
 
-def render_launch_cards(launches, compact=False, tools=True):
+def render_launch_cards(launches, compact=False, tools=True, *, preview=False):
     cards = []
     for item in launches:
         tags = launch_filter_tags(item)
@@ -2679,6 +2691,36 @@ def render_launch_cards(launches, compact=False, tools=True):
         )
         tags_attr = escape(" ".join(tags))
         slug = escape(launch_slug(item))
+        if preview:
+            dt = parse_launch_iso(iso)
+            dt = (dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)).astimezone(ROME_TZ)
+            # Il summary richiede testo ed elementi in linea.
+            countdown = countdown.replace("<div", "<span").replace("</div>", "</span>")
+            name = escape(str(item.get("name") or "Missione"))
+            cards.append(f"""<article class="launch" data-iso="{escape(iso)}" data-tags="{tags_attr}" data-slug="{slug}" data-name="{escape(str(item.get('name') or 'Missione'))}" data-site="{escape(str(item.get('site') or ''))}" data-rocket="{escape(str(item.get('rocket') or ''))}" data-net="{'1' if is_net else '0'}" id="missione-{slug}">
+  <details class="sx-launch-details">
+    <summary>
+      <time datetime="{escape(iso)}" data-local="{escape(local_label)}"><b>{dt.day:02}</b> {MONTHS_IT[dt.month][:3]}</time>
+      <span class="sx-mission-title"><b>{name}</b><span>{escape(str(item.get('rocket') or ''))}</span></span>
+      <span class="sx-local-time"><b>{dt:%H:%M} {dt.tzname()}</b><span>{escape(sx_site(item))}</span></span>
+      {countdown}
+      <span class="sx-expand" aria-hidden="true"></span>
+    </summary>
+    <div class="sx-mission-body">
+      <h3>{name}</h3>
+      <p>{escape(local_label)} · {escape(str(item.get('dateLabel') or ''))}</p>
+      <p>{escape(str(item.get('site') or ''))}</p>
+      <p>{escape(str(item.get('payload') or ''))}</p>
+      <div class="launch-meta">{meta_rows}</div>
+      <div class="launch-summary">
+        <p>{escape(str(item.get('summary') or ''))}</p>
+        <p class="muted">{escape(str(item.get('news') or item.get('status') or ''))}</p>
+      </div>
+      <div class="source-links">{sources}</div>
+    </div>
+  </details>
+</article>""")
+            continue
         cards.append(
             f"""<article class="launch" data-iso="{escape(iso)}" data-tags="{tags_attr}" data-slug="{slug}" data-name="{escape(str(item.get('name') or 'Missione'))}" data-site="{escape(str(item.get('site') or ''))}" data-rocket="{escape(str(item.get('rocket') or ''))}" data-net="{'1' if is_net else '0'}">
   <div class="launch-top">
@@ -3486,288 +3528,312 @@ def page_hero(title, eyebrow, copy, construction=False):
 """
 
 
-SPACEX_RESTYLE_VERSION = "20261213-editorial-1"
-
-# Immagini della sezione SpaceX (path relativi da sezioni/). Per cambiarle basta
-# sostituire src/alt/credit qui: layout e stile restano invariati.
-SPACEX_HERO_IMAGE = {
-    "src": "../documenti%20per%20sito/assets_starship_flight15_orbita/f15-raptor-torre.jpg",
-    "alt": "I Raptor di Booster 22 accesi accanto alla torre del Pad 2 di Starbase durante Starship Flight 15",
-    "credit": "SpaceX",
-    "width": 2000,
-    "height": 1333,
+# Stile della sola sezione SpaceX, rigenerato insieme alla pagina.
+SPACEX_RESTYLE_CSS = r"""/* Solo la pagina SpaceX. La sorgente è in genera_sito_rivoluzione.py. */
+@font-face{font-family:"Instrument Sans";src:url("instrument-sans-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
+.sx-page{
+  --sx-blue:#71caff;--sx-bg:#070d16;--sx-surface:#0d1826;--sx-rule:#243445;--sx-muted:#b2c2d4;
+  --sx-gap:clamp(18px,5.7vw,100px);--sx-max:1240px;--sx-header:72px;
+  overflow-x:clip;background:var(--sx-bg);font:400 1rem/1.5 "Instrument Sans","Segoe UI",sans-serif;color:#f6f9ff;
 }
-SPACEX_DOORS = [
-    {
-        "num": "01",
-        "title": "Vivo ora",
-        "copy": "Agenda, Starship e notizie in corso.",
-        "image": "../documenti%20per%20sito/assets_starship_flight15_orbita/f15-liftoff.jpg",
-        "alt": "Decollo di Starship Flight 15 dal Pad 2 di Starbase, 13 novembre 2026",
-        "credit": "SpaceX",
-        "links": [
-            ("Lanci imminenti", "lanci-imminenti.html", True),
-            ("Starship", "starship.html", False),
-            ("Notizie", "notizie.html", False),
-        ],
-    },
-    {
-        "num": "02",
-        "title": "Macchina",
-        "copy": "Storico dei lanci SpaceX, pad e mappa dei siti.",
-        "image": "../documenti%20per%20sito/assets_sda_t1tla/sda-t1tlc-lancio-slc4e.jpg",
-        "alt": "Un Falcon 9 decolla da SLC-4E, Vandenberg",
-        "credit": "U.S. Space Force",
-        "links": [
-            ("Storico lanci", "storico-lanci.html", False),
-            ("Pad di lancio", "pad-di-lancio.html", False),
-            ("Localita SpaceX", "localita-spacex.html", False),
-        ],
-    },
-    {
-        "num": "03",
-        "title": "Lettura",
-        "copy": "Storia narrata, monografie, analisi originali e guida per vedere un lancio.",
-        "image": "assets/lancio13/starship-flight13-pad.jpg",
-        "alt": "Starship Flight 13 sulla rampa di Starbase al tramonto",
-        "credit": "SpaceX, CC BY 2.0",
-        "links": [
-            ("Storia", "storia-spacex.html", False),
-            ("Programmi e monografie", "monografie-spacex.html", False),
-            ("Analisi originali e metodo", "../analisi/spacex/index.html", False),
-            ("Vedere un lancio da SLC-40", "guida-lancio-slc40.html", False),
-        ],
-    },
-]
+.sx-page [hidden]{display:none!important}
+.sx-page :is(a,button,summary,input):focus-visible{outline:3px solid #ffc775;outline-offset:4px}
+.sx-page :is(button,input){font:inherit;color:inherit}
+.sx-page :is(button,summary){cursor:pointer}
+.sx-page button{border:0;background:none;padding:0}
+.sx-page summary{list-style:none}
+.sx-page summary::-webkit-details-marker{display:none}
+.sx-page :is(section,p,h2,h3,figure){padding:0;margin:0;border:0;text-transform:none}
+.sx-page :is(section,article,main){scroll-margin-top:calc(var(--sx-header) + 18px)}
+.sx-page .sx-wrap{width:min(calc(100% - var(--sx-gap) * 2),var(--sx-max));margin-inline:auto}
+.sx-icon{display:inline-block;flex:none;width:1.25em;height:1.25em}
+.sx-skip{position:fixed;top:-10rem;left:1rem;background:#0d1826;padding:12px;z-index:60}
+.sx-skip:focus{top:1rem}
+.sx-header{background:rgba(6,13,23,.96);padding:0;border-color:rgba(166,203,239,.14)}
+.sx-header .sx-wrap,.sx-header .brand,.sx-header .nav,.sx-search summary{display:flex;align-items:center}
+.sx-header .sx-wrap{min-height:var(--sx-header);justify-content:space-between;gap:24px;position:relative}
+.sx-header .brand{gap:10px;font-size:.92rem;font-weight:700;letter-spacing:.1em;line-height:1.16}
+.sx-header .brand svg{width:44px}
+.sx-header .brand span{color:white}
+.sx-header .brand b{color:var(--sx-blue);font-weight:inherit}
+.sx-header .nav{gap:clamp(16px,1.9vw,32px);font-size:.95rem;letter-spacing:0;font-weight:550;text-transform:none;flex-wrap:nowrap}
+.sx-header .nav a,.sx-search summary{display:flex;align-items:center;min-height:var(--sx-header);color:#cfdaea;opacity:1;position:relative}
+.sx-header .nav .active,.sx-header .nav a:hover,.sx-search summary:hover,.sx-search[open] summary{color:var(--sx-blue)}
+.sx-header .nav .active:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--sx-blue)}
+.sx-search summary{gap:9px;font-size:.95rem;font-weight:550;justify-content:center;min-width:44px}
+.sx-search summary:before{content:"";height:24px;width:1px;background:var(--sx-rule);margin-right:15px}
+.sx-search .sx-icon{width:21px;height:21px}
+.sx-search-body{position:absolute;background:var(--sx-surface);border:1px solid #35495e;border-radius:12px;box-shadow:0 20px 70px #0009;top:calc(100% + 10px);right:0;width:min(100%,410px);padding:22px;z-index:31}
+.sx-search form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 8px}
+.sx-search label{grid-column:1/-1;font-weight:600}
+.sx-search input{border:1px solid #476178;background:var(--sx-bg);border-radius:6px;min-width:0;padding:10px}
+.sx-search-body a{display:inline-block;color:var(--sx-blue);margin-top:16px}
+.sx-header .sx-menu:not([hidden]){display:none}
+.sx-page .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 21px;min-height:48px;font-size:.96rem;line-height:1.3;font-weight:650;letter-spacing:0;text-transform:none;color:#03111e;background:var(--sx-blue);border:1px solid transparent;border-radius:7px;transition:background .2s,border-color .2s}
+.sx-page .button:hover{background:#ace3ff}
+.sx-page .button.secondary,.sx-gallery button{background:#07112077;border:1px solid #ffffff63;color:white;backdrop-filter:blur(8px)}
+.sx-page .secondary:hover,.sx-gallery button:hover{background:#27405a99;border-color:#fff}
+.sx-page .sx-hero{position:relative;overflow:clip;isolation:isolate;background:#060d17}
+.sx-hero-media,.sx-slide,.sx-slide:after{position:absolute;inset:0;pointer-events:none}
+.sx-slide img{position:absolute;right:0;top:0;width:66%;height:100%;object-fit:cover;object-position:50% 40%;mask-image:linear-gradient(90deg,transparent 0%,black 28%)}
+.sx-slide:nth-child(2) img{object-position:center 4%}
+.sx-slide:nth-child(4) img{object-position:center 22%}
+.sx-slide:after{content:"";background:linear-gradient(90deg,#060d17 4%,rgba(6,13,23,.9) 22%,rgba(6,13,23,.48) 42%,transparent 65%),linear-gradient(0deg,#070d16 0%,rgba(7,13,22,.55) 10%,transparent 28%,transparent 74%,rgba(5,12,25,.22))}
+.sx-slide figcaption{position:absolute;right:max(calc((100vw - var(--sx-max))/2),var(--sx-gap));bottom:66px;display:flex;align-items:center;gap:12px;padding-right:116px;font-size:.875rem;line-height:1.2;font-weight:550;text-shadow:0 1px 5px #000;z-index:1}
+.sx-slide figcaption a{pointer-events:auto;font-weight:450;color:#dce7f1;border-left:1px solid #ffffff66;padding-left:12px}
+.sx-slide figcaption a:hover,.sx-search-body a:hover,.sx-heading a:hover,.sx-footer a:hover{text-decoration:underline;text-underline-offset:4px}
+.sx-hero-inner{position:relative;display:flex;align-items:center;min-height:clamp(465px,38vw,600px);padding:55px 0 106px;pointer-events:none}
+.sx-hero-copy,.sx-gallery{pointer-events:auto}
+.sx-hero-copy{width:min(490px,45%)}
+.sx-hero-copy .eyebrow,.sx-next-label{display:flex;align-items:center;gap:12px;font-size:.78rem;line-height:1.5;color:var(--sx-blue);letter-spacing:.16em;font-weight:700;text-transform:uppercase}
+.sx-hero-copy .eyebrow:before{content:"";width:38px;height:2px;background:currentColor}
+.sx-hero h1{font-size:clamp(5rem,9vw,8.5rem);line-height:1.03;font-weight:650;color:white;letter-spacing:-.035em;text-transform:none;margin:11px 0 20px -.05em}
+.sx-hero .subtitle{font-size:clamp(1.15rem,1.52vw,1.38rem);font-weight:425;line-height:1.52;color:#dde7f3;text-wrap:pretty;letter-spacing:-.012em}
+.sx-hero-actions{display:flex;gap:14px;margin-top:30px}
+.sx-gallery{display:flex;gap:10px;position:absolute;bottom:52px;right:0;z-index:2}
+.sx-gallery button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.sx-page .sx-dash{position:relative;z-index:2;margin-top:-22px}
+.sx-next,.sx-next-empty{background:linear-gradient(108deg,#12273b,#0d1826 48%,#101e2f);border:1px solid #334b61;border-radius:14px;padding:24px clamp(22px,2.4vw,36px);display:flex;align-items:center;justify-content:space-between;gap:20px;transition:border-color .2s}
+.sx-next:hover,.sx-next-empty:hover{border-color:var(--sx-blue)}
+.sx-mission{display:grid;min-width:0;gap:5px}
+.sx-next-label{letter-spacing:.12em;font-size:.76rem;gap:9px}
+.sx-next-label:before{content:"";border-radius:50%;height:7px;width:7px;background:var(--sx-blue);box-shadow:0 0 0 4px #72caff18}
+.sx-next-name{font-size:clamp(1.5rem,2.05vw,2rem);line-height:1.12;letter-spacing:-.025em;font-weight:650;overflow-wrap:anywhere}
+.sx-vehicle,.sx-where{color:#c3d2e0;font-size:.975rem}
+.sx-where{display:grid;gap:10px;max-width:320px;overflow-wrap:anywhere;flex-shrink:0}
+.sx-where>span,.sx-where time{display:flex;gap:11px;align-items:center}
+.sx-where time{color:white;font-weight:600}
+.sx-where .sx-icon{color:var(--sx-blue);width:18px}
+.sx-next-clock,.sx-page .flight-window-digits{display:grid;grid-template-columns:repeat(4,1fr);gap:0;flex-shrink:0;text-align:center}
+.sx-next-clock{padding-left:clamp(12px,2vw,28px);border-left:1px solid #ffffff30}
+.sx-next-clock>span{display:grid;position:relative;min-width:clamp(64px,5.6vw,86px)}
+.sx-next-clock b,.sx-page .flight-window-digits b{font:600 clamp(2rem,3.2vw,3rem)/1.08 "Instrument Sans","Segoe UI",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.005em;color:#f8fbff}
+.sx-next-clock i,.sx-page .flight-window-digits span{color:var(--sx-muted);font:500 .8rem/1.3 "Instrument Sans","Segoe UI",sans-serif;text-transform:none;letter-spacing:.02em;margin-top:5px}
+.sx-next-clock>span+span:before{content:":";position:absolute;left:0;top:0;transform:translateX(-50%);color:var(--sx-blue);font-size:clamp(1.75rem,2.7vw,2.5rem);line-height:1.1}
+.sx-next-cta,.sx-heading a{color:var(--sx-blue);font-size:.96rem;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.sx-next-cta{flex:none;padding:11px 14px;border:1px solid #6fcaff69;border-radius:7px}
+.sx-next-cta .sx-icon{width:16px}
+.sx-next:hover .sx-next-cta{background:#71caff14}
+.sx-kpis{display:grid;grid-template-columns:repeat(4,1fr);padding:30px 0;border-bottom:1px solid var(--sx-rule)}
+.sx-kpi,.sx-chart{display:flex;align-items:center;justify-content:center;gap:21px}
+.sx-kpis>a+a{border-left:1px solid var(--sx-rule)}
+.sx-kpi .sx-icon{width:36px;height:36px;stroke-width:1.35;color:var(--sx-blue)}
+.sx-kpi b{display:block;font-size:clamp(2rem,2.7vw,2.6rem);line-height:1.12;letter-spacing:-.018em;font-weight:600}
+.sx-kpi span span,.sx-chart>span:last-child,.sx-page .sx-note{font-size:.92rem;color:var(--sx-muted);margin-top:5px;display:block}
+.sx-kpis a:hover :is(b,span span),.sx-chart:hover span:last-child{color:var(--sx-blue)}
+.sx-chart{flex-direction:column;gap:0}
+.sx-bars{height:42px;width:min(180px,78%);display:flex;align-items:flex-end;gap:0;border-bottom:1px solid #405369}
+.sx-bars i{display:flex;align-items:end;flex:1;height:100%;padding-inline:1px}
+.sx-bars i:after{content:"";width:100%;height:var(--volume);background:var(--sx-blue);border-radius:1px 1px 0 0}
+.sx-bars i:last-child:after{background:#ffbf63}
+.sx-bars i:hover{background:#5fc1fd26}
+.sx-bars i:hover:after{background:white}
+.sx-chart-key{line-height:1.55;text-align:center;min-height:1.55em}
+.sx-chart small{font-size:.85rem;margin-left:6px;color:#c9d6e5}
 
-# Foglio di stile della sezione SpaceX, scritto in css/spacex-restyle.css da render().
-# Tutte le regole sono confinate a .spacex-page (o a :has(.spacex-page)), quindi le
-# altre pagine del sito non cambiano. Il markup dei lanci e delle breaking resta
-# quello condiviso: qui viene solo rivestito.
-SPACEX_RESTYLE_CSS = r""".spacex-page{--sx-accent:var(--accent,#69c8ff);--sx-gold:var(--gold,#f2b84b);--sx-coral:#ff7a66;--sx-card:#0b1015;--sx-edge:rgba(255,255,255,.12);--sx-edge-strong:rgba(255,255,255,.24);--sx-radius:16px;--sx-ease:cubic-bezier(.2,.7,.2,1);--sx-gutter:clamp(18px,4vw,56px);--sx-orbits:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800' fill='none' stroke='%2369c8ff'%3E%3Cg stroke-opacity='.17' transform='rotate(-24 400 400)'%3E%3Cellipse cx='400' cy='400' rx='380' ry='150'/%3E%3Cellipse cx='400' cy='400' rx='296' ry='110'/%3E%3Cellipse cx='400' cy='400' rx='206' ry='70'/%3E%3C/g%3E%3Ccircle cx='400' cy='400' r='30' stroke-opacity='.3'/%3E%3Ccircle cx='747' cy='246' r='4.5' fill='%23f2b84b' stroke='none'/%3E%3Ccircle cx='131' cy='520' r='3' fill='%2369c8ff' stroke='none'/%3E%3C/svg%3E")}
-.spacex-page section{padding:clamp(48px,6vw,80px) var(--sx-gutter);border-top:0;scroll-margin-top:100px}
-.spacex-page .sx-wrap{max-width:1240px;margin:0 auto}
+/* Prima pagina: cronaca e programma di volo. */
+.sx-focus{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(28px,4.35vw,64px);padding-top:48px}
+.sx-focus .sx-status:only-child{grid-column:1/-1}
+.sx-heading,.sx-heading h2{display:flex;align-items:center;gap:14px}
+.sx-heading{justify-content:space-between;margin-bottom:24px;flex-wrap:wrap}
+.sx-heading h2{letter-spacing:-.036em;font-size:clamp(1.7rem,2.4vw,2.2rem);line-height:1.15;font-weight:650}
+.sx-heading a{min-height:40px}
+.sx-flash{color:#ff8266;display:grid;place-items:center}
+.sx-flash .sx-icon{width:30px}
+.sx-page .story-list{gap:36px}
+.sx-page .story-card.breaking-card{padding:0;display:block;background:none!important;border:none;box-shadow:none;transform:none}
+.sx-page .breaking-card img{height:clamp(195px,18vw,265px);object-position:center 35%;border:0;min-height:0;border-radius:12px}
+.sx-page .breaking-card small{margin:19px 0 10px;font-size:.875rem;letter-spacing:.015em;text-transform:none;font-weight:550;color:#ffab92!important}
+.sx-page .breaking-card h3{line-height:1.21;letter-spacing:-.022em;font-size:clamp(1.52rem,2vw,1.97rem);font-weight:650;text-wrap:pretty}
+.sx-page .breaking-card p{color:#bac9d8;line-height:1.6;font-size:1.03rem;margin-top:12px}
+.sx-page .breaking-card .button{color:var(--sx-blue);background:none;border:none;padding:0;min-height:34px;margin-top:9px}
+.sx-page .breaking-card:hover h3{color:var(--sx-blue)}
+.sx-status{min-width:0}
+.sx-page .flight-window{margin:0;padding:clamp(20px,2.2vw,32px);border:1px solid #33475b;background:linear-gradient(115deg,#112439,#0d1826 82%);border-radius:12px}
+.sx-page .flight-window-heading{flex-wrap:wrap;gap:10px}
+.sx-page .flight-window-heading h4{font-size:1.68rem;letter-spacing:-.02em;color:white;text-transform:none;font-weight:650;line-height:1.2}
+.sx-page .flight-window-badge{background:#ffbf6312;color:#ffcd83;border-color:#ffc0615c;font-size:.8rem;letter-spacing:.01em;font-weight:550;padding:4px 9px;border-radius:6px}
+.sx-page .flight-window-state{margin:14px 0 0;color:#d4dfeb;font-size:1rem}
+.sx-page .flight-window-digits{gap:9px;margin:22px 0}
+.sx-page .flight-window-digits>div{border:1px solid #34495d;border-radius:8px;background:#0713219c;padding:12px 0}
+.sx-page .flight-window-digits b{font-size:clamp(1.8rem,2.5vw,2.4rem);color:#ffd69b}
+.sx-page .flight-window-date{font-weight:600;font-size:1.1rem}
+.sx-page .flight-window-zones{font-size:.92rem;color:var(--sx-muted);margin-top:5px}
+.sx-page .flight-window-note,.sx-page .flight-window-links{font-size:.985rem;line-height:1.63;margin-top:16px;overflow-wrap:anywhere}
+.sx-notices{margin-top:20px;border-top:1px solid #32485f}
+.sx-notices summary{color:var(--sx-blue);display:flex;justify-content:space-between;align-items:center;font-weight:600;padding:14px 0 0;min-height:46px}
+.sx-notices summary:after,.sx-expand:before{content:"+";font:400 1.6rem/1 "Segoe UI",sans-serif}
+.sx-notices[open] summary:after,[open] .sx-expand:before{content:"−"}
+.sx-report{display:flex;align-items:center;gap:20px;margin-top:24px}
+.sx-report img{width:26%;height:auto;aspect-ratio:1.2;object-fit:cover;border-radius:9px}
+.sx-report b{display:block;font-size:1.12rem;line-height:1.32}
+.sx-report span span{display:block;line-height:1.5;color:var(--sx-muted);margin-top:6px}
+.sx-report:hover b{color:var(--sx-blue)}
+.sx-page .sx-launches,.sx-page .sx-machine{padding-top:48px;margin-top:48px;border-top:1px solid var(--sx-rule)}
+.sx-page .launch-grid.compact{display:block}
+.sx-page .launch{gap:0;min-height:auto;padding:0;border:0;border-radius:0;background:none;border-top:1px solid var(--sx-rule)}
+.sx-page .launch:last-child{border-bottom:1px solid var(--sx-rule)}
+.sx-launch-details summary{display:grid;grid-template-columns:.4fr 1.38fr 1.3fr 1.15fr 40px;gap:24px;align-items:center;padding:24px 12px}
+.sx-launch-details summary:hover,.sx-launch-details[open] summary{background:#10233685}
+.sx-launch-details time{display:grid;text-align:center;text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;color:var(--sx-blue);font-weight:650;line-height:1.3}
+.sx-launch-details time b{font-size:1.7rem;letter-spacing:-.025em}
+.sx-mission-title,.sx-local-time{display:grid;gap:3px;overflow-wrap:anywhere}
+.sx-mission-title b{font-weight:650;font-size:1.22rem}
+.sx-local-time b{font-size:1.1rem;font-weight:600}
+.sx-mission-title span,.sx-local-time span{font-size:.94rem;color:var(--sx-muted)}
+.sx-expand{width:38px;height:38px;border-radius:50%;border:1px solid #405469;color:var(--sx-blue);display:grid;place-items:center}
+.sx-launch-details .countdown{padding:0;margin:0;gap:0;display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.sx-launch-details .timebox{background:none;border:0;padding:0}
+.sx-launch-details .timebox strong{font:600 1.4rem/1.1 "Instrument Sans","Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:#e3eff8}
+.sx-launch-details .timebox span{font-size:.8rem;text-transform:none;font-weight:450;letter-spacing:0;color:var(--sx-muted)}
+.sx-page [data-elapsed] .countdown{display:block;font-size:.93rem;color:#ffc97c}
+.sx-mission-body{display:grid;gap:10px;background:#0d1826;padding:clamp(18px,3vw,34px);overflow-wrap:anywhere}
+.sx-mission-body .launch-meta{margin:10px 0}
+.sx-mission-body .launch-meta b{font-size:.78rem}
+.sx-mission-body .launch-meta span,.sx-page .sx-mission-body p{font-size:1rem}
+.sx-mission-body .source-links{margin-top:10px;gap:10px}
+.sx-mission-body .source-links :is(a,.ics-btn){padding:10px 14px;color:var(--sx-blue);border-radius:6px;text-transform:none;letter-spacing:0;font:600 .94rem/1.4 "Instrument Sans","Segoe UI",sans-serif}
+.sx-mission-body .source-links :is(a,.ics-btn):hover{background:#18334a}
+.sx-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.sx-door-media{position:relative;overflow:hidden;border-radius:12px;isolation:isolate;aspect-ratio:1.9}
+.sx-door-media img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:-1}
+.sx-door-media h3{display:flex;align-items:end;position:absolute;inset:0;font-size:clamp(1.25rem,1.8vw,1.58rem);letter-spacing:-.02em;font-weight:650;background:linear-gradient(transparent 25%,#030a13e6);padding:22px}
+.sx-links{margin-top:8px}
+.sx-links a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 4px;border-bottom:1px solid var(--sx-rule);font-weight:550}
+.sx-links a:hover,.sx-links .sx-icon{color:var(--sx-blue)}
+.sx-links .sx-icon{width:16px}
+.sx-page .sx-note{font-size:.875rem;margin:18px 0 0}
+.sx-footer{margin-top:64px;background:#050910;border-top:1px solid var(--sx-rule)}
+.sx-footer .sx-wrap{display:flex;gap:24px;padding:30px 0;align-items:center;flex-wrap:wrap;font-size:.95rem;color:var(--sx-muted)}
+.sx-footer a:first-child{margin-right:auto;font-size:.84rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:white}
 
-/* Intestazioni di sezione */
-.spacex-page .section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:clamp(28px,3.6vw,48px)}
-.spacex-page .section-head h2{font-size:clamp(30px,3.4vw,44px);line-height:1.12;letter-spacing:-.035em;font-weight:780;text-transform:none;text-wrap:balance}
-.spacex-page .section-head h2::before{content:"";display:block;width:44px;height:3px;margin-bottom:18px;border-radius:2px;background:var(--sx-accent)}
-.spacex-page .section-head p{max-width:none;font-size:16px;line-height:1.62}
-
-/* Pulsanti */
-.spacex-page .button{display:inline-flex;align-items:center;border-radius:10px;transition:transform .2s ease,background .2s ease,border-color .2s ease,color .2s ease}
-.spacex-page .button:hover{transform:translateY(-1px);background:var(--sx-accent);border-color:var(--sx-accent);color:#04121c}
-.spacex-page .button.secondary:hover{background:rgba(105,200,255,.12);border-color:var(--sx-accent);color:#fff}
-.spacex-page a:focus-visible,.spacex-page button:focus-visible{outline:2px solid var(--sx-gold);outline-offset:3px}
-
-/* Hero */
-.spacex-page .sx-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(560px,72vh,720px);padding:0;overflow:hidden}
-.spacex-page .sx-hero-media{position:absolute;inset:0;z-index:-2;background:#0a1320}
-.spacex-page .sx-hero-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:66% 36%}
-.spacex-page .sx-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,6,7,.9) 0%,rgba(5,6,7,.6) 36%,rgba(5,6,7,.06) 72%),linear-gradient(180deg,rgba(5,6,7,.4) 0%,transparent 26%,transparent 52%,rgba(5,6,7,.8) 86%,var(--bg) 100%)}
-.spacex-page .sx-hero-inner{width:100%;max-width:calc(1240px + 2*var(--sx-gutter));margin:0 auto;padding:100px var(--sx-gutter) 64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:32px 64px;align-items:end}
-.spacex-page .sx-hero .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.spacex-page .sx-hero .eyebrow::before{content:"";width:34px;height:2px;background:var(--sx-gold)}
-.spacex-page .sx-hero h1{font-size:clamp(72px,11vw,148px);line-height:1;letter-spacing:-.055em;font-weight:850;text-transform:none;text-shadow:0 10px 50px rgba(0,0,0,.5)}
-.spacex-page .sx-hero .subtitle{max-width:530px;margin-top:22px;font-size:clamp(17px,1.65vw,21px);line-height:1.65;font-weight:450;color:#e3e9ee;text-shadow:0 2px 18px rgba(0,0,0,.6)}
-.spacex-page .sx-credit{position:absolute;top:18px;right:var(--sx-gutter);margin:0;padding:5px 9px;border-radius:4px;background:rgba(0,0,0,.4);font-size:11px;letter-spacing:.04em;color:#d4dde5;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-
-/* Scheda "Prossimo T-0" nell'hero */
-.spacex-page .sx-next{display:grid;gap:7px;min-width:0;padding:26px 24px 20px;border:1px solid rgba(147,201,232,.4);border-top:3px solid var(--sx-accent);border-radius:16px;background:rgba(8,15,23,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 24px 64px rgba(0,0,0,.3);transition:transform .3s var(--sx-ease),border-color .3s ease}
-.spacex-page .sx-next:hover{transform:translateY(-3px);border-color:var(--sx-accent)}
-.spacex-page .sx-next-label{display:flex;align-items:center;gap:10px;color:var(--sx-gold);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.15em}
-.spacex-page .sx-next-label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green,#78d58c);animation:sxPing 2s ease-out infinite}
-.spacex-page .sx-next-name{margin-top:4px;font-size:clamp(26px,2.6vw,34px);font-weight:900;line-height:1.05;letter-spacing:-.015em;text-transform:uppercase}
-.spacex-page .sx-next-meta{color:#cfd7de;font-size:14px;line-height:1.4}
-.spacex-page .sx-next-clock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.spacex-page .sx-next-clock>span{display:grid;justify-items:center;gap:2px;padding:10px 4px 8px;border:1px solid rgba(105,200,255,.2);border-radius:10px;background:rgba(105,200,255,.07)}
-.spacex-page .sx-next-clock b{font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.spacex-page .sx-next-clock i{font-style:normal;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}
-.spacex-page .sx-next-cta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:14px;border-top:1px solid var(--sx-edge);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.1em}
-.spacex-page .sx-next-cta::after{content:"\2192";color:var(--sx-accent);font-size:16px;transition:transform .25s ease}
-.spacex-page .sx-next:hover .sx-next-cta::after{transform:translateX(5px)}
-
-/* Breaking news */
-.spacex-page .breaking-news-section{padding-block:clamp(48px,6vw,84px);background:radial-gradient(70% 120% at 0% 0%,rgba(233,95,69,.11),transparent 62%)}
-.spacex-page .breaking-news-section .section-head h2{display:flex;align-items:center;gap:16px}
-.spacex-page .breaking-news-section .section-head h2::before{flex:none;width:12px;height:12px;margin:0;border-radius:50%;background:var(--sx-coral);animation:sxPingCoral 1.8s ease-out infinite}
-.spacex-page .breaking-card{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0;padding:0;border-radius:18px;overflow:hidden;transition:transform .3s var(--sx-ease),border-color .3s ease,box-shadow .3s ease}
-.spacex-page .breaking-card:hover{box-shadow:0 34px 70px -40px rgba(233,95,69,.55)}
-.spacex-page .breaking-card img{min-height:340px;max-height:520px;border:0;border-radius:0;transition:filter .5s ease}
-.spacex-page .breaking-card:hover img{filter:brightness(1.08) saturate(1.08)}
-.spacex-page .breaking-card>div{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(24px,3.4vw,52px)}
-.spacex-page .breaking-card small{display:flex;align-items:center;gap:9px;margin-bottom:16px}
-.spacex-page .breaking-card small::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--sx-coral)}
-.spacex-page .breaking-card h3{font-size:clamp(24px,2.65vw,36px);line-height:1.18;letter-spacing:-.025em;text-wrap:balance}
-.spacex-page .breaking-card p{margin-top:16px;font-size:16px;line-height:1.6}
-.spacex-page .breaking-card .button{margin-top:26px}
-
-/* Cruscotto */
-.spacex-page .sx-dash{padding-block:32px 42px;border-block:1px solid var(--line);background:linear-gradient(180deg,#0d1822,#080e14)}
-.spacex-page .sx-dash-title{margin:0 0 22px;display:flex;align-items:center;gap:12px;color:#c3d6e5;font-size:12px;font-weight:750;letter-spacing:.16em;line-height:1.4;text-transform:uppercase}
-.spacex-page .sx-dash-title::before{content:"";width:34px;height:2px;background:var(--sx-gold)}
-.spacex-page .sx-dash-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:24px;align-items:stretch}
-.spacex-page .sx-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.spacex-page .sx-kpi{min-width:0;padding:22px 18px;border:1px solid rgba(159,190,213,.2);border-radius:12px;background:rgba(255,255,255,.025)}
-.spacex-page .sx-kpi:first-child{padding-left:18px;border-left:1px solid rgba(159,190,213,.2)}
-.spacex-page .sx-kpi b{display:block;color:#f5f9fc;font-size:clamp(32px,3.8vw,52px);font-weight:750;line-height:1.08;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.spacex-page .sx-kpi span{display:block;margin-top:10px;color:#b9c9d6;font-size:13px;font-weight:450;line-height:1.45}
-.spacex-page .sx-status{min-width:0;padding:0;border:0;display:flex;flex-direction:column;justify-content:center}
-.spacex-page .sx-status .dash-label{margin:0 0 12px}
-.spacex-page .status-stack .metric{position:relative;min-height:0;padding:16px 46px 16px 18px;border:1px solid var(--sx-edge-strong);border-radius:12px;background:rgba(8,12,16,.7);transition:border-color .25s ease,transform .25s var(--sx-ease)}
-.spacex-page .status-stack .metric b{margin-bottom:5px;font-size:17px;line-height:1.3}
-.spacex-page .status-stack a.metric::after{content:"\2192";position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--sx-accent);font-size:17px;transition:transform .25s ease}
-.spacex-page .status-stack a.metric:hover{border-color:var(--sx-accent);transform:translateY(-2px)}
-.spacex-page .status-stack a.metric:hover::after{transform:translate(4px,-50%)}
-.spacex-page .sx-dash .flight-window{margin-top:30px}
-
-/* Tre porte */
-.spacex-page .sx-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.spacex-page .sx-door{position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--sx-edge);border-radius:var(--sx-radius);background:var(--sx-card);transition:transform .35s var(--sx-ease),border-color .3s ease,box-shadow .35s ease}
-.spacex-page .sx-door:hover{transform:translateY(-5px);border-color:rgba(105,200,255,.5);box-shadow:0 30px 60px -36px rgba(105,200,255,.6)}
-.spacex-page .sx-door-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0a1320}
-.spacex-page .sx-door-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--sx-ease)}
-.spacex-page .sx-door:hover .sx-door-media img{transform:scale(1.06)}
-.spacex-page .sx-door-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,16,21,.1) 30%,rgba(11,16,21,.8) 82%,var(--sx-card) 100%)}
-.spacex-page .sx-door-num{position:absolute;left:18px;top:16px;z-index:1;padding:6px 10px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(5,6,7,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:700 12px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em}
-.spacex-page .sx-door-body{position:relative;display:flex;flex-direction:column;flex:1;gap:10px;margin-top:-40px;padding:0 24px 22px}
-.spacex-page .sx-door h3{margin:0;font-size:clamp(23px,2.1vw,29px);font-weight:750;letter-spacing:-.025em;line-height:1.15;text-wrap:balance}
-.spacex-page .sx-door-body>p{margin:0 0 10px;color:var(--muted);font-size:15px;line-height:1.55}
-.spacex-page .sx-links{display:grid;margin-top:auto;border-top:1px solid var(--sx-edge)}
-.spacex-page .sx-links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--sx-edge);color:#e6ebf0;font-size:15px;font-weight:650;transition:color .2s ease,padding-left .25s var(--sx-ease)}
-.spacex-page .sx-links a:last-child{border-bottom:0;padding-bottom:4px}
-.spacex-page .sx-links a::after{content:"\2192";color:var(--sx-accent);transition:transform .25s ease}
-.spacex-page .sx-links a:hover{color:#fff;padding-left:8px}
-.spacex-page .sx-links a:hover::after{transform:translateX(4px)}
-.spacex-page .sx-links a.primary{color:var(--sx-accent);font-weight:800}
-.spacex-page .sx-photo-credits{margin:18px 0 0;color:#aab8c4;font-size:11px;letter-spacing:.03em}
-
-/* Prossimi lanci */
-.spacex-page .sx-launches{background:linear-gradient(180deg,#0b131b,var(--bg));border-top:1px solid var(--line)}
-.spacex-page .launch-grid{gap:20px}
-.spacex-page .launch{position:relative;overflow:hidden;min-height:0;gap:14px;padding:26px 24px 22px;border:1px solid var(--sx-edge);border-radius:var(--sx-radius);background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02));transition:transform .35s var(--sx-ease),border-color .3s ease,box-shadow .35s ease}
-.spacex-page .launch::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--sx-accent),rgba(105,200,255,0) 85%)}
-.spacex-page .launch:has(.pill.net)::before{background:linear-gradient(90deg,var(--sx-gold),rgba(242,184,75,0) 85%)}
-.spacex-page .launch:hover{transform:translateY(-4px);border-color:rgba(105,200,255,.45);box-shadow:0 30px 60px -38px rgba(105,200,255,.6)}
-.spacex-page .launch-top{align-items:center}
-.spacex-page .launch .pill{background:rgba(105,200,255,.12)}
-.spacex-page .launch .pill.net{background:rgba(242,184,75,.12)}
-.spacex-page .launch h3{margin:2px 0 0;font-size:clamp(24px,2.1vw,30px);line-height:1.16;letter-spacing:-.025em;overflow-wrap:anywhere}
-.spacex-page .launch-meta{grid-template-columns:1fr;gap:0;border-top:1px solid var(--sx-edge)}
-.spacex-page .launch-meta div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:10px 0;border:0;border-bottom:1px solid var(--sx-edge);border-radius:0;background:none}
-.spacex-page .launch-meta b{flex:none;margin:0}
-.spacex-page .launch-meta span{text-align:right;font-size:13px}
-.spacex-page .launch-summary p{line-height:1.55}
-.spacex-page .source-links a,.spacex-page .source-links .ics-btn{transition:border-color .2s ease,background .2s ease,color .2s ease}
-.spacex-page .source-links a:hover{border-color:var(--sx-accent);color:#fff}
-.spacex-page .launch .countdown{gap:8px;padding-top:12px;margin-top:auto}
-.spacex-page .launch .timebox{padding:10px 4px 8px;border:1px solid rgba(105,200,255,.2);border-radius:10px;background:rgba(105,200,255,.07)}
-.spacex-page .launch .timebox strong{font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.spacex-page .sx-launches-actions{margin-top:34px}
-
-/* Barra lettori (briciole e ricerca) resa sottile sopra l'hero, solo in questa pagina */
-main:has(>.spacex-page)>.reader-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;max-width:none;margin:0;padding:10px var(--sx-gutter,clamp(18px,4vw,56px));border:0;border-bottom:1px solid var(--line);border-radius:0;background:#0a1016;font-size:14px}
-main:has(>.spacex-page)>.reader-tools .reader-breadcrumb{margin-right:auto}
-main:has(>.spacex-page)>.reader-tools .reader-actions{margin:0;gap:18px}
-main:has(>.spacex-page)>.reader-tools .reader-quick{flex:0 1 400px;align-items:center;gap:8px}
-main:has(>.spacex-page)>.reader-tools .reader-quick label{font-size:0;line-height:0}
-main:has(>.spacex-page)>.reader-tools .reader-quick input{margin:0;min-height:38px;padding:7px 12px;font-size:14px;line-height:1.4;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff}
-main:has(>.spacex-page)>.reader-tools .reader-quick input::placeholder{color:#9fb0bd}
-main:has(>.spacex-page)>.reader-tools .reader-quick button{min-height:38px;padding:7px 16px;font-size:14px}
-main:has(>.spacex-page)>.reader-tools .reader-context{flex-basis:100%;margin-top:2px}
-
-@keyframes sxPing{0%{box-shadow:0 0 0 0 rgba(120,213,140,.65)}70%,100%{box-shadow:0 0 0 10px rgba(120,213,140,0)}}
-@keyframes sxPingCoral{0%{box-shadow:0 0 0 0 rgba(255,122,102,.65)}70%,100%{box-shadow:0 0 0 13px rgba(255,122,102,0)}}
-
-@media (max-width:1120px){
-.spacex-page .sx-dash-grid{grid-template-columns:1fr;gap:30px}
-.spacex-page .sx-status{padding:0;border:0}
-.spacex-page .sx-doors{grid-template-columns:1fr}
-.spacex-page .sx-door{flex-direction:row}
-.spacex-page .sx-door-media{flex:0 0 40%;aspect-ratio:auto;min-height:260px}
-.spacex-page .sx-door-media::after{background:linear-gradient(90deg,rgba(11,16,21,0) 45%,var(--sx-card) 100%)}
-.spacex-page .sx-door-body{margin-top:0;padding:26px 26px 20px 8px}
+@media(min-width:1650px){
+  .sx-slide img{width:calc(50% + 264px);object-position:50% 34%}
 }
-@media (max-width:900px){
-.spacex-page .section-head{grid-template-columns:1fr}
-.spacex-page .sx-hero{min-height:0}
-.spacex-page .sx-hero-inner{grid-template-columns:1fr;padding-top:180px;padding-bottom:40px;gap:30px}
-.spacex-page .sx-hero::before{background:linear-gradient(180deg,rgba(5,6,7,.3) 0%,rgba(5,6,7,.15) 30%,rgba(5,6,7,.86) 62%,var(--bg) 100%)}
-.spacex-page .sx-hero h1{font-size:clamp(68px,17vw,116px)}
-.spacex-page .sx-next{max-width:460px}
-.spacex-page .breaking-card{grid-template-columns:1fr}
-.spacex-page .breaking-card img{min-height:0;aspect-ratio:16/9}
+@media(min-width:2020px){
+  .sx-slide img{width:1340px;right:calc(50% - 1020px);mask-image:linear-gradient(90deg,transparent,black 30% 74%,transparent)}
 }
-@media (max-width:760px){
-body:has(.spacex-page) .nav{flex-wrap:nowrap;justify-content:flex-start;max-width:100%;gap:18px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
-body:has(.spacex-page) .nav::-webkit-scrollbar{display:none}
-body:has(.spacex-page) .nav a{flex:none}
-main:has(>.spacex-page)>.reader-tools .reader-quick{flex-basis:100%}
-.spacex-page .sx-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.spacex-page .sx-kpi,.spacex-page .sx-kpi:first-child{display:block;padding:16px 10px;border:1px solid rgba(159,190,213,.2)}
-.spacex-page .sx-kpi:first-child{padding-top:16px}
-.spacex-page .sx-kpi b{font-size:clamp(22px,6.7vw,34px)}
-.spacex-page .sx-kpi span{margin:8px 0 0;text-align:left;font-size:11px}
-.spacex-page .sx-dash{background-position:right -300px center,0 0}
-.spacex-page .sx-door{flex-direction:column}
-.spacex-page .sx-door-media{flex:none;aspect-ratio:16/9;min-height:0}
-.spacex-page .sx-door-media::after{background:linear-gradient(180deg,rgba(11,16,21,.1) 30%,rgba(11,16,21,.8) 82%,var(--sx-card) 100%)}
-.spacex-page .sx-door-body{margin-top:-36px;padding:0 20px 18px}
-.spacex-page .launch{padding:24px 18px 20px}
+@media(max-width:1220px){
+  .sx-page{--sx-gap:4vw}
+  .sx-header .nav{gap:15px;font-size:.88rem}
+  .sx-header .brand{font-size:.84rem;letter-spacing:.08em}
+  .sx-header .brand svg{width:38px}
+  .sx-next-cta{padding:10px;font-size:.9rem}
+  .sx-kpi{gap:14px}
 }
-@media (prefers-reduced-motion:reduce){
-.spacex-page *,.spacex-page *::before,.spacex-page *::after{animation:none!important;transition:none!important}
-html.sx-js .spacex-page .sx-reveal{opacity:1;transform:none}
+@media(max-width:1080px){
+  .sx-page{--sx-header:64px}
+  .sx-header .sx-wrap{flex-wrap:wrap;gap:0 12px}
+  .sx-header .brand{margin-right:auto;min-height:var(--sx-header)}
+  .sx-header .sx-menu:not([hidden]){display:grid;place-items:center;order:3;min-height:44px;width:44px;font-size:1.2rem}
+  .sx-header .sx-menu[hidden]+nav{order:4;flex-basis:100%;flex-wrap:wrap;justify-content:start;padding:4px 0 12px;gap:2px 18px}
+  .sx-header .sx-menu[aria-expanded="false"]:not([hidden])+nav{display:none}
+  .sx-header .sx-menu[aria-expanded="true"]+nav{position:absolute;background:var(--sx-surface);border:1px solid #35495e;border-radius:12px;box-shadow:0 20px 70px #0009;top:calc(100% + 10px);right:0;width:min(100%,410px);padding:16px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 12px;font-size:1rem}
+  .sx-header .nav a{min-height:44px;padding:4px}
+  .sx-header .nav .active:after,.sx-search summary:before{display:none}
+  .sx-page .sx-hero-actions .button{padding-inline:14px;font-size:.92rem}
+  .sx-next-cta{font-size:0;border:0;gap:0;padding:0}
+  .sx-next-cta .sx-icon{width:20px;height:20px}
+  .sx-next{gap:16px}
+  .sx-where{font-size:.9rem;max-width:262px}
+  .sx-kpi .sx-icon{width:29px;height:29px}
+  .sx-focus{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .sx-launch-details summary{gap:14px;padding-inline:0}
+  .sx-doors{gap:14px}
+  .sx-door-media h3{padding:16px}
 }
-
-/* Accessi immediati e countdown Starship separato dall'hero. */
-.spacex-page .sx-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.spacex-page .sx-hero-actions .button{justify-content:center;min-height:46px;padding:14px 20px}
-.spacex-page .sx-hero-actions .button.secondary{background:rgba(7,15,23,.65);border-color:rgba(255,255,255,.4)}
-.spacex-page .sx-flight-brief{margin-top:28px}
-.spacex-page .sx-flight-brief .flight16-window{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:6px 40px;margin:0;padding:24px 26px;border:1px solid rgba(242,184,75,.35);border-left:3px solid var(--sx-gold);border-radius:12px;background:#111b25}
-.spacex-page .sx-flight-brief .flight-window-heading{grid-column:1;grid-row:1;justify-content:flex-start;flex-wrap:wrap}
-.spacex-page .sx-flight-brief .flight-window-heading h4{font-size:15px;letter-spacing:0;text-transform:none;color:#f5d58b}
-.spacex-page .sx-flight-brief .flight-window-badge{color:#f5d58b;border-color:rgba(242,184,75,.45)}
-.spacex-page .sx-flight-brief .flight-window-state{grid-column:1;grid-row:2;margin:4px 0;font-size:13px}
-.spacex-page .sx-flight-brief .flight-window-digits{grid-column:2;grid-row:1/5;align-self:center;gap:8px}
-.spacex-page .sx-flight-brief .flight-window-digits b{font-size:30px;font-weight:750;letter-spacing:-.03em}
-.spacex-page .sx-flight-brief .flight-window-date{grid-column:1;grid-row:3;margin:4px 0;font-size:18px}
-.spacex-page .sx-flight-brief .flight-window-zones{grid-column:1;grid-row:4;font-size:12px}
-.spacex-page .sx-flight-brief .flight-window-note,.spacex-page .sx-flight-brief .flight-window-links,.spacex-page .sx-flight-brief noscript{grid-column:1/-1;font-size:13px;line-height:1.7;color:#bdcbd6}
-.spacex-page .sx-flight-brief .flight-window-note{padding-top:14px;margin-top:14px;border-top:1px solid var(--sx-edge)}
-.spacex-page .sx-flight-brief .flight-window-links{margin-bottom:0}
-.spacex-page .sx-launch-details{border-block:1px solid var(--sx-edge)}
-.spacex-page .sx-launch-details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;list-style:none;color:#b6def5;font-size:13px;font-weight:650;cursor:pointer}
-.spacex-page .sx-launch-details summary::-webkit-details-marker{display:none}
-.spacex-page .sx-launch-details summary::after{content:"+";font:400 22px/1 system-ui}
-.spacex-page .sx-launch-details[open] summary::after{content:"−"}
-.spacex-page .sx-launch-details[open] .launch-summary{padding:4px 0 16px}
-.spacex-page .sx-launch-details summary:focus-visible{outline:2px solid var(--sx-gold);outline-offset:3px}
-.spacex-page .sx-next,.spacex-page .launch,.spacex-page .sx-door{overflow-wrap:break-word}
-body:has(.spacex-page) .nav a{min-height:28px;display:inline-flex;align-items:center}
-body:has(.spacex-page) .nav a.active{color:var(--accent);box-shadow:0 2px 0 var(--accent)}
 @media(max-width:900px){
-.spacex-page .sx-next{width:100%;max-width:none}
-.spacex-page .sx-hero::before{background:linear-gradient(180deg,rgba(5,6,7,.2),rgba(5,6,7,.7) 32%,#050607 86%)}
+  .sx-hero-copy{width:49%}
+  .sx-hero-copy .subtitle{font-size:1.1rem}
+  .sx-slide img{width:71%;object-position:34% 50%}
+  .sx-slide:after{background:linear-gradient(90deg,#060d17 10%,#060d17b3 42%,transparent 69%),linear-gradient(0deg,#070d16,transparent 35%)}
+  .sx-hero-actions{gap:10px}
+  .sx-page .sx-hero-actions .button{padding-inline:11px;font-size:.89rem;gap:7px}
+  .sx-next{display:grid;grid-template-columns:1fr 1fr auto;gap:10px 24px}
+  .sx-mission,.sx-where{grid-column:1}
+  .sx-next-clock{grid-column:2;grid-row:1/3}
+  .sx-next-cta{grid-column:3;grid-row:1/3}
+  .sx-where{gap:4px}
+  .sx-vehicle{font-size:.9rem}
+  .sx-kpi{gap:10px}
+  .sx-kpi .sx-icon{width:24px}
+  .sx-kpi span span,.sx-chart>span:last-child,.sx-chart small{font-size:.825rem}
+  .sx-focus{grid-template-columns:1fr}
+  .sx-page .breaking-card img{height:clamp(195px,40vw,320px)}
+  .sx-page .flight-window-digits{max-width:440px}
+  .sx-report img{max-width:120px}
+  .sx-launch-details summary{gap:12px;grid-template-columns:54px 1.3fr 1.25fr 1.2fr 38px}
+  .sx-door-media{aspect-ratio:1.4}
+  .sx-links a{font-size:.93rem}
 }
-@media(max-width:680px){
-main:has(>.spacex-page)>.reader-tools .reader-quick{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;width:100%}
-main:has(>.spacex-page)>.reader-tools .reader-quick label{min-width:0}
-main:has(>.spacex-page)>.reader-tools .reader-quick input{min-height:44px;font-size:16px}
-main:has(>.spacex-page)>.reader-tools .reader-quick button{min-height:44px}
-.spacex-page .sx-flight-brief .flight16-window{display:flex;flex-direction:column;gap:6px;padding:20px 16px}
-.spacex-page .sx-flight-brief .flight-window-digits{width:100%;margin:12px 0 4px}
-.spacex-page .sx-flight-brief .flight-window-heading{justify-content:space-between}
-.spacex-page .sx-flight-brief .flight-window-note{margin-top:10px}
-.spacex-page .sx-hero-inner{padding-top:140px}
-.spacex-page .sx-hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.spacex-page .sx-hero-actions .button{font-size:10px;letter-spacing:.045em;padding:12px 8px}
-.spacex-page .breaking-card>div{padding:24px 20px}
-.spacex-page .breaking-card img{max-height:300px}
-.spacex-page .sx-next-clock b{font-size:28px}
-body:has(.spacex-page) .topbar{flex-wrap:wrap;gap:14px}
-body:has(.spacex-page) .nav{width:100%;min-width:0}
+@media(max-width:740px){
+  .sx-page{--sx-gap:clamp(16px,5vw,32px);--sx-header:60px}
+  .sx-search summary span{display:none}
+  .sx-header .sx-wrap{gap:0}
+  .sx-header .brand{gap:7px;font-size:.78rem}
+  .sx-header .brand svg{width:34px}
+  .sx-search-body{padding:16px}
+  .sx-page .sx-hero-inner{min-height:0;padding:clamp(116px,32vw,182px) 0 104px}
+  .sx-slide img{width:114%;height:clamp(230px,66vw,322px);left:16%;object-position:center 35%;mask-image:linear-gradient(90deg,transparent,#000 42%),linear-gradient(0deg,transparent,#000 16%);mask-composite:intersect}
+  .sx-slide:nth-child(4) img{left:27%;width:77%;height:clamp(140px,43vw,245px);object-position:center 25%}
+  .sx-slide:after{background:linear-gradient(90deg,#050c18bc,transparent 70%),linear-gradient(0deg,#070d16 35%,transparent 60%)}
+  .sx-hero-copy{width:100%}
+  .sx-hero-copy .eyebrow{font-size:.72rem;letter-spacing:.11em}
+  .sx-hero-copy .eyebrow:before{width:24px}
+  .sx-hero h1{font-size:clamp(3.6rem,14vw,5.5rem);margin-block:8px 18px}
+  .sx-hero-copy .subtitle{font-size:1.05rem;max-width:435px;text-shadow:0 1px 5px #000}
+  .sx-hero-actions{margin-top:22px}
+  .sx-hero-actions .button{flex:auto;min-height:46px}
+  .sx-gallery{bottom:42px}
+  .sx-slide figcaption{bottom:43px;left:var(--sx-gap);right:auto;display:grid;gap:3px;font-size:.83rem;padding-right:104px}
+  .sx-slide figcaption a{border:none;padding:0;font-size:.8rem}
+  .sx-page .sx-dash{margin-top:-17px}
+  .sx-focus .sx-status{grid-row:1}
+  .sx-next{padding:21px;grid-template-columns:minmax(0,1fr) auto;gap:14px}
+  .sx-next-clock{grid-column:1/-1;grid-row:3;padding:16px 0 0;border:0;border-top:1px solid #ffffff30}
+  .sx-next-clock>span{min-width:0}
+  .sx-next-cta{grid-column:2;grid-row:1}
+  .sx-where{grid-column:1/-1;gap:7px;max-width:none}
+  .sx-kpis{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px;padding:26px 0}
+  .sx-kpis>a:nth-child(3){border:0}
+  .sx-kpi{justify-content:flex-start;padding-inline:5%}
+  .sx-kpis>a:nth-child(2){justify-content:center}
+  .sx-kpi b{font-size:1.9rem}
+  .sx-chart-key{font-size:.77rem!important}
+  .sx-chart small{display:none}
+  .sx-bars{height:34px}
+  .sx-focus{padding-top:32px;gap:42px}
+  .sx-heading{gap:6px 12px;margin-bottom:16px}
+  .sx-heading h2{font-size:1.55rem;gap:8px}
+  .sx-heading a{font-size:.875rem;gap:6px}
+  .sx-page .sx-launches,.sx-page .sx-machine{padding-top:28px;margin-top:30px}
+  .sx-launch-details summary{grid-template-columns:48px minmax(0,1fr) 36px;gap:7px 12px;padding:18px 0}
+  .sx-launch-details time{grid-row:1/3;align-self:start}
+  .sx-local-time,.sx-mission-title,.sx-launch-details .countdown{grid-column:2}
+  .sx-local-time b{font-size:1rem}
+  .sx-expand{grid-column:3;grid-row:1}
+  .sx-launch-details .countdown{grid-column:2/-1;margin-top:9px;max-width:275px;grid-template-columns:repeat(4,1fr);text-align:left}
+  .sx-mission-body .launch-meta,.sx-doors{grid-template-columns:1fr}
+  .sx-doors{gap:30px}
+  .sx-door-media{aspect-ratio:2}
+  .sx-door-media h3{font-size:1.42rem}
+  .sx-links a{font-size:1rem}
+  .sx-footer .sx-wrap{gap:16px}
+  .sx-footer a:first-child{width:100%}
+}
+@media(max-width:372px){
+  .sx-hero-actions .button .sx-icon{display:none}
+}
+@media(max-width:390px){
+  .sx-header .brand{font-size:.72rem;letter-spacing:.055em}
+  .sx-kpi .sx-icon{display:none}
+  .sx-page .flight-window{padding:16px}
+  .sx-slide figcaption{font-size:.78rem}
+  .sx-search form .button{padding-inline:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  html:has(.sx-page){scroll-behavior:auto}
+  .sx-page *{transition:none!important}
 }
 """
 
@@ -3776,193 +3842,423 @@ def render_spacex_restyle_css():
     return SPACEX_RESTYLE_CSS
 
 
-def sx_door(door):
-    links = "".join(
-        ('<a class="primary"' if primary else "<a") + f' href="{escape(href)}">{escape(label)}</a>'
-        for label, href, primary in door["links"]
-    )
-    return f"""<article class="sx-door">
-  <div class="sx-door-media"><span class="sx-door-num" aria-hidden="true">{escape(door['num'])}</span><img src="{door['image']}" alt="{escape(door['alt'])}" loading="lazy" width="640" height="400"></div>
-  <div class="sx-door-body">
-    <h3>{escape(door['title'])}</h3>
-    <p>{escape(door['copy'])}</p>
-    <nav class="sx-links" aria-label="{escape(door['title'])}">{links}</nav>
+SPACEX_RESTYLE_VERSION = "20261213-orbita-2"
+
+# Fotografie già accreditate nei dossier. Nessuna rotazione automatica.
+SPACEX_PHOTOS = (
+    ("assets_starship_f14_musk/f14m-flight14-ascesa.jpg", 1200, 647,
+     "Starship · Flight 14", "Starship in volo tra le nuvole di vapore sopra Starbase, Texas",
+     "https://x.com/SpaceX/status/2105352066424017118"),
+    ("assets_ussf432_starshield/ussf432-decollo-tramonto.jpg", 2000, 1334,
+     "Falcon 9 · USSF-432", "Il Falcon 9 decolla al tramonto dalla base di Vandenberg",
+     "https://x.com/SpaceX/status/2118953789357281607"),
+    ("assets_starship_flight15_orbita/f15-raptor-torre.jpg", 2000, 1333,
+     "Super Heavy · Flight 15", "I Raptor di Booster 22 accesi accanto alla torre del Pad 2 di Starbase",
+     "https://x.com/SpaceX/status/2121437515819159871"),
+    ("assets_fondazione/falcon-heavy-2018/doppio-atterraggio.jpg", 1024, 683,
+     "Falcon Heavy · Doppio rientro", "I due booster laterali di Falcon Heavy in discesa su LZ-1 e LZ-2",
+     "https://commons.wikimedia.org/wiki/File:Falcon_Heavy_Side_Boosters_landing_on_LZ1_and_LZ2_-_2018_(25254688767).jpg"),
+)
+
+SPACEX_DOORS = [
+    {
+        "title": "Missioni e notizie",
+        "image": "../documenti%20per%20sito/assets_starship_flight15_orbita/f15-liftoff.jpg",
+        "alt": "Decollo di Starship Flight 15 dal Pad 2 di Starbase, 13 novembre 2026",
+        "credit": "SpaceX",
+        "links": [
+            ("Agenda dei lanci", "lanci-imminenti.html"),
+            ("Sviluppo di Starship", "starship.html"),
+            ("Archivio delle notizie", "notizie.html"),
+            ("Vedere un lancio da SLC-40", "guida-lancio-slc40.html"),
+        ],
+    },
+    {
+        "title": "Lanci e infrastrutture",
+        "image": "../documenti%20per%20sito/assets_sda_t1tla/sda-t1tlc-lancio-slc4e.jpg",
+        "alt": "Un Falcon 9 decolla da SLC-4E, Vandenberg",
+        "credit": "U.S. Space Force",
+        "links": [
+            ("Storico dei lanci", "storico-lanci.html"),
+            ("Registro delle missioni", "../archivio/spacex/index.html"),
+            ("Pad di lancio", "pad-di-lancio.html"),
+            ("Mappa dei siti SpaceX", "localita-spacex.html"),
+        ],
+    },
+    {
+        "title": "Storia e monografie",
+        "image": "assets/lancio13/starship-flight13-pad.jpg",
+        "alt": "Starship Flight 13 sulla rampa di Starbase al tramonto",
+        "credit": "SpaceX, CC BY 2.0",
+        "links": [
+            ("La storia di SpaceX", "storia-spacex.html"),
+            ("Programmi e monografie", "monografie-spacex.html"),
+            ("Analisi originali e metodo", "../analisi/spacex/index.html"),
+            ("Atlante tecnico", "../atlante/spacex/index.html"),
+        ],
+    },
+]
+
+# I pittogrammi sono decorativi: il testo del controllo ne descrive l'azione.
+SX_PATHS = {
+    "search": "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6",
+    "menu": "M3 5h18M3 12h18M3 19h18",
+    "calendar": "M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M8 14h.2m3.8 0h.2m3.8 0h.2M8 17.5h.2m3.8 0h.2",
+    "grid": "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+    "pin": "M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",
+    "clock": "M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM12 6v6l4 2.5",
+    "back": "M14.5 5 7.5 12l7 7",
+    "next": "M9.5 5l7 7-7 7",
+    "rocket": "M7 13C9 7 14 2 22 2c0 8-5 13-11 15l-4-4ZM10 8l-5 .5-3 4 5 .5m9 1-.5 5-4 3-.5-5m6.8-9a1.8 1.8 0 1 1-3.6 0 1.8 1.8 0 1 1 3.6 0ZM5 16q-2 .5-3 6 5.5-1 6-3",
+    "success": "M21.6 10a9.7 9.7 0 1 1-4.9-6.5M7.5 11.6l4 4L21 5",
+    "landing": "M10 2h4v11h-4zM10 9l-4 8 4-4m4-4 4 8-4-4m-2 2v3M3 21h18",
+    "book": "M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15",
+    "news": "M2 12h5l3-9 4 18 3-9h5",
+    "orbit": "M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM4 13c-8 9 2 6 10 1S25 3 18 6",
+}
+
+
+def sx_icon(key):
+    return (f'<svg class="sx-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            f'<path d="{SX_PATHS[key]}"/></svg>')
+
+
+def sx_header():
+    links = nav_html("spacex", True).replace('class="active"', 'class="active" aria-current="page"')
+    return f"""<a class="sx-skip" href="#reader-content">Vai al contenuto</a>
+<header class="topbar sx-header" data-sx-navigation>
+  <div class="sx-wrap">
+    <a class="brand" href="../index.html">
+      <svg viewBox="0 0 48 42" fill="none" aria-hidden="true">
+        <circle cx="23" cy="21" r="15" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M8 22C-9 42 13 34 27 24S52 1 36 8" stroke="#07101c" stroke-width="6"/>
+        <path d="M8 22C-9 42 13 34 27 24S52 1 36 8" stroke="var(--sx-blue)" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="35" cy="17.5" r="3.3" fill="var(--sx-blue)"/>
+      </svg>
+      <span>Rivoluzione <b>Spaziale</b></span>
+    </a>
+    <button class="sx-menu" type="button" aria-expanded="false" aria-controls="sx-nav" aria-label="Menu principale" hidden>{sx_icon('menu')}</button>
+    <nav class="nav" id="sx-nav" aria-label="Navigazione principale">
+{links}
+    </nav>
+    <details class="sx-search">
+      <summary aria-label="Cerca in SpaceX">{sx_icon('search')}<span>Cerca</span></summary>
+      <div class="sx-search-body">
+        <form class="reader-quick" action="cerca-spacex.html" method="get" role="search" aria-label="Cerca in SpaceX">
+          <label for="sx-q">Cerca fra missioni, capitoli e dossier</label>
+          <input id="sx-q" type="search" name="q" placeholder="Raptor, CRS-7, SX-0714…" maxlength="180">
+          <button type="submit" class="button">Cerca</button>
+        </form>
+        <a href="cerca-spacex.html">Ricerca con filtri</a>
+      </div>
+    </details>
   </div>
+</header>"""
+
+
+def sx_cover():
+    slides = []
+    for i, (file, width, height, caption, alt, source) in enumerate(SPACEX_PHOTOS):
+        hidden = " hidden" if i else ""
+        load = 'loading="lazy" decoding="async"' if i else 'fetchpriority="high"'
+        slides.append(f"""<figure class="sx-slide"{hidden}>
+      <img src="../documenti%20per%20sito/{escape(file)}" alt="{escape(alt)}" width="{width}" height="{height}" {load}>
+      <figcaption>{escape(caption)} <a href="{escape(source)}">Foto: SpaceX</a></figcaption>
+    </figure>""")
+    return f"""<section class="sx-hero" aria-label="SpaceX in immagini">
+  <div class="sx-hero-media" aria-live="polite" aria-atomic="true">{''.join(slides)}</div>
+  <div class="sx-wrap sx-hero-inner">
+    <div class="sx-hero-copy">
+      <p class="eyebrow">Dal 2002 a oggi</p>
+      <h1>SpaceX</h1>
+      <p class="subtitle">Dal primo Falcon 1 a Starship, la storia e le missioni che hanno cambiato il modo di andare in orbita.</p>
+      <nav class="sx-hero-actions" aria-label="Accessi rapidi SpaceX">
+        <a class="button" href="#prossimi-lanci">{sx_icon('calendar')}Prossimi lanci</a>
+        <a class="button secondary" href="#esplora-spacex">{sx_icon('grid')}Esplora la sezione</a>
+      </nav>
+    </div>
+    <div class="sx-gallery" hidden>
+      <button type="button" aria-label="Foto precedente" data-step="-1">{sx_icon('back')}</button>
+      <button type="button" aria-label="Foto successiva" data-step="1">{sx_icon('next')}</button>
+    </div>
+  </div>
+</section>"""
+
+
+def sx_door(door):
+    links = "".join(f'<a href="{escape(href)}">{escape(label)}{sx_icon("next")}</a>'
+                    for label, href in door["links"])
+    return f"""<article class="sx-door">
+  <div class="sx-door-media"><img src="{door['image']}" alt="{escape(door['alt'])}" loading="lazy" width="640" height="400">
+    <h3>{escape(door['title'])}</h3>
+  </div>
+  <nav class="sx-links" aria-label="{escape(door['title'])}">{links}</nav>
 </article>"""
 
 
-def sx_kpi(display, label, numeric=None, decimals=0, suffix=""):
-    data = ""
-    if numeric is not None:
-        data = f' data-value="{numeric}" data-dec="{decimals}" data-suffix="{escape(suffix)}"'
-    return f'<div class="sx-kpi"><b class="sx-count"{data}>{escape(display)}</b><span>{escape(label)}</span></div>'
+def sx_site(item):
+    site = str(item.get("site") or "")
+    pad = re.search(r'(?:Space Launch Complex|Launch Complex|SLC|LC)[ -]*(\d+[A-Z]?)\b', site, re.I)
+    if pad:
+        key = pad[1].upper()
+        short = {"4E": "Vandenberg · SLC-4E", "40": "Cape Canaveral · SLC-40",
+                 "39A": "Kennedy Space Center · LC-39A", "6": "Vandenberg · SLC-6"}
+        if key in short:
+            return short[key]
+    return site or "Sito da confermare"
 
 
 def sx_next_launch(item):
-    """Scheda 'Prossimo T-0' dell'hero: stesso lancio della prima card in agenda."""
-    iso = str(item.get("iso") or "")
-    when = format_local_it(iso, exact=True)
-    when = f"{when} · Italia" if when else str(item.get("dateLabel") or "")
+    iso = str(item["iso"])
     units = "".join(
         f'<span><b data-u="{key}">--</b><i>{label}</i></span>'
-        for key, label in [("d", "giorni"), ("h", "ore"), ("m", "min"), ("s", "sec")]
+        for key, label in [("d", "giorni"), ("h", "ore"), ("m", "minuti"), ("s", "secondi")]
     )
-    return f"""<a class="sx-next" href="lanci-imminenti.html" data-iso="{escape(iso)}">
-      <span class="sx-next-label">Prossimo T-0</span>
+    return f"""<a class="sx-next" href="#missione-{escape(launch_slug(item))}" data-iso="{escape(iso)}">
+    <span class="sx-mission">
+      <span class="sx-next-label">Prossimo lancio</span>
       <b class="sx-next-name">{escape(str(item.get('name') or 'Missione'))}</b>
-      <span class="sx-next-meta">{escape(str(item.get('rocket') or ''))}</span>
-      <span class="sx-next-meta">{escape(when)}</span>
-      <span class="sx-next-clock">{units}</span>
-      <span class="sx-next-cta">Lanci imminenti</span>
-    </a>"""
+      <span class="sx-vehicle">{escape(str(item.get('rocket') or ''))}</span>
+    </span>
+    <span class="sx-where">
+      <time datetime="{escape(iso)}">{sx_icon("calendar")}<span>{escape(format_local_it(iso))}</span></time>
+      <span>{sx_icon("pin")}<span class="sx-pad">{escape(sx_site(item))}</span></span>
+    </span>
+    <span class="sx-next-clock" role="timer" aria-label="Tempo al T-0 previsto" aria-live="off">{units}</span>
+    <span class="sx-next-cta">Dettagli missione{sx_icon("next")}</span>
+  </a>"""
+
+
+def sx_statistics(falcon):
+    metrics = falcon["metrics"]
+    percentage = percent(metrics["tasso"])
+    values = [
+        ("rocket", metrics["lanci"], "Lanci principali", "storico-lanci.html"),
+        ("success", percentage, "Tasso di successo", "../archivio/spacex/metodo.html"),
+        ("landing", metrics["recuperiRiusciti"], "Recuperi di booster", "../archivio/spacex/index.html"),
+    ]
+    kpis = "".join(
+        f'<a class="sx-kpi" href="{href}">{sx_icon(icon)}<span>'
+        f'<b class="sx-count" data-value="{escape(str(value).rstrip("%"))}">{escape(str(value).replace(".", ","))}</b>'
+        f'<span>{label}</span></span></a>' for icon, value, label, href in values
+    )
+    # Una barra per anno civile, anche per gli anni senza lanci (2011).
+    annual = {int(row["anno"]): row["lanci"] for row in falcon["annual"] if row["anno"]}
+    chart = ""
+    if annual:
+        first, last = min(annual), max(annual)
+        peak = max(1, max(annual.values()))
+        bars = "".join(
+            f'<i style="--volume:{annual.get(year, 0) / peak * 100:.2f}%" data-year="{year}" data-count="{annual.get(year, 0)}"></i>'
+            for year in range(first, last + 1)
+        )
+        chart = f"""<a class="sx-chart" data-until="{display_date(metrics['ultimo'])}" href="storico-lanci.html" aria-label="Storico dei lanci per anno, dal {first} al {last}. Dati al {display_date(metrics['ultimo'])}">
+          <span class="sx-bars" aria-hidden="true">{bars}</span>
+          <span class="sx-chart-key">Lanci per anno <small>{first}–{last}</small></span></a>"""
+    return f"""<div class="sx-kpis">{kpis}{chart}</div>"""
+
+
+def sx_starship(data):
+    card = flight16_countdown(data, compact=True)
+    brief = f'<div class="sx-flight-brief">{card}</div>' if card else ""
+    if flight15_pending(data):
+        brief = flight15_window_countdown(data)
+    if flight15_completed(data):
+        report = """<a class="sx-report" href="starship.html#flight-15">
+          <img alt="Ship 42 accanto alla torre di Starbase. Foto: SpaceX" src="../documenti%20per%20sito/assets_starship_flight15_catch_ship/f15-ship-catch-torre.jpg" loading="lazy" width="104" height="82">
+          <span><b>Flight 15: la prima cattura della Ship</b>
+          <span>26 Starlink V3 in orbita. Il booster non è stato recuperato.</span></span></a>"""
+    else:
+        report = f'<a class="sx-report" href="starship.html#voli">{starship_completed_count(data)} voli integrati nel dossier di sviluppo</a>'
+    return f"""<section class="sx-status" id="stato-starship" aria-labelledby="sx-starship-title">
+  <div class="sx-heading"><h2 id="sx-starship-title">Starship</h2><a href="starship.html">Dossier dei voli</a></div>
+  {brief}
+  {report}
+</section>"""
 
 
 def sx_page_script():
-    # I valori dello storico restano sempre visibili, senza animazioni da zero.
-    # countdown_script() fornisce la stessa funzione usata nell'agenda.
     return r"""<script>
-(function(){
-  var root = document.querySelector('.spacex-page');
-  var next = root && root.querySelector('.sx-next[data-iso]');
-  if (!next || typeof countdown !== 'function') return;
-  if (!Number.isFinite(new Date(next.dataset.iso).getTime())) return;
-  var cells = ['d','h','m','s'].map(function(k){
-    return next.querySelector('[data-u="' + k + '"]');
+(() => {
+  const menu = document.querySelector('.sx-menu');
+  const search = document.querySelector('.sx-search');
+  const nav = document.getElementById('sx-nav');
+  menu.hidden = false;
+  function showMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    if (open) search.open = false;
+  }
+  menu.addEventListener('click', () => showMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  search.addEventListener('toggle', () => {
+    if (search.open) {
+      showMenu(false);
+      search.querySelector('input').focus();
+    }
   });
-  function tickNext(){
-    var parts = countdown(next.dataset.iso);
-    cells.forEach(function(cell, i){
-      if (cell && cell.textContent !== parts[i]) cell.textContent = parts[i];
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (search.open) {
+      search.open = false;
+      search.querySelector('summary').focus();
+    } else if (menu.getAttribute('aria-expanded') === 'true') {
+      showMenu(false);
+      menu.focus();
+    }
+  });
+  function closeOutside(event) {
+    if (!search.contains(event.target)) search.open = false;
+    if (!nav.contains(event.target) && !menu.contains(event.target)) showMenu(false);
+  }
+  document.addEventListener('click', closeOutside);
+  document.addEventListener('focusin', closeOutside);
+
+  const slides = [...document.querySelectorAll('.sx-slide')];
+  const controls = document.querySelector('.sx-gallery');
+  let photo = 0;
+  controls.hidden = slides.length < 2;
+  controls.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    slides[photo].hidden = true;
+    photo = (photo + Number(button.dataset.step) + slides.length) % slides.length;
+    slides[photo].hidden = false;
+  });
+
+  const chart = document.querySelector('.sx-chart');
+  if (chart) {
+    const bars = [...chart.querySelectorAll('i')];
+    const key = chart.querySelector('.sx-chart-key');
+    const original = [...key.childNodes];
+    function showYear(bar) {
+      const {year, count} = bar.dataset;
+      const until = bar === bars.at(-1) ? ' al ' + chart.dataset.until.slice(0, 5) : '';
+      key.textContent = year + ': ' + count + (count === '1' ? ' lancio' : ' lanci') + until;
+    }
+    const reset = () => key.replaceChildren(...original);
+    chart.addEventListener('pointerover', ({target}) => {
+      if (target.matches('[data-year]')) showYear(target);
+    });
+    chart.addEventListener('focus', () => showYear(bars.at(-1)));
+    chart.addEventListener('blur', reset);
+    chart.addEventListener('pointerleave', reset);
+  }
+
+  const launches = [...document.querySelectorAll('.sx-launches .launch[data-iso]')];
+  const next = document.querySelector('.sx-next');
+  const fallback = document.querySelector('.sx-next-empty');
+  const cells = next && [...next.querySelectorAll('[data-u]')];
+  function openMission() {
+    const card = launches.find(item => '#' + item.id === location.hash);
+    if (!card) return;
+    card.querySelector('details').open = true;
+    card.querySelector('summary').focus({preventScroll: true});
+    card.scrollIntoView({block:'start'});
+  }
+  window.addEventListener('hashchange', openMission);
+  next?.addEventListener('click', () => {
+    if (location.hash === next.hash) openMission();
+  });
+  openMission();
+
+  function tickNext() {
+    const now = Date.now();
+    const card = launches.find(item => Date.parse(item.dataset.iso) > now);
+    for (const row of launches) {
+      const elapsed = Date.parse(row.dataset.iso) <= now;
+      if (elapsed && !row.hasAttribute('data-elapsed')) {
+        row.dataset.elapsed = '';
+        row.querySelector('.countdown').textContent = 'Orario previsto trascorso';
+      }
+    }
+    if (!card) {
+      next.hidden = true;
+      if (fallback.hidden) {
+        fallback.textContent = 'Orari previsti trascorsi. Consulta gli aggiornamenti in agenda.';
+        fallback.hidden = false;
+      }
+      return;
+    }
+    next.hidden = false;
+    fallback.hidden = true;
+    if (next.dataset.iso !== card.dataset.iso) {
+      next.dataset.iso = card.dataset.iso;
+      next.href = '#' + card.id;
+      next.querySelector('.sx-next-name').textContent = card.dataset.name;
+      next.querySelector('.sx-vehicle').textContent = card.dataset.rocket;
+      next.querySelector('.sx-pad').textContent = card.querySelector('.sx-local-time span').textContent;
+      const time = next.querySelector('time');
+      time.dateTime = card.dataset.iso;
+      time.querySelector('span').textContent = card.querySelector('time').dataset.local;
+    }
+    const parts = countdown(card.dataset.iso);
+    cells.forEach((cell, index) => {
+      const text = pad(parts[index]);
+      if (cell.textContent !== text) cell.textContent = text;
     });
   }
-  tickNext();
-  setInterval(tickNext, 1000);
-  document.addEventListener('visibilitychange', function(){
-    if (!document.hidden) tickNext();
-  });
+  if (next) {
+    tickNext();
+    setInterval(tickNext, 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tickNext(); });
+    window.addEventListener('pageshow', tickNext);
+  }
 })();
 </script>"""
 
 
 def render_spacex(data):
-    # Restyling dicembre 2026: stesso contenuto di prima (porte raggruppate, cruscotto,
-    # anteprima lanci), rivestito da css/spacex-restyle.css. Le porte restano qui, non
-    # in nav globale. Non appiattire in un unico mucchio di bottoni o metriche-romanzo.
-    f = data["falcon"]["metrics"]
-    upcoming_exact = [item for item in data["upcoming"] if "net" not in (item.get("cat") or [])][:3]
-    upcoming_block = (
-        render_launch_cards(upcoming_exact, compact=True)
-        if upcoming_exact
-        else '<div class="panel"><p class="muted">Nessun T-0 puntuale disponibile al momento.</p></div>'
-    )
-    next_launch = sx_next_launch(upcoming_exact[0]) if upcoming_exact else ""
-    # La programmazione indicativa di Starship resta separata dal T-0 Falcon.
-    flight16_card = flight16_countdown(data)
-    flight16_brief = f'<div class="sx-flight-brief">{flight16_card}</div>' if flight16_card else ""
-    # Anteprime più snelle; testo e fonti restano leggibili anche senza JavaScript.
-    upcoming_block = re.sub(
-        r'<div class="launch-summary">([\s\S]*?)</div>',
-        r'<details class="sx-launch-details"><summary>Missione e aggiornamenti</summary><div class="launch-summary">\1</div></details>',
-        upcoming_block,
-    )
-    starship_stato = f"{starship_completed_count(data)} voli integrati nel dossier di sviluppo"
-    flight15_date, _, _, flight15_time = flight15_window_times()
-    pct = percent(f["tasso"])
-    pct_num = pct.rstrip("%")
-    kpi_metrics = "".join(
-        [
-            sx_kpi(f"{f['lanci']:,}".replace(",", "."), "lanci SpaceX principali", f["lanci"], 0),
-            sx_kpi(pct, "success rate storico", pct_num if pct_num.replace(".", "", 1).isdigit() else None, 1, "%"),
-            sx_kpi(str(f["recuperiRiusciti"]), "recuperi booster riusciti", f["recuperiRiusciti"], 0),
-        ]
-    )
-    starship_status = metric(
-        "Flight 15: primo catch della Ship",
-        "26 Starlink V3 · booster non recuperato · aggiornato al 23 novembre",
-        href="starship.html#flight-15",
-        title="Flight 15: esito e ultimi aggiornamenti al 23 novembre 2026",
-        variant="f15",
-    ) if flight15_completed(data) else "".join(
-        [
-            metric(
-                f"Flight 15: obiettivo {flight15_date}",
-                f"Finestra dalle {flight15_time} italiane · primo catch della Ship",
-                href=FLIGHT15_WINDOW["article"],
-                title="Flight 15: leggi le notizie verificate e i preparativi",
-                variant="f15",
-            ) if flight15_pending(data) else "",
-            metric(
-                starship_stato,
-                "cronologia Starship · dossier di sviluppo",
-                href="starship.html#voli",
-                title="Consulta la cronologia dei voli integrati Starship",
-            ),
-        ]
-    )
+    # La sintesi usa le stesse missioni dell'agenda e non promuove i NET a T-0.
+    launches = [item for item in data["upcoming"]
+                if "net" not in launch_filter_tags(item) and parse_launch_iso(str(item.get("iso") or ""))][:3]
+    preview = render_launch_cards(launches, compact=True, preview=True) if launches else ""
+    next_launch = sx_next_launch(launches[0]) if launches else ""
+    empty = ('<a class="sx-next-empty" href="lanci-imminenti.html" hidden></a>' if launches else
+             '<a class="sx-next-empty" href="lanci-imminenti.html">Nessun T-0 puntuale disponibile. Consulta l’agenda dei lanci.</a>')
+    news = render_company_breaking("spacex")
     doors = "\n".join(sx_door(door) for door in SPACEX_DOORS)
-    door_credits = " · ".join(f"{door['num']} {door['credit']}" for door in SPACEX_DOORS)
-    hero = SPACEX_HERO_IMAGE
-    body = f"""
-<div class="spacex-page">
-<section class="sx-hero">
-  <div class="sx-hero-media"><img src="{hero['src']}" alt="{escape(hero['alt'])}" width="{hero['width']}" height="{hero['height']}" fetchpriority="high"></div>
-  <p class="sx-credit">Foto: {escape(hero['credit'])}</p>
-  <div class="sx-hero-inner">
-    <div class="sx-hero-copy">
-      <p class="eyebrow">Rivoluzione Spaziale · Dossier SpaceX</p>
-      <h1>SpaceX</h1>
-      <p class="subtitle">Lanci, riuso, persone e nuove frontiere. Tutta SpaceX, dai primi Falcon alle sfide di Starship.</p>
-      <nav class="sx-hero-actions" aria-label="Accessi rapidi SpaceX"><a class="button" href="lanci-imminenti.html">Segui i lanci</a><a class="button secondary" href="#esplora-spacex">Esplora la sezione</a></nav>
-    </div>
-    {next_launch}
-  </div>
-</section>
-<section class="sx-dash" id="cruscotto-spacex">
-  <div class="sx-wrap">
-    <h2 class="sx-dash-title">Cruscotto rapido</h2>
-    <div class="sx-dash-grid">
-      <div class="sx-kpis">{kpi_metrics}</div>
-      <div class="sx-status">
-        <p class="dash-label">Stato Starship</p>
-        <div class="status-stack">{starship_status}</div>
-      </div>
-    </div>
-    {flight16_brief}
-    {flight15_window_countdown(data)}
-  </div>
-</section>
-{render_company_breaking("spacex")}
-<section class="sx-machine" id="esplora-spacex">
-  <div class="sx-wrap">
-    <div class="section-head">
-      <h2>Esplora SpaceX</h2>
-      <p>Segui le missioni, consulta i dati o entra nei capitoli della storia. Tre percorsi per orientarti fra notizie, infrastrutture e approfondimenti.</p>
-    </div>
-    <div class="sx-doors">
-{doors}
-    </div>
-    <p class="sx-photo-credits">Foto: {escape(door_credits)}</p>
-  </div>
-</section>
-<section class="sx-launches">
-  <div class="sx-wrap">
-    <div class="section-head">
-      <h2>Prossimi lanci</h2>
-      <p>I prossimi decolli, con gli orari italiani in evidenza. Apri i dettagli delle missioni o consulta l’agenda completa per finestre e fonti.</p>
-    </div>
-    {upcoming_block}
-    <div class="actions sx-launches-actions">
-      <a class="button" href="lanci-imminenti.html">Apri agenda completa</a>
-      <a class="button secondary" href="storico-lanci.html">Vedi storico aggiornato</a>
-    </div>
-  </div>
-</section>
-</div>
-"""
+    credits = ' · '.join(f'{door["title"]}: {door["credit"]}' for door in SPACEX_DOORS)
     countdown_assets = COUNTDOWN_ASSETS if (flight15_pending(data) or flight16_pending(data)) else ""
-    restyle_asset = f'<link rel="stylesheet" href="../css/spacex-restyle.css?v={SPACEX_RESTYLE_VERSION}">'
-    return shell("SpaceX", "spacex", True, body, countdown_script() + sx_page_script(),
-                 extra_head=restyle_asset + countdown_assets)
+    assets = f"""<meta name="theme-color" content="#070e18">
+<meta name="description" content="Prossimi lanci di SpaceX in ora italiana, countdown, notizie, voli di Starship, statistiche e monografie.">
+<link rel="preload" href="../css/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+{countdown_assets}
+<link rel="stylesheet" href="../css/spacex-restyle.css?v={SPACEX_RESTYLE_VERSION}">
+<noscript><style>.sx-next-clock,.sx-page .countdown,.sx-page .flight-window-digits,.sx-page .ics-btn{{display:none!important}}</style></noscript>"""
+    return f"""{head_html("SpaceX", f"../css/style.css?v={CSS_VERSION}", assets)}
+<body class="sx-page" id="inizio">
+{sx_header()}
+<main class="spacex-page" id="reader-content" tabindex="-1">
+{sx_cover()}
+<section class="sx-dash sx-wrap" id="cruscotto-spacex" aria-label="Cruscotto rapido">
+  {next_launch}
+  {empty}
+  {sx_statistics(data['falcon'])}
+</section>
+<div class="sx-focus sx-wrap">
+  {news}
+  {sx_starship(data)}
+</div>
+<section class="sx-launches sx-wrap" id="prossimi-lanci" aria-labelledby="sx-list-title">
+  <div class="sx-heading"><h2 id="sx-list-title">Prossimi lanci</h2><a href="lanci-imminenti.html">{sx_icon('calendar')}Agenda completa</a></div>
+  {preview or '<p>Gli orari dei prossimi lanci sono da confermare.</p>'}
+  <p class="sx-note">Orari italiani. Apri una missione per la finestra in UTC, le fonti e il calendario.</p>
+</section>
+<section class="sx-machine sx-wrap" id="esplora-spacex" aria-labelledby="sx-explore-title">
+  <div class="sx-heading"><h2 id="sx-explore-title">Esplora SpaceX</h2><a href="percorsi-spacex.html">{sx_icon('book')}Da dove cominciare</a></div>
+  <div class="sx-doors">
+{doors}
+  </div>
+  <p class="sx-note">Foto · {escape(credits)}</p>
+</section>
+</main>
+<footer class="sx-footer">
+  <div class="sx-wrap"><a href="../index.html">Rivoluzione Spaziale</a><a href="cerca-spacex.html">Cerca in SpaceX</a><a href="#inizio">Torna in alto</a></div>
+</footer>
+{countdown_script()}{sx_page_script()}
+</body>
+</html>
+"""
 
 
 def render_electron_dashboard(electron):

@@ -73,6 +73,9 @@ def discover():
 
 def decorate(path,html):
     if '<main' not in html or '</head>' not in html: return html
+    # Il portale integra ricerca, collegamenti e salto al contenuto nella testata.
+    if path == ROOT/'sezioni/spacex.html' and 'data-sx-navigation' in html:
+        return html
     html=re.sub(r'<!-- LETTORI:HEAD -->.*?<!-- /LETTORI:HEAD -->','',html,flags=re.S)
     html=re.sub(r'<!-- LETTORI:NAV -->.*?<!-- /LETTORI:NAV -->','',html,flags=re.S)
     css=relative(path,'css/lettori-spacex.css'); js=relative(path,'js/lettori-spacex.js')
