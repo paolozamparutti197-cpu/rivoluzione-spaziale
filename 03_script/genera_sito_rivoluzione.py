@@ -27,23 +27,33 @@ FLIGHT15_WINDOW = {
     "source": "https://www.spacex.com/launches/starship-flight-15",
     "checked": "2026-11-08",
 }
-# Starship Flight 16: orario INDICATIVO, non annunciato da SpaceX. Il countdown e
+# Starship Flight 16: riferimento NOTAM, NON un T-0 annunciato da SpaceX. Il countdown e
 # separato dai lanci Falcon: non entra in agenda, manifesto, storico o conteggi.
-# Per rinvii cambiare "start" (UTC) e "checked"; "end" chiude il timer un'ora dopo.
+# Per rinvii aggiornare il NOTAM fonte, "start", "end" (UTC) e "checked".
 FLIGHT16_COUNTDOWN = {
-    "start": "2026-12-16T23:30:00Z",
-    "end": "2026-12-17T00:30:00Z",
-    "checked": "2026-12-03",
-    "note": ("Data e ora non annunciate da SpaceX. La slide FAA CADENA del 3 dicembre indica Flight 16 "
-             "NET 16 dicembre, senza orari né sito. Un avviso della Guardia Costiera USA (Pacifico) segnala "
-             "un'area di rientro Starship dalle 22:17 UTC del 16 dicembre alle 01:44 UTC del 17, compatibile "
-             "con le 23:30 UTC, ma riporta il nome missione sbagliato. Secondo NASASpaceflight (3 dicembre) "
-             "il volo potrebbe slittare a inizio 2027: Booster 23 e Ship 43 sono ancora in test e lo static "
-             "fire non è stato fatto. Sito di lancio (Pad 2 di Starbase) non confermato."),
+    "start": "2026-12-20T21:00:00Z",
+    "end": "2026-12-20T22:55:00Z",
+    "checked": "2026-12-13",
+    "note": ("Il timer indica l'apertura della prima finestra di sicurezza NOTAM, non l'ora del decollo. "
+             "Il NOTAM A4573/26 sostituisce A4529/26: aree di pericolo per un lancio da Boca Chica "
+             "il 20, 21, 22, 23, 28, 29 e 30 dicembre, 21:00–22:55 UTC (22:00–23:55 italiane). "
+             "Il calendario è compatibile con un tentativo non prima del 20 dicembre, ma non ne garantisce l'esecuzione. "
+             "Sul Pacifico, P6288/26 decorre dalle 23:45 UTC del 20: in Italia sono le 00:45 del 21, "
+             "con termine della prima finestra alle 04:16. A0119/26 riguarda invece un rientro/ammaraggio "
+             "di Flight 16 nell'Oceano Indiano il 20–26 dicembre, 21:08–23:30 UTC; A1608/26 un'area "
+             "di rientro nel Pacifico il 21–27 dicembre, 06:27–09:52 UTC. Sono avvisi per zone e fasi "
+             "diverse, non un unico intervallo di lancio e non ordini di chiusura di Highway 4 o della spiaggia."),
+    "fcc_note": ("Le pratiche FCC riguardano le comunicazioni radio, non fissano il T-0 e non sostituiscono "
+                 "la licenza FAA. Lo stato aggiornato della pratica 2050-EX-ST-2026 non è stato verificabile "
+                 "direttamente: il portale FCC ha negato l'accesso alla consultazione. Non viene quindi "
+                 "presentato come un nuovo via libera al lancio. T-0 ufficiale ancora da confermare."),
     "sources": (
-        ("FAA CADENA 3/12", "https://starshipdesk.com/filings/"),
-        ("Guardia Costiera USA", "https://starlust.org/starship-flight-16-coast-guard-issues-notice-for-mega-rockets-reentry-area-in-pacific-ocean/"),
-        ("NASASpaceflight 3/12", "https://www.youtube.com/watch?v=x_rFxgcgM6U"),
+        ("NOTAM A4573/26 · lancio", "https://notams.aim.faa.gov/notamSearch/createNotamPdf?transactionid=83410077"),
+        ("P6288/26 · Pacifico", "https://notams.aim.faa.gov/notamSearch/createNotamPdf?transactionid=83403507"),
+        ("A0119/26 · Oceano Indiano", "https://notams.aim.faa.gov/notamSearch/createNotamPdf?transactionid=83424225"),
+        ("A1608/26 · Pacifico", "https://notams.aim.faa.gov/notamSearch/createNotamPdf?transactionid=83412360"),
+        ("FCC ELS · ricerca pratiche", "https://apps.fcc.gov/oetcf/els/reports/GenericSearch.cfm"),
+        ("SpaceX · lanci", "https://www.spacex.com/launches"),
     ),
 }
 ROME_TZ = ZoneInfo("Europe/Rome")
@@ -2032,15 +2042,16 @@ def flight16_countdown(data, style=""):
     zones = f"{utc:%H:%M} UTC del {utc.day} {MONTHS_IT[utc.month]} · {texas:%H:%M} in Texas ({texas.tzname()})"
     links = " · ".join(f'<a href="{escape(url)}">{escape(label)}</a>' for label, url in cfg["sources"])
     style_attr = f' style="{style}"' if style else ""
-    return f'''<div class="flight-window flight16-window" data-launch-window data-start="{cfg['start']}" data-end="{cfg['end']}" data-checked="{cfg['checked']}" aria-labelledby="flight16-window-title"{style_attr}>
-      <div class="flight-window-heading"><h4 id="flight16-window-title">Starship Flight 16 · orario indicativo</h4><span class="flight-window-badge">INDICATIVO</span></div>
-      <p class="flight-window-state" data-window-state role="status" aria-live="polite">Conto alla rovescia all’orario indicativo</p>
-      <div class="flight-window-digits" role="timer" aria-label="Tempo rimanente all’orario indicativo di Flight 16" aria-live="off">
+    return f'''<div class="flight-window flight16-window" data-launch-window data-window-kind="notice" data-start="{cfg['start']}" data-end="{cfg['end']}" data-checked="{cfg['checked']}" aria-labelledby="flight16-window-title"{style_attr}>
+      <div class="flight-window-heading"><h4 id="flight16-window-title">Starship Flight 16 · prima finestra NOTAM</h4><span class="flight-window-badge">NON È IL T-0</span></div>
+      <p class="flight-window-state" data-window-state role="status" aria-live="polite">Conto alla rovescia alla finestra di sicurezza</p>
+      <div class="flight-window-digits" role="timer" aria-label="Tempo rimanente alla prima finestra NOTAM di Flight 16, non al decollo" aria-live="off">
         <div><b data-window-part="days">--</b><span>giorni</span></div><div><b data-window-part="hours">--</b><span>ore</span></div><div><b data-window-part="minutes">--</b><span>minuti</span></div><div><b data-window-part="seconds">--</b><span>secondi</span></div>
       </div>
       <p class="flight-window-date"><time datetime="{cfg['start']}">{date_label}</time></p>
       <p class="flight-window-zones">{zones}</p>
-      <p class="flight-window-note"><strong>INDICATIVO:</strong> {escape(cfg['note'])}</p>
+      <p class="flight-window-note"><strong>FINESTRA TECNICA, T-0 NON CONFERMATO:</strong> {escape(cfg['note'])}</p>
+      <p class="flight-window-note"><strong>FCC:</strong> {escape(cfg['fcc_note'])}</p>
       <p class="flight-window-links">Fonti (verifica {cfg['checked']}): {links}</p>
       <noscript><p class="flight-window-note">Per i secondi in tempo reale occorre JavaScript. Data e orario restano consultabili qui sopra.</p></noscript>
     </div>'''
@@ -2048,7 +2059,7 @@ def flight16_countdown(data, style=""):
 
 FLIGHT16_HERO_STYLE = "background:rgba(8,12,16,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)"
 COUNTDOWN_ASSETS = ('<link rel="stylesheet" href="../css/countdown-finestra.css?v=20261108-1">'
-                    '<script src="../js/countdown-finestra.js?v=20261108-1" defer></script>')
+                    '<script src="../js/countdown-finestra.js?v=20261213-notam-1" defer></script>')
 
 
 def percent(value):

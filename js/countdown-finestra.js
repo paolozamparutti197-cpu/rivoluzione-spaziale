@@ -11,12 +11,19 @@
     const phase=!valid?'unknown':now<start?'pending':now<end?'open':'ended';
     if(card.dataset.windowPhase!==phase){
       card.dataset.windowPhase=phase;
-      card.querySelector('[data-window-state]').textContent={
+      const notice=card.dataset.windowKind==='notice';
+      const messages=notice?{
+        pending:'Conto alla rovescia alla prima finestra NOTAM · non al decollo',
+        open:'Prima finestra NOTAM in corso · decollo non confermato',
+        ended:'Prima finestra NOTAM terminata · consulta gli aggiornamenti, lancio non confermato',
+        unknown:'Finestra NOTAM non disponibile · T-0 da confermare'
+      }:{
         pending:'Conto alla rovescia all’apertura',
         open:'Orario di apertura raggiunto · finestra prevista in corso',
         ended:'Finestra prevista terminata · verifica gli aggiornamenti',
         unknown:'Orario non disponibile · consulta gli aggiornamenti'
-      }[phase];
+      };
+      card.querySelector('[data-window-state]').textContent=messages[phase];
     }
     const total=phase==='pending'?Math.max(0,Math.ceil((start-now)/1000)):0;
     const parts={days:pad(Math.floor(total/86400)),hours:pad(Math.floor(total%86400/3600)),minutes:pad(Math.floor(total%3600/60)),seconds:pad(total%60)};
