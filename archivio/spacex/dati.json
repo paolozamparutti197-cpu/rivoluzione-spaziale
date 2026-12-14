@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "imported": "2026-12-12",
-  "coverageEnd": "2026-12-11",
+  "imported": "2026-12-14",
+  "coverageEnd": "2026-12-14",
   "wikipedia": {
     "date": "2026-10-10",
     "principalLaunches": 713,
@@ -19,7 +19,7 @@
   "sources": [
     {
       "file": "01_workbook/lanci_spacex.xlsx",
-      "sha256": "dd272afd76e272b2c3a43615a53d7add1462f99a5256cf033752a06010323b62"
+      "sha256": "15d147e446ac2d2cc7b6222d0ae892ebe3e02e137ee22f99288a967126fb6248"
     },
     {
       "file": "01_workbook/sviluppo_starship.xlsx",
@@ -31,12 +31,12 @@
     },
     {
       "file": "sezioni/storico-lanci.html",
-      "sha256": "7c4ff00d2360c70fa294fb681ca88152fb8d956bc4896deb3b6825396feb0ac4"
+      "sha256": "218ab2ebb107868a758284bc9b655ef92f64f2ca8d01509af1ff54fac72780a3"
     }
   ],
   "coverage": {
-    "principal": 733,
-    "principalLaunches": 732,
+    "principal": 734,
+    "principalLaunches": 733,
     "prelaunchEvents": 1,
     "starshipOverlap": 1,
     "additional": 28,
@@ -70878,6 +70878,73 @@
             "landed": 1,
             "physical": null,
             "mode": "LZ-4",
+            "notes": "Flag di atterraggio del registro. Recupero fisico e sopravvivenza durante il trasporto non documentati separatamente."
+          }
+        }
+      ]
+    },
+    {
+      "id": "SX-0734",
+      "name": "USSF-321",
+      "date": "2026-12-14",
+      "family": "Falcon 9",
+      "launcher": "Falcon 9 bl 5",
+      "scope": "falcon",
+      "originalPhase": "Storico",
+      "class": "Commerciale/Istituzionale",
+      "pad": "SLC-4E",
+      "padId": "PAD-SLC4E",
+      "orbit": "PO",
+      "source": "lanci_spacex.xlsx · elenco · riga 763",
+      "sourceRow": 763,
+      "references": [
+        "https://www.spacex.com/launches/ussf321",
+        "https://ll.thespacedevs.com/2.3.0/launches/204d06d4-dc38-4551-9f8b-129db30504c5/"
+      ],
+      "sourceNote": "https://www.spacex.com/launches/ussf321 ; https://ll.thespacedevs.com/2.3.0/launches/204d06d4-dc38-4551-9f8b-129db30504c5/",
+      "video": "https://www.spacex.com/launches/ussf321",
+      "notes": "Missione USSF-321 dello US Space Force, carico classificato (possibile lotto di satelliti Starshield per il programma SB-AMTI), decollo 02:10:58 UTC del 14/12/2026 da Vandenberg SLC-4E, orbita polare. Booster B1103 all'8° volo, atterrato su OCISLY. Successo confermato da Launch Library 2 (Launch Successful).",
+      "issues": [
+        "Esito del carico non documentato separatamente."
+      ],
+      "programFlight": null,
+      "attempt": {
+        "id": "SX-0734:decollo",
+        "missionId": "SX-0734",
+        "status": "decollato",
+        "ordinal": null,
+        "cancelledAttempts": null
+      },
+      "launch": {
+        "id": "SX-0734:lancio",
+        "missionId": "SX-0734",
+        "attemptId": "SX-0734:decollo",
+        "outcome": "successo",
+        "timeUTC": "02:10:58"
+      },
+      "payload": {
+        "outcome": null,
+        "count": null,
+        "description": "USSF-321",
+        "source": "lanci_spacex.xlsx · elenco · riga 763"
+      },
+      "flights": [
+        {
+          "id": "SX-0734:booster",
+          "launchId": "SX-0734:lancio",
+          "role": "booster",
+          "serial": "B1103",
+          "serialOriginal": "B1103",
+          "ordinal": 8,
+          "ordinalOriginal": 8,
+          "source": "lanci_spacex.xlsx · elenco · riga 763",
+          "sourceRow": 763,
+          "recovery": {
+            "id": "SX-0734:booster:recupero",
+            "attempt": 1,
+            "landed": 1,
+            "physical": null,
+            "mode": "OCISLY",
             "notes": "Flag di atterraggio del registro. Recupero fisico e sopravvivenza durante il trasporto non documentati separatamente."
           }
         }
