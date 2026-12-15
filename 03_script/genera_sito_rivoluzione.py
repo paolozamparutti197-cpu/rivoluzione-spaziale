@@ -197,6 +197,19 @@ NAV_UTILITY_SECTIONS = [
 # breaking=True + company: mostra anche come Breaking news sulla pagina compagnia (mai in home).
 SITE_NEWS = [
     {
+        "date": "2026-12-15",
+        "date_label": "15 dicembre 2026",
+        "tag": "SpaceX · Starship",
+        "title": "Starship Flight 16 il 20 dicembre: SpaceX tenta il recupero completo di booster e nave",
+        "summary": "SpaceX fissa il Flight 16 per domenica 20 dicembre, in attesa del via libera regolatorio: per la prima volta proverà a riprendere con la torre sia Super Heavy sia Starship. Motori spenti un secondo prima, più propellente di riserva e 24 Starlink V3 a bordo, due in meno. Intanto Booster 24 è arrivato in Florida.",
+        "href": "../documenti%20per%20sito/spacex_starship_flight16_annuncio.html",
+        "image": "../documenti%20per%20sito/assets_starship_flight16_annuncio/f16-b23-static-fire.jpg",
+        "image_alt": "Super Heavy Booster 23 acceso sulla rampa di Starbase accanto alla torre di lancio durante lo static fire del 12 dicembre 2026, fotogramma del video SpaceX",
+        "badge": "Breaking",
+        "breaking": True,
+        "company": "spacex",
+    },
+    {
         "date": "2026-12-11",
         "date_label": "11 dicembre 2026",
         "tag": "SpaceX · Starship",
@@ -205,8 +218,8 @@ SITE_NEWS = [
         "href": "../documenti%20per%20sito/spacex_starship_spazio_aereo.html",
         "image": "../documenti%20per%20sito/assets_starship_spazio_aereo/ssa-booster-catch.jpg",
         "image_alt": "Un Super Heavy afferrato dai bracci della torre di lancio a Starbase, ottobre 2024",
-        "badge": "Breaking",
-        "breaking": True,
+        "badge": "Dossier archiviato",
+        "breaking": False,
         "company": "spacex",
     },
     {
