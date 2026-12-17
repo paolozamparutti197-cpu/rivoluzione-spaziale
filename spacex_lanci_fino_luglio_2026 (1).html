@@ -81,7 +81,7 @@ footer{max-width:1260px;margin:0 auto 35px;padding:0 18px;color:#b2c3d1;font-siz
   </div>
 </header>
 <main>
-  <div class="notice">Nota secca: il manifesto SpaceX è mobile per definizione. I lanci Starlink e le missioni dimostrative possono comparire o cambiare a pochi giorni dal volo, quindi questo file è una fotografia ragionata del quadro disponibile al 14 dicembre 2026.</div>
+  <div class="notice">Nota secca: il manifesto SpaceX è mobile per definizione. I lanci Starlink e le missioni dimostrative possono comparire o cambiare a pochi giorni dal volo, quindi questo file è una fotografia ragionata del quadro disponibile al 17 dicembre 2026.</div>
   <section class="grid" id="cards"></section>
 </main>
 <div class="modal" id="modal" aria-hidden="true">
@@ -97,44 +97,9 @@ footer{max-width:1260px;margin:0 auto 35px;padding:0 18px;color:#b2c3d1;font-siz
   Fonte principale: The Space Devs, Launch Library 2. I dati vanno ricontrollati prima di usarli per pianificare una visione dal vivo o una diretta.
 </footer>
 <script>
-const launchesUpdatedAt = "2026-12-14 13:02";
-const launchesDataVersion = "8c0f03e35a978437";
+const launchesUpdatedAt = "2026-12-17 11:53";
+const launchesDataVersion = "7b011e0a3a895b26";
 const launches = [
-  {
-    "id": "falcon-9-block-5-ussf-491",
-    "cat": [
-      "exact",
-      "non-starlink",
-      "falcon9",
-      "vandenberg"
-    ],
-    "name": "USSF-491",
-    "status": "Pronto al lancio",
-    "rocket": "Falcon 9 Block 5",
-    "dateLabel": "17 dicembre 2026, 02:21 UTC",
-    "iso": "2026-12-17T02:21:00Z",
-    "window": "02:21-06:21 UTC",
-    "site": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
-    "landing": "OCISLY, booster B1093, volo 19",
-    "orbit": "LEO",
-    "payload": "USSF-491 (Government/Top Secret)",
-    "summary": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program. The Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development...",
-    "news": "T-0 attuale confermato da fonti ufficiali o affidabili.",
-    "sources": [
-      [
-        "The Space Devs",
-        "https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/?format=json"
-      ],
-      [
-        "spacex.com",
-        "https://www.spacex.com/launches/ussf491"
-      ],
-      [
-        "Webcast",
-        "https://www.youtube.com/watch?v=-ViTRYm3coQ"
-      ]
-    ]
-  },
   {
     "id": "falcon-9-block-5-amazon-leo-lf-04",
     "cat": [
@@ -206,6 +171,41 @@ const launches = [
     ]
   },
   {
+    "id": "starship-starlink-group-31-3-starship-flight-16",
+    "cat": [
+      "exact",
+      "starlink",
+      "starship",
+      "altro-sito"
+    ],
+    "name": "Starlink Group 31-3 (Starship Flight 16)",
+    "status": "Pronto al lancio",
+    "rocket": "Starship V3",
+    "dateLabel": "20 dicembre 2026, 21:00 UTC",
+    "iso": "2026-12-20T21:00:00Z",
+    "window": "21:00-22:15 UTC",
+    "site": "Orbital Launch Pad 2, SpaceX Starbase, TX, USA",
+    "landing": "OLM-B, booster Booster 23, volo 1",
+    "orbit": "LEO",
+    "payload": "Starlink Group 31-3 (Starship Flight 16) (Communications)",
+    "summary": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching. The ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet...",
+    "news": "T-0 attuale confermato da fonti ufficiali o affidabili.",
+    "sources": [
+      [
+        "The Space Devs",
+        "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/?format=json"
+      ],
+      [
+        "spacex.com",
+        "https://www.spacex.com/launches/starship-flight-16"
+      ],
+      [
+        "Webcast",
+        "https://www.youtube.com/watch?v=xf5Wf5uXIdI"
+      ]
+    ]
+  },
+  {
     "id": "falcon-9-block-5-starlink-group-15-19",
     "cat": [
       "exact",
@@ -241,29 +241,86 @@ const launches = [
     ]
   },
   {
-    "id": "starship-starlink-group-31-3-starship-flight-16",
+    "id": "falcon-9-block-5-sda-tranche-1-transport-layer-f",
     "cat": [
       "net",
-      "starlink",
-      "starship",
-      "altro-sito"
+      "non-starlink",
+      "sda",
+      "falcon9",
+      "vandenberg"
     ],
-    "name": "Starlink Group 31-3 (Starship Flight 16)",
+    "name": "SDA Tranche 1 Transport Layer F",
     "status": "NET / da definire",
-    "rocket": "Starship V3",
+    "rocket": "Falcon 9 Block 5",
     "dateLabel": "NET dicembre 2026",
     "iso": "2026-12-31T00:00:00Z",
     "window": "Mese o trimestre non puntuale; data e orario da ricontrollare",
-    "site": "Orbital Launch Pad 2, SpaceX Starbase, TX, USA",
+    "site": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
     "landing": "Recupero booster non indicato da The Space Devs",
-    "orbit": "LEO",
-    "payload": "Starlink Group 31-3 (Starship Flight 16) (Communications)",
-    "summary": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit.",
+    "orbit": "PO",
+    "payload": "SDA Tranche 1 Transport Layer F (Government/Top Secret)",
+    "summary": "Tranche 1 Transport Layer F is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites. The constellation will be interconnected with...",
     "news": "La data attuale e indicativa o approssimativa, basata su fonti non stabili o interpretate.",
     "sources": [
       [
         "The Space Devs",
-        "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/?format=json"
+        "https://ll.thespacedevs.com/2.3.0/launches/c5783e2b-d458-4b99-9936-4043c236190b/?format=json"
+      ]
+    ]
+  },
+  {
+    "id": "falcon-9-block-5-sda-tranche-1-tracking-layer-a",
+    "cat": [
+      "net",
+      "non-starlink",
+      "sda",
+      "falcon9",
+      "vandenberg"
+    ],
+    "name": "SDA Tranche 1 Tracking Layer A",
+    "status": "NET / da definire",
+    "rocket": "Falcon 9 Block 5",
+    "dateLabel": "NET dicembre 2026",
+    "iso": "2026-12-31T00:00:00Z",
+    "window": "Mese o trimestre non puntuale; data e orario da ricontrollare",
+    "site": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
+    "landing": "Recupero booster non indicato da The Space Devs",
+    "orbit": "PO",
+    "payload": "SDA Tranche 1 Tracking Layer A (Government/Top Secret)",
+    "summary": "Tranche 1 Tracking Layer A is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
+    "news": "La data attuale e indicativa o approssimativa, basata su fonti non stabili o interpretate.",
+    "sources": [
+      [
+        "The Space Devs",
+        "https://ll.thespacedevs.com/2.3.0/launches/2d0472b9-463d-49c8-afb1-7925e49a3368/?format=json"
+      ]
+    ]
+  },
+  {
+    "id": "falcon-9-block-5-sda-tranche-1-tracking-layer-d",
+    "cat": [
+      "net",
+      "non-starlink",
+      "sda",
+      "falcon9",
+      "vandenberg"
+    ],
+    "name": "SDA Tranche 1 Tracking Layer D",
+    "status": "NET / da definire",
+    "rocket": "Falcon 9 Block 5",
+    "dateLabel": "NET dicembre 2026",
+    "iso": "2026-12-31T00:00:00Z",
+    "window": "Mese o trimestre non puntuale; data e orario da ricontrollare",
+    "site": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
+    "landing": "Recupero booster non indicato da The Space Devs",
+    "orbit": "PO",
+    "payload": "SDA Tranche 1 Tracking Layer D (Government/Top Secret)",
+    "summary": "Tranche 1 Tracking Layer D is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
+    "news": "La data attuale e indicativa o approssimativa, basata su fonti non stabili o interpretate.",
+    "sources": [
+      [
+        "The Space Devs",
+        "https://ll.thespacedevs.com/2.3.0/launches/a9ee8337-127d-4f17-9e3a-a07999f80099/?format=json"
       ]
     ]
   },
@@ -291,34 +348,6 @@ const launches = [
       [
         "The Space Devs",
         "https://ll.thespacedevs.com/2.3.0/launches/4c78e865-8f03-4f47-a081-b507da270d19/?format=json"
-      ]
-    ]
-  },
-  {
-    "id": "falcon-9-block-5-sda-tranche-1-transport-layer-f",
-    "cat": [
-      "net",
-      "non-starlink",
-      "sda",
-      "falcon9",
-      "vandenberg"
-    ],
-    "name": "SDA Tranche 1 Transport Layer F",
-    "status": "NET / da definire",
-    "rocket": "Falcon 9 Block 5",
-    "dateLabel": "NET dicembre 2026",
-    "iso": "2026-12-31T00:00:00Z",
-    "window": "Mese o trimestre non puntuale; data e orario da ricontrollare",
-    "site": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
-    "landing": "Recupero booster non indicato da The Space Devs",
-    "orbit": "PO",
-    "payload": "SDA Tranche 1 Transport Layer F (Government/Top Secret)",
-    "summary": "Tranche 1 Transport Layer F is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites. The constellation will be interconnected with...",
-    "news": "La data attuale e indicativa o approssimativa, basata su fonti non stabili o interpretate.",
-    "sources": [
-      [
-        "The Space Devs",
-        "https://ll.thespacedevs.com/2.3.0/launches/c5783e2b-d458-4b99-9936-4043c236190b/?format=json"
       ]
     ]
   },
@@ -406,58 +435,29 @@ const launches = [
     ]
   },
   {
-    "id": "falcon-9-block-5-sda-tranche-1-tracking-layer-a",
+    "id": "falcon-9-block-5-axiom-space-mission-5",
     "cat": [
       "net",
       "non-starlink",
-      "sda",
       "falcon9",
-      "vandenberg"
+      "florida"
     ],
-    "name": "SDA Tranche 1 Tracking Layer A",
+    "name": "Axiom Space Mission 5",
     "status": "NET / da definire",
     "rocket": "Falcon 9 Block 5",
-    "dateLabel": "NET dicembre 2026",
-    "iso": "2026-12-31T00:00:00Z",
+    "dateLabel": "NET gennaio 2027",
+    "iso": "2027-01-31T00:00:00Z",
     "window": "Mese o trimestre non puntuale; data e orario da ricontrollare",
-    "site": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
-    "landing": "Recupero booster non indicato da The Space Devs",
-    "orbit": "PO",
-    "payload": "SDA Tranche 1 Tracking Layer A (Government/Top Secret)",
-    "summary": "Tranche 1 Tracking Layer A is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
+    "site": "Space Launch Complex 40, Cape Canaveral SFS, FL, USA",
+    "landing": "LZ-40, booster non identificato",
+    "orbit": "LEO",
+    "payload": "Axiom Space Mission 5 (Tourism)",
+    "summary": "This is a Crew Dragon flight for a private company Axiom Space. The mission will carry a professionally trained commander alongside three private astronauts to and from the International Space Station for a month.",
     "news": "La data attuale e indicativa o approssimativa, basata su fonti non stabili o interpretate.",
     "sources": [
       [
         "The Space Devs",
-        "https://ll.thespacedevs.com/2.3.0/launches/2d0472b9-463d-49c8-afb1-7925e49a3368/?format=json"
-      ]
-    ]
-  },
-  {
-    "id": "falcon-9-block-5-sda-tranche-1-tracking-layer-d",
-    "cat": [
-      "net",
-      "non-starlink",
-      "sda",
-      "falcon9",
-      "vandenberg"
-    ],
-    "name": "SDA Tranche 1 Tracking Layer D",
-    "status": "NET / da definire",
-    "rocket": "Falcon 9 Block 5",
-    "dateLabel": "NET dicembre 2026",
-    "iso": "2026-12-31T00:00:00Z",
-    "window": "Mese o trimestre non puntuale; data e orario da ricontrollare",
-    "site": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
-    "landing": "Recupero booster non indicato da The Space Devs",
-    "orbit": "PO",
-    "payload": "SDA Tranche 1 Tracking Layer D (Government/Top Secret)",
-    "summary": "Tranche 1 Tracking Layer D is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
-    "news": "La data attuale e indicativa o approssimativa, basata su fonti non stabili o interpretate.",
-    "sources": [
-      [
-        "The Space Devs",
-        "https://ll.thespacedevs.com/2.3.0/launches/a9ee8337-127d-4f17-9e3a-a07999f80099/?format=json"
+        "https://ll.thespacedevs.com/2.3.0/launches/de3d5d91-f115-4a86-b923-203a91a08735/?format=json"
       ]
     ]
   },
@@ -513,33 +513,6 @@ const launches = [
       [
         "The Space Devs",
         "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/?format=json"
-      ]
-    ]
-  },
-  {
-    "id": "falcon-9-block-5-axiom-space-mission-5",
-    "cat": [
-      "net",
-      "non-starlink",
-      "falcon9",
-      "florida"
-    ],
-    "name": "Axiom Space Mission 5",
-    "status": "NET / da definire",
-    "rocket": "Falcon 9 Block 5",
-    "dateLabel": "NET gennaio 2027",
-    "iso": "2027-01-31T00:00:00Z",
-    "window": "Mese o trimestre non puntuale; data e orario da ricontrollare",
-    "site": "Space Launch Complex 40, Cape Canaveral SFS, FL, USA",
-    "landing": "LZ-40, booster non identificato",
-    "orbit": "LEO",
-    "payload": "Axiom Space Mission 5 (Tourism)",
-    "summary": "This is a Crew Dragon flight for a private company Axiom Space. The mission will carry a professionally trained commander alongside three private astronauts to and from the International Space Station for a month.",
-    "news": "La data attuale e indicativa o approssimativa, basata su fonti non stabili o interpretate.",
-    "sources": [
-      [
-        "The Space Devs",
-        "https://ll.thespacedevs.com/2.3.0/launches/de3d5d91-f115-4a86-b923-203a91a08735/?format=json"
       ]
     ]
   },

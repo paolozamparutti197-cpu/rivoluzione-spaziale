@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "imported": "2026-12-14",
-  "coverageEnd": "2026-12-14",
+  "imported": "2026-12-17",
+  "coverageEnd": "2026-12-17",
   "wikipedia": {
     "date": "2026-10-10",
     "principalLaunches": 713,
@@ -19,7 +19,7 @@
   "sources": [
     {
       "file": "01_workbook/lanci_spacex.xlsx",
-      "sha256": "15d147e446ac2d2cc7b6222d0ae892ebe3e02e137ee22f99288a967126fb6248"
+      "sha256": "5ec9cfa5bdc59062be139c9db6718bc18ec71e76975e7a7292a3e3d3a6c6705e"
     },
     {
       "file": "01_workbook/sviluppo_starship.xlsx",
@@ -31,12 +31,12 @@
     },
     {
       "file": "sezioni/storico-lanci.html",
-      "sha256": "218ab2ebb107868a758284bc9b655ef92f64f2ca8d01509af1ff54fac72780a3"
+      "sha256": "1137a2188fda7a89b2b34490656f72df9f30d5252b32a1c58795d91a81162351"
     }
   ],
   "coverage": {
-    "principal": 734,
-    "principalLaunches": 733,
+    "principal": 735,
+    "principalLaunches": 734,
     "prelaunchEvents": 1,
     "starshipOverlap": 1,
     "additional": 28,
@@ -70941,6 +70941,73 @@
           "sourceRow": 763,
           "recovery": {
             "id": "SX-0734:booster:recupero",
+            "attempt": 1,
+            "landed": 1,
+            "physical": null,
+            "mode": "OCISLY",
+            "notes": "Flag di atterraggio del registro. Recupero fisico e sopravvivenza durante il trasporto non documentati separatamente."
+          }
+        }
+      ]
+    },
+    {
+      "id": "SX-0735",
+      "name": "USSF-491",
+      "date": "2026-12-17",
+      "family": "Falcon 9",
+      "launcher": "Falcon 9 bl 5",
+      "scope": "falcon",
+      "originalPhase": "Storico",
+      "class": "Commerciale/Istituzionale",
+      "pad": "SLC-4E",
+      "padId": "PAD-SLC4E",
+      "orbit": "LEO",
+      "source": "lanci_spacex.xlsx · elenco · riga 764",
+      "sourceRow": 764,
+      "references": [
+        "https://www.spacex.com/launches/ussf491",
+        "https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/"
+      ],
+      "sourceNote": "https://www.spacex.com/launches/ussf491 ; https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/",
+      "video": "https://www.spacex.com/launches/ussf491",
+      "notes": "Missione USSF-491 dello US Space Force, carico classificato (lotto di satelliti Starshield per il programma SDN Backbone), decollo 06:19:16 UTC del 17/12/2026 da Vandenberg SLC-4E, orbita LEO. Booster B1093 al 19° volo, atterrato su OCISLY. Successo confermato da Launch Library 2 (Launch Successful).",
+      "issues": [
+        "Esito del carico non documentato separatamente."
+      ],
+      "programFlight": null,
+      "attempt": {
+        "id": "SX-0735:decollo",
+        "missionId": "SX-0735",
+        "status": "decollato",
+        "ordinal": null,
+        "cancelledAttempts": null
+      },
+      "launch": {
+        "id": "SX-0735:lancio",
+        "missionId": "SX-0735",
+        "attemptId": "SX-0735:decollo",
+        "outcome": "successo",
+        "timeUTC": "06:19:16"
+      },
+      "payload": {
+        "outcome": null,
+        "count": null,
+        "description": "USSF-491",
+        "source": "lanci_spacex.xlsx · elenco · riga 764"
+      },
+      "flights": [
+        {
+          "id": "SX-0735:booster",
+          "launchId": "SX-0735:lancio",
+          "role": "booster",
+          "serial": "B1093",
+          "serialOriginal": "B1093",
+          "ordinal": 19,
+          "ordinalOriginal": 19,
+          "source": "lanci_spacex.xlsx · elenco · riga 764",
+          "sourceRow": 764,
+          "recovery": {
+            "id": "SX-0735:booster:recupero",
             "attempt": 1,
             "landed": 1,
             "physical": null,
