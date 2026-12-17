@@ -832,3 +832,18 @@ Punti aperti:
 - Publish 35dc671 (13:08, 770 file, creata SX-0734.html) su main e gh-pages (solo ff). Exit code non osservato (chiamata interrotta), verificato dal log e da git.
 - Verifica online anti-cache: spacex.html, storico-lanci.html, SX-0734.html 200; spacex.html 733 e 728, hero USSF-491 2026-12-17T02:21:00Z,
   Flight 16 20/12 presente, restyle 200; storico 733/728; SX-0734 USSF-321.
+
+17/12/2026 (giro manuale 11:43) - Bot C: SX-0735 USSF-491 (17/12/2026, successo). Workbook 735/729 -> sito 734/729.
+- Giro manuale richiesto da Paolo, via libera di paolospacex. Publish autorizzato (regola permanente).
+- All'avvio: fetch + ff-only 1cbe8f8 -> 69b43be (breaking 37ca9b4 Starship Flight 16 fissato al 20/12 e 69b43be Booster 24 verso la rampa 39A).
+  Unico file sovrapposto: documenti per sito/spacex_starship_spazio_aereo.html, salvato in 02_backup\pre_run_20261217 e ripristinato a HEAD.
+  Stash non toccati. Riferimento restyling/countdown: stato Codex del 13/12 (Flight 16 data-start 2026-12-20T21:00:00Z).
+- lanci_spacex.html di B: 11:43:07; USSF-491 con NET passato, escluso dal filtro senza modifiche al codice.
+- genera_sito_rivoluzione.py exit 0; aggiorna_lanci_spacex_sito.py exit 0 (agenda +0/-1/1). Controlli: sito 734/729, ultimo USSF-491 (SX-0735);
+  hero .sx-next Amazon Leo (LF-04) data-iso 2026-12-19T08:53:00Z; USSF-491 assente dai prossimi; spacex-restyle.css invariato (65373FF6...),
+  classi sx-* identiche al backup; countdown Flight 16 2026-12-20T21:00:00Z presente.
+- Publish ee8cdb0 (771 file, creata SX-0735.html) su main e gh-pages (solo ff).
+- Verifica online anti-cache: spacex.html, storico-lanci.html, SX-0735.html 200; spacex.html 734, hero Amazon Leo (LF-04) 2026-12-19T08:53:00Z,
+  Flight 16 20/12 presente, restyle 200; storico 734/729; SX-0735 USSF-491; breaking B24 39A 200.
+- Nota: la fonte LL2 elenca ora "Starlink Group 31-3 (Starship Flight 16)" con T-0 20/12 21:00 UTC; compare come scheda nell'agenda di spacex.html
+  accanto al countdown Flight 16 (stessa anomalia gia' vista il 5/12). Nessun codice modificato.
