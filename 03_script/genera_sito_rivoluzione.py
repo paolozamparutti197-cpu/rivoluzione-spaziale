@@ -197,6 +197,19 @@ NAV_UTILITY_SECTIONS = [
 # breaking=True + company: mostra anche come Breaking news sulla pagina compagnia (mai in home).
 SITE_NEWS = [
     {
+        "date": "2026-12-17",
+        "date_label": "17 dicembre 2026",
+        "tag": "SpaceX · Starship",
+        "title": "Booster 24 verso la rampa 39A: il primo Super Heavy sulla piattaforma Starship in Florida",
+        "summary": "Nella notte del 17 dicembre SpaceX porta Booster 24 dalla Gigabay al complesso 39A del Kennedy Space Center: è il primo Super Heavy a raggiungere la nuova rampa di Starship in Florida, per il primo caricamento di propellente senza motori. Poi i 33 Raptor, lo static fire a gennaio e, nelle stime, il primo lancio dalla Florida non prima di metà febbraio 2027.",
+        "href": "../documenti%20per%20sito/spacex_starship_b24_rollout_39a.html",
+        "image": "../documenti%20per%20sito/assets_spacex_b24_rollout_39a/b24-gigabay-verticale-1.jpg",
+        "image_alt": "Booster 24 sollevato in verticale dalla gru dentro la Gigabay della Florida",
+        "badge": "Breaking",
+        "breaking": True,
+        "company": "spacex",
+    },
+    {
         "date": "2026-12-15",
         "date_label": "15 dicembre 2026",
         "tag": "SpaceX · Starship",
@@ -205,8 +218,8 @@ SITE_NEWS = [
         "href": "../documenti%20per%20sito/spacex_starship_flight16_annuncio.html",
         "image": "../documenti%20per%20sito/assets_starship_flight16_annuncio/f16-b23-static-fire.jpg",
         "image_alt": "Super Heavy Booster 23 acceso sulla rampa di Starbase accanto alla torre di lancio durante lo static fire del 12 dicembre 2026, fotogramma del video SpaceX",
-        "badge": "Breaking",
-        "breaking": True,
+        "badge": "Dossier archiviato",
+        "breaking": False,
         "company": "spacex",
     },
     {
