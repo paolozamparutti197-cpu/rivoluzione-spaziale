@@ -197,6 +197,19 @@ NAV_UTILITY_SECTIONS = [
 # breaking=True + company: mostra anche come Breaking news sulla pagina compagnia (mai in home).
 SITE_NEWS = [
     {
+        "date": "2026-12-19",
+        "date_label": "19 dicembre 2026",
+        "tag": "SpaceX · Starlink",
+        "title": "Starlink rinuncia ai sussidi BEAD: SpaceX offre 400.000 connessioni a costo zero e sfida il Senato USA",
+        "summary": "Con una lettera ufficiale di tre pagine del 18 dicembre, SpaceX risponde a 13 senatori democratici, rinuncia a oltre 600 milioni di dollari di fondi federali BEAD e si impegna a collegare circa 400.000 sedi rurali a costo zero per i contribuenti, chiedendo la cancellazione del programma. Nel documento anche i nuovi numeri: oltre 12.000 satelliti lanciati, più di 13 milioni di utenti nel mondo e 1 Gbps con i V3 già dal 2029.",
+        "href": "../documenti%20per%20sito/spacex_starlink_bead_rinuncia_sussidi.html",
+        "image": "../documenti%20per%20sito/assets_spacex_starlink_bead_rinuncia_sussidi/bead-starlink-orbita.jpg",
+        "image_alt": "Stack di satelliti Starlink in orbita bassa sopra la Terra",
+        "badge": "Breaking",
+        "breaking": True,
+        "company": "spacex",
+    },
+    {
         "date": "2026-12-17",
         "date_label": "17 dicembre 2026",
         "tag": "SpaceX · Starship",
@@ -205,8 +218,8 @@ SITE_NEWS = [
         "href": "../documenti%20per%20sito/spacex_starship_b24_rollout_39a.html",
         "image": "../documenti%20per%20sito/assets_spacex_b24_rollout_39a/b24-gigabay-verticale-1.jpg",
         "image_alt": "Booster 24 sollevato in verticale dalla gru dentro la Gigabay della Florida",
-        "badge": "Breaking",
-        "breaking": True,
+        "badge": "Dossier archiviato",
+        "breaking": False,
         "company": "spacex",
     },
     {
