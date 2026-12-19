@@ -847,3 +847,14 @@ Punti aperti:
   Flight 16 20/12 presente, restyle 200; storico 734/729; SX-0735 USSF-491; breaking B24 39A 200.
 - Nota: la fonte LL2 elenca ora "Starlink Group 31-3 (Starship Flight 16)" con T-0 20/12 21:00 UTC; compare come scheda nell'agenda di spacex.html
   accanto al countdown Flight 16 (stessa anomalia gia' vista il 5/12). Nessun codice modificato.
+
+19/12/2026 (giro manuale 13:36) - Bot C: SX-0736 Amazon Leo (LF-04) (19/12/2026, successo). Workbook 736/730 -> sito 735/730.
+- Giro manuale richiesto da Paolo, via libera di paolospacex. Publish autorizzato (regola permanente).
+- All'avvio: fetch + ff-only 6ebef65 -> db09884 (breaking Starlink rinuncia ai sussidi BEAD; archivia Booster 24 su 39A). Nessun file sovrapposto.
+  Stash non toccati. Backup pre-giro in 02_backup\pre_run_20261219.
+- genera_sito_rivoluzione.py exit 0; aggiorna_lanci_spacex_sito.py exit 0 (agenda +2/-8/2). Controlli: sito 735/730, ultimo Amazon Leo (LF-04) (SX-0736);
+  hero .sx-next Starlink Group 15-21 data-iso 2026-12-20T20:45:00Z; LF-04 assente dai prossimi (filtro NET-passato, codice non modificato);
+  spacex-restyle.css invariato (65373FF6...), classi sx-* identiche al backup; countdown Flight 16 2026-12-20T21:00:00Z presente.
+- Publish b540513 (772 file, creata SX-0736.html) su main e gh-pages (solo ff).
+- Verifica online anti-cache: spacex.html, storico-lanci.html, SX-0736.html 200; spacex.html 735, hero Starlink Group 15-21 2026-12-20T20:45:00Z,
+  Flight 16 presente; storico 735/730; SX-0736 Amazon Leo (LF-04).
