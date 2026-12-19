@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-19",
   "sources": [
     {
       "file": "01_workbook/lanci_spacex.xlsx",
-      "sha256": "5ec9cfa5bdc59062be139c9db6718bc18ec71e76975e7a7292a3e3d3a6c6705e"
+      "sha256": "dd4d5e2fed0637fa912afe6e97ce00288af47137d4bf2127eaa6cc644a29214d"
     },
     {
       "file": "01_workbook/sviluppo_starship.xlsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "sezioni/storico-lanci.html",
-      "sha256": "1137a2188fda7a89b2b34490656f72df9f30d5252b32a1c58795d91a81162351"
+      "sha256": "6946a28ebd0387b55c2629639015fcc0a6d212ad1f12b72da599ff1cc74571a2"
     }
   ],
   "launches": [
@@ -32060,6 +32060,48 @@
       "voli_ship": null,
       "note_missione": "Missione USSF-491 dello US Space Force, carico classificato (lotto di satelliti Starshield per il programma SDN Backbone), decollo 06:19:16 UTC del 17/12/2026 da Vandenberg SLC-4E, orbita LEO. Booster B1093 al 19° volo, atterrato su OCISLY. Successo confermato da Launch Library 2 (Launch Successful).",
       "fonti_missione": "https://www.spacex.com/launches/ussf491 ; https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/",
+      "esito_definito_num": 1,
+      "esito_orbita": null,
+      "esito_payload": null,
+      "numero_payload": null
+    },
+    {
+      "source_row": 765,
+      "nr": 736,
+      "data": "2026-12-19",
+      "year": 2026,
+      "lanciatore": "Falcon 9 bl 5",
+      "cliente": "Amazon Leo (LF-04)",
+      "stato": "successo",
+      "video": "lancio",
+      "orbita": "LEO",
+      "landing": "ASOG",
+      "booster": "B1080",
+      "voli": 30,
+      "dove": "SLC-40",
+      "s.bl 5": 2026,
+      "s.f.h.": null,
+      "tipo_record": "Lancio principale",
+      "data_evento": "2026-12-19",
+      "anno_mese": "2026-12-01",
+      "famiglia_lanciatore": "Falcon 9",
+      "classe_missione": "Commerciale/Istituzionale",
+      "esito_lancio_num": 1,
+      "tentativo_recupero": 1,
+      "recupero_riuscito": 1,
+      "booster_riutilizzato": 1,
+      "area_lancio": "Cape Canaveral",
+      "video_url": "https://www.spacex.com/launches/lf-04",
+      "id_lancio": "SX-0736",
+      "fase_programma": "Storico",
+      "volo_programma": null,
+      "versione_veicolo": null,
+      "pad_id": "PAD-SLC40",
+      "ora_utc": "11:18:00",
+      "ship": null,
+      "voli_ship": null,
+      "note_missione": "Missione Amazon Leo (LF-04) con 24 satelliti per la costellazione broadband Amazon Leo, decollo 11:18:00 UTC del 19/12/2026 da Cape Canaveral SLC-40, orbita LEO. Booster B1080 al 30° volo, atterrato su ASOG. Successo confermato dal post ufficiale SpaceX su X (https://x.com/SpaceX/status/2134263723246211419).",
+      "fonti_missione": "https://www.spacex.com/launches/lf-04 ; https://x.com/SpaceX/status/2134263723246211419 ; https://ll.thespacedevs.com/2.3.0/launches/9b9db235-8ffb-4569-b09b-0e852ad231a0/",
       "esito_definito_num": 1,
       "esito_orbita": null,
       "esito_payload": null,

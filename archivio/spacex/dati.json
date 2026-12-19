@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "imported": "2026-12-17",
-  "coverageEnd": "2026-12-17",
+  "imported": "2026-12-19",
+  "coverageEnd": "2026-12-19",
   "wikipedia": {
     "date": "2026-10-10",
     "principalLaunches": 713,
@@ -19,7 +19,7 @@
   "sources": [
     {
       "file": "01_workbook/lanci_spacex.xlsx",
-      "sha256": "5ec9cfa5bdc59062be139c9db6718bc18ec71e76975e7a7292a3e3d3a6c6705e"
+      "sha256": "dd4d5e2fed0637fa912afe6e97ce00288af47137d4bf2127eaa6cc644a29214d"
     },
     {
       "file": "01_workbook/sviluppo_starship.xlsx",
@@ -31,12 +31,12 @@
     },
     {
       "file": "sezioni/storico-lanci.html",
-      "sha256": "1137a2188fda7a89b2b34490656f72df9f30d5252b32a1c58795d91a81162351"
+      "sha256": "6946a28ebd0387b55c2629639015fcc0a6d212ad1f12b72da599ff1cc74571a2"
     }
   ],
   "coverage": {
-    "principal": 735,
-    "principalLaunches": 734,
+    "principal": 736,
+    "principalLaunches": 735,
     "prelaunchEvents": 1,
     "starshipOverlap": 1,
     "additional": 28,
@@ -71012,6 +71012,74 @@
             "landed": 1,
             "physical": null,
             "mode": "OCISLY",
+            "notes": "Flag di atterraggio del registro. Recupero fisico e sopravvivenza durante il trasporto non documentati separatamente."
+          }
+        }
+      ]
+    },
+    {
+      "id": "SX-0736",
+      "name": "Amazon Leo (LF-04)",
+      "date": "2026-12-19",
+      "family": "Falcon 9",
+      "launcher": "Falcon 9 bl 5",
+      "scope": "falcon",
+      "originalPhase": "Storico",
+      "class": "Commerciale/Istituzionale",
+      "pad": "SLC-40",
+      "padId": "PAD-SLC40",
+      "orbit": "LEO",
+      "source": "lanci_spacex.xlsx · elenco · riga 765",
+      "sourceRow": 765,
+      "references": [
+        "https://www.spacex.com/launches/lf-04",
+        "https://x.com/SpaceX/status/2134263723246211419",
+        "https://ll.thespacedevs.com/2.3.0/launches/9b9db235-8ffb-4569-b09b-0e852ad231a0/"
+      ],
+      "sourceNote": "https://www.spacex.com/launches/lf-04 ; https://x.com/SpaceX/status/2134263723246211419 ; https://ll.thespacedevs.com/2.3.0/launches/9b9db235-8ffb-4569-b09b-0e852ad231a0/",
+      "video": "https://www.spacex.com/launches/lf-04",
+      "notes": "Missione Amazon Leo (LF-04) con 24 satelliti per la costellazione broadband Amazon Leo, decollo 11:18:00 UTC del 19/12/2026 da Cape Canaveral SLC-40, orbita LEO. Booster B1080 al 30° volo, atterrato su ASOG. Successo confermato dal post ufficiale SpaceX su X (https://x.com/SpaceX/status/2134263723246211419).",
+      "issues": [
+        "Esito del carico non documentato separatamente."
+      ],
+      "programFlight": null,
+      "attempt": {
+        "id": "SX-0736:decollo",
+        "missionId": "SX-0736",
+        "status": "decollato",
+        "ordinal": null,
+        "cancelledAttempts": null
+      },
+      "launch": {
+        "id": "SX-0736:lancio",
+        "missionId": "SX-0736",
+        "attemptId": "SX-0736:decollo",
+        "outcome": "successo",
+        "timeUTC": "11:18:00"
+      },
+      "payload": {
+        "outcome": null,
+        "count": null,
+        "description": "Amazon Leo (LF-04)",
+        "source": "lanci_spacex.xlsx · elenco · riga 765"
+      },
+      "flights": [
+        {
+          "id": "SX-0736:booster",
+          "launchId": "SX-0736:lancio",
+          "role": "booster",
+          "serial": "B1080",
+          "serialOriginal": "B1080",
+          "ordinal": 30,
+          "ordinalOriginal": 30,
+          "source": "lanci_spacex.xlsx · elenco · riga 765",
+          "sourceRow": 765,
+          "recovery": {
+            "id": "SX-0736:booster:recupero",
+            "attempt": 1,
+            "landed": 1,
+            "physical": null,
+            "mode": "ASOG",
             "notes": "Flag di atterraggio del registro. Recupero fisico e sopravvivenza durante il trasporto non documentati separatamente."
           }
         }

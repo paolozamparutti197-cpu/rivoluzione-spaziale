@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "editorialReview": "2026-10-12",
-  "sourceAsOf": "2026-12-17",
-  "imported": "2026-12-17",
+  "sourceAsOf": "2026-12-19",
+  "imported": "2026-12-19",
   "source": "archivio/spacex/dati.json",
-  "sourceSha256": "da9b7c3a0d9d78b1147059cb2d160a2754987cbcd0d3dee9ef1449696b08ac68",
+  "sourceSha256": "939c7c0e8ca0950169e6a111ee20d6dd0267c80064110c296ee2482b68f5bee8",
   "historicalWindow": {
     "from": 2017,
     "to": 2025
@@ -822,7 +822,7 @@
   "sameCutoff": [
     {
       "year": 2025,
-      "cutoff": "2025-12-17",
+      "cutoff": "2025-12-19",
       "missions": 165,
       "launches": 165,
       "launchDecided": 165,
@@ -845,26 +845,26 @@
     },
     {
       "year": 2026,
-      "cutoff": "2026-12-17",
-      "missions": 134,
-      "launches": 134,
-      "launchDecided": 134,
-      "launchSuccess": 134,
+      "cutoff": "2026-12-19",
+      "missions": 135,
+      "launches": 135,
+      "launchDecided": 135,
+      "launchSuccess": 135,
       "payloadDecided": 0,
       "payloadSuccess": 0,
-      "boosterFlights": 140,
+      "boosterFlights": 141,
       "knownBoosters": 27,
       "missingSerial": 0,
-      "reflights": 134,
+      "reflights": 135,
       "ordinalUnknown": 0,
-      "recoveryAttempts": 136,
-      "recoveryDecided": 136,
-      "landingSuccess": 136,
-      "landingRateNumerator": 136,
+      "recoveryAttempts": 137,
+      "recoveryDecided": 137,
+      "landingSuccess": 137,
+      "landingRateNumerator": 137,
       "recoveryUnknown": 0,
       "physicalRecoveries": 0,
       "physicalKnown": 0,
-      "gaps": 134
+      "gaps": 135
     }
   ],
   "intervals": [
@@ -6075,6 +6075,14 @@
       "from": "2026-10-31",
       "to": "2026-12-17",
       "days": 47
+    },
+    {
+      "serial": "B1080",
+      "fromMission": "SX-0706",
+      "toMission": "SX-0736",
+      "from": "2026-09-13",
+      "to": "2026-12-19",
+      "days": 97
     }
   ],
   "initialCost": {
