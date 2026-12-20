@@ -197,6 +197,19 @@ NAV_UTILITY_SECTIONS = [
 # breaking=True + company: mostra anche come Breaking news sulla pagina compagnia (mai in home).
 SITE_NEWS = [
     {
+        "date": "2026-12-20",
+        "date_label": "20 dicembre 2026",
+        "tag": "Starship",
+        "title": "Starship Flight 16: SpaceX prova la doppia cattura di Booster 23 e Ship 43",
+        "summary": "Dopo il primo recupero della nave con Ship 42, SpaceX prepara il volo 16 da Starbase: Booster 23 e Ship 43 tentano per la prima volta la cattura di entrambi gli stadi nella stessa missione. La data resta legata al meteo.",
+        "href": "../documenti%20per%20sito/spacex_starship_flight16_doppia_cattura.html",
+        "image": "../documenti%20per%20sito/assets_starship_flight16_doppia_cattura/f16-pad2-stacking.jpg",
+        "image_alt": "Starship di Flight 16 durante lo spostamento verso il pad di Starbase.",
+        "badge": "Breaking",
+        "breaking": True,
+        "company": "spacex",
+    },
+    {
         "date": "2026-12-19",
         "date_label": "19 dicembre 2026",
         "tag": "SpaceX · Starlink",
@@ -205,8 +218,8 @@ SITE_NEWS = [
         "href": "../documenti%20per%20sito/spacex_starlink_bead_rinuncia_sussidi.html",
         "image": "../documenti%20per%20sito/assets_spacex_starlink_bead_rinuncia_sussidi/bead-starlink-orbita.jpg",
         "image_alt": "Stack di satelliti Starlink in orbita bassa sopra la Terra",
-        "badge": "Breaking",
-        "breaking": True,
+        "badge": "Dossier archiviato",
+        "breaking": False,
         "company": "spacex",
     },
     {
