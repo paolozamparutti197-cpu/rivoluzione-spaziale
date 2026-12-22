@@ -1,21 +1,21 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-22",
   "sources": [
     {
       "file": "01_workbook/lanci_spacex.xlsx",
-      "sha256": "dd4d5e2fed0637fa912afe6e97ce00288af47137d4bf2127eaa6cc644a29214d"
+      "sha256": "c1662f1a43735494184625d0f06f138c346a56e0f7d871b1bcab935cc0831b94"
     },
     {
       "file": "01_workbook/sviluppo_starship.xlsx",
-      "sha256": "e7f6cfe8f18f586a68f0598ec35da06069a73e296bd44431d98bfab3e5e3d1d5"
+      "sha256": "a1590b5a1e93ac621cd14417405533faf5a33d977e8357d795ac431787dc072f"
     },
     {
       "file": "monografie/starship/voli.json",
-      "sha256": "7c4eda8b08faa6f42b4d0c73cbcd37fd36820ebccb6bfbf1a585cec45717fa4c"
+      "sha256": "9c59aa7d1a0459c3e3dd4066b33fbedf8afe9a8d9981018dc55e6bdb4c496432"
     },
     {
       "file": "sezioni/storico-lanci.html",
-      "sha256": "6946a28ebd0387b55c2629639015fcc0a6d212ad1f12b72da599ff1cc74571a2"
+      "sha256": "3bc92315e67e4246d08fcab3a9cd90157ba27076ab251c9759ba89d98913534e"
     }
   ],
   "launches": [
@@ -32106,6 +32106,48 @@
       "esito_orbita": null,
       "esito_payload": null,
       "numero_payload": null
+    },
+    {
+      "source_row": 766,
+      "nr": 737,
+      "data": "2026-12-21",
+      "year": 2026,
+      "lanciatore": "Starship-Super Heavy v3",
+      "cliente": "Starlink Group 31-03",
+      "stato": "successo",
+      "video": "lancio",
+      "orbita": "LEO",
+      "landing": "Catch torre",
+      "booster": "B23",
+      "voli": 1,
+      "dove": "Starbase Pad 2",
+      "s.bl 5": 2026,
+      "s.f.h.": null,
+      "tipo_record": "Lancio principale",
+      "data_evento": "2026-12-21",
+      "anno_mese": "2026-12-01",
+      "famiglia_lanciatore": "Starship",
+      "classe_missione": "Starlink",
+      "esito_lancio_num": 1,
+      "tentativo_recupero": 1,
+      "recupero_riuscito": 1,
+      "booster_riutilizzato": 0,
+      "area_lancio": "Starbase",
+      "video_url": "https://www.spacex.com/launches/starship-flight-16",
+      "id_lancio": "SX-0737",
+      "fase_programma": "Operativo",
+      "volo_programma": 16,
+      "versione_veicolo": "Block 3 / V3",
+      "pad_id": "PAD-STARBASE-2",
+      "ora_utc": "21:13:57",
+      "ship": "S43",
+      "voli_ship": 1,
+      "note_missione": "Starship Flight 16, decollo 21:13:57 UTC del 21/12/2026, dopo il rinvio del 20/12 per una perdita nell'impianto di terra del propellente. 24 Starlink V3 rilasciati in orbita. Booster B23 catturato dalla torre di Pad 2 circa sei minuti e mezzo dopo il decollo (prima cattura di un Super Heavy V3, quarta in totale). Ship S43 rientrata dopo circa 14 orbite e catturata dalla stessa torre il 22/12 (seconda cattura di una Ship). Primo recupero completo di un sistema di lancio orbitale. Successo confermato da Launch Library 2 (Launch Successful).",
+      "fonti_missione": "https://www.spacex.com/launches/starship-flight-16 ; https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
+      "esito_definito_num": 1,
+      "esito_orbita": "successo",
+      "esito_payload": "successo",
+      "numero_payload": 24
     }
   ],
   "recoveries": [
@@ -32198,6 +32240,54 @@
       "data_recupero": "2026-11-14",
       "fonte_url": "https://www.spacex.com/launches/starship-flight-15 ; https://ll.thespacedevs.com/2.3.0/launches/0f867f0c-5422-4d44-93b8-d7faaae7019b/",
       "note": "26 Starlink V3 rilasciati in orbita. Circa 14 orbite, poi rientro a Starbase e cattura in torre il 14/11/2026 (prima volta per una Ship).",
+      "tentativo_rientro_num": 1,
+      "rientro_riuscito_num": 1,
+      "tentativo_recupero_num": 1,
+      "recuperato_num": 1,
+      "riutilizzato_num": 0,
+      "anno": 2026
+    },
+    {
+      "source_row": 6,
+      "id_record": "SX-0737|Super Heavy",
+      "id_lancio": "SX-0737",
+      "ruolo": "Super Heavy",
+      "veicolo": "B23",
+      "volo_veicolo": 1,
+      "modalita_prevista": "Catch torre",
+      "sito_previsto_id": "PAD-STARBASE-2",
+      "modalita_effettiva": "Catch torre",
+      "sito_effettivo_id": "PAD-STARBASE-2",
+      "esito_rientro": "successo",
+      "recupero_previsto": "Si",
+      "recupero_fisico": "recuperato",
+      "data_recupero": "2026-12-21",
+      "fonte_url": "https://www.spacex.com/launches/starship-flight-16 ; https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
+      "note": "Cattura alla torre di Pad 2 circa sei minuti e mezzo dopo il decollo. Prima cattura di un Super Heavy V3, quarta di un Super Heavy dopo i voli 5, 7 e 8.",
+      "tentativo_rientro_num": 1,
+      "rientro_riuscito_num": 1,
+      "tentativo_recupero_num": 1,
+      "recuperato_num": 1,
+      "riutilizzato_num": 0,
+      "anno": 2026
+    },
+    {
+      "source_row": 7,
+      "id_record": "SX-0737|Ship",
+      "id_lancio": "SX-0737",
+      "ruolo": "Ship",
+      "veicolo": "S43",
+      "volo_veicolo": 1,
+      "modalita_prevista": "Catch torre",
+      "sito_previsto_id": "PAD-STARBASE-2",
+      "modalita_effettiva": "Catch torre",
+      "sito_effettivo_id": "PAD-STARBASE-2",
+      "esito_rientro": "successo",
+      "recupero_previsto": "Si",
+      "recupero_fisico": "recuperato",
+      "data_recupero": "2026-12-22",
+      "fonte_url": "https://www.spacex.com/launches/starship-flight-16 ; https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
+      "note": "24 Starlink V3 rilasciati in orbita. Circa 14 orbite, poi rientro a Starbase e cattura in torre il 22/12/2026, circa 22 ore e mezza dopo il decollo. Primo recupero di entrambi gli stadi nella stessa missione.",
       "tentativo_rientro_num": 1,
       "rientro_riuscito_num": 1,
       "tentativo_recupero_num": 1,
@@ -32388,6 +32478,32 @@
       "Esito integrato": "Successo",
       "Lezione": "Profilo abbreviato (2 orbite invece delle circa sei previste): restano da esaminare gli spegnimenti dei motori e i dati del rientro. Catch di Super Heavy e Ship restano futuri.",
       "Diretta YouTube NSF": "Diretta NSF"
+    },
+    {
+      "source_row": 19,
+      "Flight": "Flight 15",
+      "Data": "13/11/2026 22:47:36 UTC (23:47:36 CET)",
+      "Veicolo": "Booster 22 + Ship 42",
+      "Block": "Block 3 / V3",
+      "Milestone": "Secondo volo orbitale operativo: 26 Starlink V3 in orbita (Starlink Group 31-02) e prima cattura di una Ship, il 14/11",
+      "Booster": "Boostback terminato in anticipo per propellente insufficiente; catch annullato dai criteri automatici, hover sul Golfo del Messico e distruzione con il sistema di terminazione del volo",
+      "Ship": "26 Starlink V3 rilasciati; circa 14 orbite in 22 ore e 32 minuti; cattura alla torre di Pad 2 il 14/11 alle 21:20:08 UTC",
+      "Esito integrato": "Successo",
+      "Lezione": "La Ship può rientrare dall'orbita e tornare alla torre. Il recupero del booster V3 richiede più propellente di riserva per boostback e landing burn.",
+      "Diretta YouTube NSF": null
+    },
+    {
+      "source_row": 20,
+      "Flight": "Flight 16",
+      "Data": "21/12/2026 21:13:57 UTC (22:13:57 CET)",
+      "Veicolo": "Booster 23 + Ship 43",
+      "Block": "Block 3 / V3",
+      "Milestone": "Primo recupero completo di un sistema di lancio orbitale: booster e Ship catturati nella stessa missione; 24 Starlink V3 in orbita (Starlink Group 31-03)",
+      "Booster": "Boostback completato; al landing burn un motore non disponibile, compensato; cattura alla torre di Pad 2 circa sei minuti e mezzo dopo il decollo, prima per un Super Heavy V3 e quarta in totale",
+      "Ship": "24 Starlink V3 rilasciati; circa 14 orbite in 22 ore e mezza; cattura alla torre di Pad 2 il 22/12 verso le 19:46 UTC, seconda per una Ship",
+      "Esito integrato": "Successo",
+      "Lezione": "La maggiore riserva di propellente ha permesso il ritorno del booster. Restano da dimostrare il rilancio di una Ship catturata, la cadenza e il rifornimento in orbita.",
+      "Diretta YouTube NSF": null
     }
   ],
   "monograph": [
@@ -32555,6 +32671,17 @@
       "carico": "26 V3 in orbita",
       "nota": "Prima cattura di una Ship dopo un volo orbitale. Il booster non è stato recuperato.",
       "traguardo": "Prima cattura della Ship"
+    },
+    {
+      "numero": 16,
+      "data": "2026-12-21",
+      "versione": "V3",
+      "profilo": "Orbitale, circa 14 orbite",
+      "booster": "Catturato alla torre di Pad 2",
+      "ship": "Catturata alla torre di Pad 2",
+      "carico": "24 V3 in orbita",
+      "nota": "Primo recupero di entrambi gli stadi nella stessa missione. Prima cattura di un Super Heavy V3.",
+      "traguardo": "Primo recupero completo"
     }
   ],
   "sites": [

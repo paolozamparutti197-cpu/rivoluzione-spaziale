@@ -197,6 +197,19 @@ NAV_UTILITY_SECTIONS = [
 # breaking=True + company: mostra anche come Breaking news sulla pagina compagnia (mai in home).
 SITE_NEWS = [
     {
+        "date": "2026-12-22",
+        "date_label": "22 dicembre 2026",
+        "tag": "Starship",
+        "title": "Starship Flight 16, doppia cattura riuscita: booster e Ship tornano alla torre",
+        "summary": "La torre di Starbase ha preso Booster 23 il 21 dicembre e Ship 43 il 22 dicembre, dopo circa 14 orbite. È il primo recupero completo di un sistema di lancio orbitale. In orbita ci sono 24 nuovi Starlink V3.",
+        "href": "../documenti%20per%20sito/spacex_starship_flight16_recupero_completo.html",
+        "image": "../documenti%20per%20sito/assets_starship_flight16_doppia_cattura/f16-pad2-stacking.jpg",
+        "image_alt": "Starship di Flight 16 durante lo spostamento verso il pad di Starbase, prima del lancio.",
+        "badge": "Breaking",
+        "breaking": True,
+        "company": "spacex",
+    },
+    {
         "date": "2026-12-20",
         "date_label": "20 dicembre 2026",
         "tag": "Starship",
@@ -205,8 +218,8 @@ SITE_NEWS = [
         "href": "../documenti%20per%20sito/spacex_starship_flight16_doppia_cattura.html",
         "image": "../documenti%20per%20sito/assets_starship_flight16_doppia_cattura/f16-pad2-stacking.jpg",
         "image_alt": "Starship di Flight 16 durante lo spostamento verso il pad di Starbase.",
-        "badge": "Breaking",
-        "breaking": True,
+        "badge": "Dossier archiviato",
+        "breaking": False,
         "company": "spacex",
     },
     {
@@ -2022,7 +2035,36 @@ def flight15_result():
     </article>
     <div class="cols" style="margin-top:18px">
       <article class="panel"><h3>Cosa ha chiuso Flight 15</h3><p>Rispetto a Flight 14, la Ship ha completato il profilo orbitale previsto e non un rientro abbreviato. È la prima volta che uno stadio superiore, dopo l'orbita, viene ripreso in volo dai bracci della torre. SpaceX descrive il volo come il passaggio che mancava al riuso dello stadio superiore.</p></article>
-      <article class="panel"><h3>Cosa resta da dimostrare</h3><p>Il catch di un Super Heavy Block 3 non è ancora riuscito: tre catture restano quelle dei voli 5, 7 e 8, su booster precedenti. Restano aperti il rilancio di una Ship già catturata, l'affidabilità dei Raptor in boostback e il rifornimento criogenico in orbita, necessario per Artemis. Una data di Flight 16 non è un fatto consolidato in questa scheda.</p></article>
+      <article class="panel"><h3>Cosa restava aperto al 23 novembre</h3><p>Il catch di un Super Heavy Block 3 non era ancora riuscito: le tre catture erano quelle dei voli 5, 7 e 8, su booster precedenti. <a href="#flight-16">Flight 16</a> lo ha ottenuto il 21 dicembre. Restano aperti il rilancio di una Ship già catturata e il rifornimento criogenico in orbita, necessario per Artemis.</p></article>
+    </div>
+  </div>
+</section>
+"""
+
+
+def flight16_completed(data):
+    return any(str(item.get("volo_programma")) == "16" for item in data["starshipOperational"])
+
+
+def flight16_result(data):
+    if not flight16_completed(data):
+        return ""
+    return """<section id="flight-16">
+  <div class="inner">
+    <div class="section-head"><h2>Flight 16: aggiornamento al 22 dicembre 2026</h2><p>Volo del 21-22 dicembre: terza missione orbitale operativa e primo recupero completo, con booster e Ship catturati dalla torre. <a href="https://www.spacex.com/launches/starship-flight-16" style="color:#dff4ff;text-decoration:underline;text-underline-offset:3px;font-weight:800">Pagina missione SpaceX →</a></p></div>
+    <article class="panel">
+      <h3>Quinto volo V3: entrambi gli stadi tornano alla torre</h3>
+      <p>Flight 16 ha impiegato <strong>Booster 23</strong> e <strong>Ship 43</strong> (Block 3) da Starbase Pad 2. Il decollo è del <strong>21 dicembre 2026 alle 21:13:57 UTC</strong> (22:13:57 CET), un giorno dopo il rinvio per una perdita nell'impianto di terra del propellente. Circa sei minuti e mezzo dopo, i bracci della torre hanno preso Booster 23: è la prima cattura di un Super Heavy V3 e la quarta in totale. Ship 43 ha raggiunto un'orbita di 264 per 275 km, inclinata di 30,5°, e ha rilasciato <strong>24 Starlink V3</strong> della missione <strong>Starlink Group 31-03</strong>. Dopo circa 14 orbite è rientrata a Starbase e la stessa torre l'ha catturata il <strong>22 dicembre verso le 19:46 UTC</strong> (20:46 CET). <a href="../documenti%20per%20sito/spacex_starship_flight16_recupero_completo.html">Leggi il racconto del volo</a>.</p>
+      <div class="starship-status-grid">
+        <div class="starship-status"><b>21 dicembre · lancio</b><span>Pad 2, secondo tentativo dopo il rinvio del 20 dicembre.</span></div>
+        <div class="starship-status"><b>24 Starlink V3</b><span>Rilasciati in orbita; tre hanno telecamere per osservare lo scudo termico.</span></div>
+        <div class="starship-status"><b>Booster 23</b><span>Catturato a Pad 2. Un motore perso durante la frenata finale è stato compensato.</span></div>
+        <div class="starship-status"><b>Ship 43</b><span>Circa 14 orbite, poi deorbit e cattura a Pad 2: è la seconda Ship presa dalla torre.</span></div>
+      </div>
+    </article>
+    <div class="cols" style="margin-top:18px">
+      <article class="panel"><h3>Cosa ha chiuso Flight 16</h3><p>Su Flight 15 il propellente del booster non era bastato per il ritorno. Con una riserva maggiore, Booster 23 ha completato il rientro. Per la prima volta tutti gli stadi di un sistema di lancio orbitale sono stati recuperati nella stessa missione.</p></article>
+      <article class="panel"><h3>Cosa resta da dimostrare</h3><p>Nessuna Ship catturata è ancora tornata in volo. Restano aperti il rilancio di un veicolo V3, i tempi di ricondizionamento, il debutto dalla rampa LC-39A in Florida e il rifornimento criogenico in orbita, necessario per Artemis.</p></article>
     </div>
   </div>
 </section>
@@ -4116,7 +4158,12 @@ def sx_starship(data):
     brief = f'<div class="sx-flight-brief">{card}</div>' if card else ""
     if flight15_pending(data):
         brief = flight15_window_countdown(data)
-    if flight15_completed(data):
+    if flight16_completed(data):
+        report = """<a class="sx-report" href="starship.html#flight-16">
+          <img alt="Starship di Flight 16 verso il pad di Starbase, prima del lancio. Foto: SpaceX" src="../documenti%20per%20sito/assets_starship_flight16_doppia_cattura/f16-pad2-stacking.jpg" loading="lazy" width="104" height="82">
+          <span><b>Flight 16: il primo recupero completo</b>
+          <span>Booster e Ship catturati dalla torre. 24 Starlink V3 in orbita.</span></span></a>"""
+    elif flight15_completed(data):
         report = """<a class="sx-report" href="starship.html#flight-15">
           <img alt="Ship 42 accanto alla torre di Starbase. Foto: SpaceX" src="../documenti%20per%20sito/assets_starship_flight15_catch_ship/f15-ship-catch-torre.jpg" loading="lazy" width="104" height="82">
           <span><b>Flight 15: la prima cattura della Ship</b>
@@ -4847,7 +4894,7 @@ def render_starship_development_page(data):
     </article>
     <div class="cols" style="margin-top:18px">
       <article class="panel"><h3>Cosa ha chiuso Flight 14</h3><p>Rispetto a Flight 13, la Ship non si è limitata a una traiettoria suborbitale: ha consegnato i satelliti in orbita e ha completato deorbit e ammaraggio. Il booster è ammarato nel Golfo come previsto dal piano, senza cattura alla torre.</p></article>
-      <article class="panel"><h3>Cosa restava aperto al 4 ottobre</h3><p>Al taglio di ottobre restavano gli spegnimenti dei motori, la permanenza orbitale prolungata e il recupero fisico di booster e Ship. Flight 15, il 13-14 novembre, ha chiuso la costa lunga e la prima cattura della Ship. Il catch del Super Heavy V3 e il rifornimento orbitale restano aperti.</p></article>
+      <article class="panel"><h3>Cosa restava aperto al 4 ottobre</h3><p>Al taglio di ottobre restavano gli spegnimenti dei motori, la permanenza orbitale prolungata e il recupero fisico di booster e Ship. Flight 15, il 13-14 novembre, ha chiuso la costa lunga e la prima cattura della Ship. Flight 16, il 21-22 dicembre, ha aggiunto il catch del Super Heavy V3. Il rifornimento orbitale resta aperto.</p></article>
     </div>
   </div>
 </section>
@@ -4910,7 +4957,7 @@ def render_starship_development_page(data):
     <p class="eyebrow">Dossier SpaceX</p>
     <h1>Sviluppo Starship</h1>
     <p class="subtitle">Dal concetto interplanetario ai voli integrati V3: evoluzione del veicolo, prove, fallimenti, recupero, motori Raptor, infrastrutture e obiettivi ancora aperti.</p>
-    <span class="update-stamp">Cronologia al 17 novembre · Flight 15 aggiornato al 23 novembre 2026</span>
+    <span class="update-stamp">Aggiornato al 22 dicembre 2026 · Flight 16</span>
   </div>
 </section>
 
@@ -4919,12 +4966,13 @@ def render_starship_development_page(data):
     <div class="starship-lead-grid">
       <article>
         <p class="starship-lead">Starship non e un singolo razzo arrivato improvvisamente sulla rampa. E il risultato di oltre un decennio di cambi di scala, materiali, motori, metodo produttivo e infrastrutture. Il programma nasce come architettura per Marte, passa attraverso MCT, ITS e BFR, abbandona fibra di carbonio e ali tradizionali, adotta acciaio inossidabile, rientro controllato sulle flaps e una famiglia di motori Raptor a metano. Ogni prototipo ha trasformato un problema teorico in un test fisico, spesso distruttivo ma immediatamente riutilizzato nel progetto successivo.</p>
-        <p>Questa pagina deriva dal workbook locale <strong>sviluppo_starship.xlsx</strong>. La data di taglio è il <strong>17 novembre 2026</strong>. Flight 15 (13-14 novembre, Booster 22 e Ship 42) è il quindicesimo volo integrato e il secondo volo orbitale operativo: 26 Starlink V3 in orbita e, il 14 novembre, la prima cattura di una Ship alla torre dopo il rientro dall'orbita. Il booster non è stato catturato. Flight 14 (28 settembre) resta il primo volo orbitale. {flight14_note}</p>
+        <p>Questa pagina deriva dal workbook locale <strong>sviluppo_starship.xlsx</strong>. La data di taglio è il <strong>22 dicembre 2026</strong>. Flight 16 (21-22 dicembre, Booster 23 e Ship 43) è il sedicesimo volo integrato e il primo con il recupero di entrambi gli stadi: la torre di Pad 2 ha catturato il booster e, il giorno dopo, la Ship. In orbita sono rimasti 24 Starlink V3. Flight 15 (13-14 novembre, Booster 22 e Ship 42) è il quindicesimo volo integrato e il secondo volo orbitale operativo: 26 Starlink V3 in orbita e, il 14 novembre, la prima cattura di una Ship alla torre dopo il rientro dall'orbita. Il booster non è stato catturato. Flight 14 (28 settembre) resta il primo volo orbitale. {flight14_note}</p>
       </article>
       <aside class="panel">
         <h3>Indice del dossier</h3>
         <nav class="starship-index" aria-label="Indice Sviluppo Starship">
           <a href="#fasi">Le grandi fasi</a>
+          <a href="#flight-16">Esito Flight 16</a>
           <a href="#flight-15">Esito Flight 15</a>
           <a href="#flight-14">Esito Flight 14</a>
           <a href="#flight-13">Esito Flight 13</a>
@@ -4966,12 +5014,13 @@ def render_starship_development_page(data):
       <article class="starship-phase"><span class="phase-date">2022-2023</span><h3>Dalla Ship al sistema completo</h3><p>Il lavoro si sposta sull'integrazione con Super Heavy, sui 33 motori, sul pad e sull'hot staging. Booster 7 e Ship 24 portano a IFT-1: il volo del 20 aprile 2023 distrugge il piano originale del pad e rende indispensabili deluge, flame deflector, affidabilita multi-engine e AFTS piu rapido. IFT-2 riesce invece a separare gli stadi con hot staging.</p></article>
       <article class="starship-phase"><span class="phase-date">2024</span><h3>Dal sopravvivere al recuperare</h3><p>IFT-3 porta operazioni in-space e rientro profondo; IFT-4 completa per la prima volta splashdown controllato di entrambi gli stadi. IFT-5 realizza la prima cattura di Super Heavy con i bracci della torre. IFT-6 conferma funzioni in-space, incluso il primo relight Raptor, ma rinuncia alla cattura e chiude con splashdown.</p></article>
       <article class="starship-phase"><span class="phase-date">2025</span><h3>Block 2: crisi, reflight e recupero</h3><p>Flight 7 e Flight 8 mostrano una maturita booster superiore a quella della Ship: catture riuscite, ma perdita delle upper stage. Flight 9 porta il primo reflight di Super Heavy senza chiudere bene il profilo. Flight 10 e Flight 11 recuperano il programma con deployment, relight e rientri controllati.</p></article>
-      <article class="starship-phase"><span class="phase-date">2026</span><h3>V3, Raptor 3 e Pad 2</h3><p>La terza generazione integra serbatoi piu grandi, avionica alleggerita, Raptor 3 e infrastruttura di rifornimento piu matura. Flight 12 debutta con Booster 19 e Ship 39 da Pad 2: deployment e rientro della Ship funzionano, ma boostback e relight restano incompleti. Flight 13 (24 luglio) chiude boostback e relight, dispiega i primi 20 Starlink V3 e ottiene lo splashdown ship piu morbido di sempre, con scafo integro; il Super Heavy chiude ancora con hard splashdown. Flight 14 (28 settembre) è il primo volo orbitale operativo: 26 Starlink V3 rilasciati in orbita. Flight 15 (13-14 novembre) tiene Ship 42 in orbita per circa 22 ore e mezza, rilascia altri 26 Starlink V3 e la cattura alla torre di Pad 2; Booster 22 viene dirottato nel Golfo e distrutto.</p></article>
+      <article class="starship-phase"><span class="phase-date">2026</span><h3>V3, Raptor 3 e Pad 2</h3><p>La terza generazione integra serbatoi piu grandi, avionica alleggerita, Raptor 3 e infrastruttura di rifornimento piu matura. Flight 12 debutta con Booster 19 e Ship 39 da Pad 2: deployment e rientro della Ship funzionano, ma boostback e relight restano incompleti. Flight 13 (24 luglio) chiude boostback e relight, dispiega i primi 20 Starlink V3 e ottiene lo splashdown ship piu morbido di sempre, con scafo integro; il Super Heavy chiude ancora con hard splashdown. Flight 14 (28 settembre) è il primo volo orbitale operativo: 26 Starlink V3 rilasciati in orbita. Flight 15 (13-14 novembre) tiene Ship 42 in orbita per circa 22 ore e mezza, rilascia altri 26 Starlink V3 e la cattura alla torre di Pad 2; Booster 22 viene dirottato nel Golfo e distrutto. Flight 16 (21-22 dicembre) chiude il ciclo: Booster 23 e Ship 43 tornano entrambi alla torre, dopo il rilascio di 24 Starlink V3.</p></article>
       <article class="starship-phase"><span class="phase-date">Obiettivo industriale</span><h3>Riuso completo e alta cadenza</h3><p>Il vero salto non e un singolo volo spettacolare. E il ciclo lancio, recupero, ispezione, rifornimento e rilancio di entrambi gli stadi. Per questo torri, Starfactory, Mega Bay, Pad 2, Florida e produzione Raptor sono parte integrante della stessa architettura.</p></article>
     </div>
   </div>
 </section>
 
+{flight16_result(data)}
 {flight15_preview(data)}
 {flight14_section}
 <section id="flight-13">
@@ -5000,7 +5049,7 @@ def render_starship_development_page(data):
 
 <section id="voli">
   <div class="inner">
-    <div class="section-head"><h2>I quindici voli integrati</h2><p>Ogni scheda riporta veicolo, risultato e la lezione trasferita al volo successivo. Flight 15 è incluso dopo la cattura di Ship 42, il 14 novembre 2026.</p></div>
+    <div class="section-head"><h2>I sedici voli integrati</h2><p>Ogni scheda riporta veicolo, risultato e la lezione trasferita al volo successivo. Flight 16 è incluso dopo la cattura di Ship 43, il 22 dicembre 2026.</p></div>
     <div class="starship-flight-grid">{flight_cards}</div>
   </div>
 </section>
@@ -5014,7 +5063,7 @@ def render_starship_development_page(data):
 
 <section id="cronologia">
   <div class="inner">
-    <div class="section-head"><h2>Cronologia completa</h2><p>Tutti i {escape(str(starship['metrics']['eventi']))} eventi presenti nel workbook, dalle origini concettuali al recovery S40, a Flight 14 e alla cattura di Ship 42 il 14/11/2026 (taglio 17/11/2026).</p></div>
+    <div class="section-head"><h2>Cronologia completa</h2><p>Tutti i {escape(str(starship['metrics']['eventi']))} eventi presenti nel workbook, dalle origini concettuali al recovery S40, alla cattura di Ship 42 e al primo recupero completo di Flight 16 (taglio 22/12/2026).</p></div>
     <details class="starship-archive">
       <summary>Apri la cronologia integrale del workbook</summary>
       <div class="starship-timeline">{timeline_events}</div>
@@ -5026,8 +5075,12 @@ def render_starship_development_page(data):
   <div class="inner split">
     <article class="panel">
       <h2>Fonti e metodo</h2>
-      <p>La struttura narrativa e i dati storici derivano da <strong>01_workbook/sviluppo_starship.xlsx</strong>. Le voci piu recenti sono state controllate con la pagina missione SpaceX di Flight 15, la voce Wikipedia del volo (controllata il 17 novembre 2026) e il registro lanci_spacex.xlsx. Le previsioni restano indicate come target o NET; i voli entrano in tabella solo dopo il liftoff.</p>
+      <p>La struttura narrativa e i dati storici derivano da <strong>01_workbook/sviluppo_starship.xlsx</strong>. Le voci piu recenti sono state controllate con le pagine missione SpaceX di Flight 15 e Flight 16, Launch Library 2, la diretta di Space.com, le voci Wikipedia dei due voli (Flight 16 controllata il 22 dicembre 2026) e il registro lanci_spacex.xlsx. Le previsioni restano indicate come target o NET; i voli entrano in tabella solo dopo il liftoff.</p>
       <ul class="source-list">
+        <li><a href="https://www.spacex.com/launches/starship-flight-16" target="_blank" rel="noopener">SpaceX, pagina missione Flight 16</a></li>
+        <li><a href="https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/" target="_blank" rel="noopener">Launch Library 2, Starlink Group 31-3 (Starship Flight 16)</a></li>
+        <li><a href="https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt" target="_blank" rel="noopener">Space.com, diretta Flight 16</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Starship_flight_16" target="_blank" rel="noopener">Wikipedia, Starship flight 16</a></li>
         <li><a href="https://www.spacex.com/launches/starship-flight-15" target="_blank" rel="noopener">SpaceX, pagina missione Flight 15</a></li>
         <li><a href="https://en.wikipedia.org/wiki/Starship_flight_15" target="_blank" rel="noopener">Wikipedia, Starship flight 15</a></li>
         <li><a href="https://www.spacex.com/launches/starship-flight-14" target="_blank" rel="noopener">SpaceX, pagina missione Flight 14</a></li>

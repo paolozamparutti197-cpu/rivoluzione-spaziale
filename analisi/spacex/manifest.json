@@ -1,8 +1,8 @@
 {
   "edition": "2026-10-12",
   "editorialReview": "2026-10-12",
-  "sourceAsOf": "2026-12-19",
-  "sourceSha256": "939c7c0e8ca0950169e6a111ee20d6dd0267c80064110c296ee2482b68f5bee8",
+  "sourceAsOf": "2026-12-21",
+  "sourceSha256": "b98773a56e822f13c069f67216e547ec2a7ca162b2d775baf8d7f28d3a1ed222",
   "automationsActivated": false,
   "articles": [
     {

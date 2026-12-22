@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "imported": "2026-12-19",
-  "coverageEnd": "2026-12-19",
+  "imported": "2026-12-22",
+  "coverageEnd": "2026-12-21",
   "wikipedia": {
     "date": "2026-10-10",
     "principalLaunches": 713,
@@ -19,28 +19,28 @@
   "sources": [
     {
       "file": "01_workbook/lanci_spacex.xlsx",
-      "sha256": "dd4d5e2fed0637fa912afe6e97ce00288af47137d4bf2127eaa6cc644a29214d"
+      "sha256": "c1662f1a43735494184625d0f06f138c346a56e0f7d871b1bcab935cc0831b94"
     },
     {
       "file": "01_workbook/sviluppo_starship.xlsx",
-      "sha256": "e7f6cfe8f18f586a68f0598ec35da06069a73e296bd44431d98bfab3e5e3d1d5"
+      "sha256": "a1590b5a1e93ac621cd14417405533faf5a33d977e8357d795ac431787dc072f"
     },
     {
       "file": "monografie/starship/voli.json",
-      "sha256": "7c4eda8b08faa6f42b4d0c73cbcd37fd36820ebccb6bfbf1a585cec45717fa4c"
+      "sha256": "9c59aa7d1a0459c3e3dd4066b33fbedf8afe9a8d9981018dc55e6bdb4c496432"
     },
     {
       "file": "sezioni/storico-lanci.html",
-      "sha256": "6946a28ebd0387b55c2629639015fcc0a6d212ad1f12b72da599ff1cc74571a2"
+      "sha256": "3bc92315e67e4246d08fcab3a9cd90157ba27076ab251c9759ba89d98913534e"
     }
   ],
   "coverage": {
-    "principal": 736,
-    "principalLaunches": 735,
+    "principal": 737,
+    "principalLaunches": 736,
     "prelaunchEvents": 1,
-    "starshipOverlap": 1,
+    "starshipOverlap": 3,
     "additional": 28,
-    "starshipTests": 14,
+    "starshipTests": 16,
     "cancelledAttempts": "non documentati sistematicamente",
     "prototypeHops": "fuori dal perimetro"
   },
@@ -502,6 +502,14 @@
       "serial": "B21"
     },
     {
+      "id": "B22",
+      "serial": "B22"
+    },
+    {
+      "id": "B23",
+      "serial": "B23"
+    },
+    {
       "id": "B7",
       "serial": "B7"
     },
@@ -564,6 +572,14 @@
     {
       "id": "S41",
       "serial": "S41"
+    },
+    {
+      "id": "S42",
+      "serial": "S42"
+    },
+    {
+      "id": "S43",
+      "serial": "S43"
     }
   ],
   "missions": [
@@ -70278,7 +70294,64 @@
         "description": "Starlink Group 31-02",
         "source": "lanci_spacex.xlsx · elenco · riga 753"
       },
-      "flights": []
+      "flights": [
+        {
+          "id": "SX-0724:Super Heavy",
+          "launchId": "SX-0724:lancio",
+          "role": "Super Heavy",
+          "serial": "B22",
+          "ordinal": 1,
+          "source": "lanci_spacex.xlsx · recuperi_veicoli · riga 4",
+          "recovery": {
+            "id": "SX-0724:Super Heavy:recupero",
+            "attempt": 1,
+            "landed": 0,
+            "physical": null,
+            "mode": "Splashdown",
+            "notes": "Abort automatico del catch per boostback terminato in anticipo; deviato in mare, esploso prima dell'impatto nel Golfo del Messico.",
+            "recoveryDate": "2026-11-13",
+            "reference": "https://www.spacex.com/launches/starship-flight-15 ; https://ll.thespacedevs.com/2.3.0/launches/0f867f0c-5422-4d44-93b8-d7faaae7019b/"
+          }
+        },
+        {
+          "id": "SX-0724:Ship",
+          "launchId": "SX-0724:lancio",
+          "role": "Ship",
+          "serial": "S42",
+          "ordinal": 1,
+          "source": "lanci_spacex.xlsx · recuperi_veicoli · riga 5",
+          "recovery": {
+            "id": "SX-0724:Ship:recupero",
+            "attempt": 1,
+            "landed": 1,
+            "physical": null,
+            "mode": "Catch torre",
+            "notes": "26 Starlink V3 rilasciati in orbita. Circa 14 orbite, poi rientro a Starbase e cattura in torre il 14/11/2026 (prima volta per una Ship).",
+            "recoveryDate": "2026-11-14",
+            "reference": "https://www.spacex.com/launches/starship-flight-15 ; https://ll.thespacedevs.com/2.3.0/launches/0f867f0c-5422-4d44-93b8-d7faaae7019b/"
+          }
+        }
+      ],
+      "development": {
+        "source": "sviluppo_starship.xlsx · Voli integrati · riga 19",
+        "rawOutcome": "Successo",
+        "vehicle": "Booster 22 + Ship 42",
+        "booster": "Boostback terminato in anticipo per propellente insufficiente; catch annullato dai criteri automatici, hover sul Golfo del Messico e distruzione con il sistema di terminazione del volo",
+        "ship": "26 Starlink V3 rilasciati; circa 14 orbite in 22 ore e 32 minuti; cattura alla torre di Pad 2 il 14/11 alle 21:20:08 UTC",
+        "milestone": "Secondo volo orbitale operativo: 26 Starlink V3 in orbita (Starlink Group 31-02) e prima cattura di una Ship, il 14/11",
+        "monograph": {
+          "numero": 15,
+          "data": "2026-11-13",
+          "versione": "V3",
+          "profilo": "Orbitale, circa 14 orbite",
+          "booster": "Catch annullato, hover sul Golfo e terminazione",
+          "ship": "Catturata alla torre di Pad 2",
+          "carico": "26 V3 in orbita",
+          "nota": "Prima cattura di una Ship dopo un volo orbitale. Il booster non è stato recuperato.",
+          "traguardo": "Prima cattura della Ship"
+        },
+        "monographSource": "monografie/starship/voli.json · numero 15"
+      }
     },
     {
       "id": "SX-0725",
@@ -71084,6 +71157,108 @@
           }
         }
       ]
+    },
+    {
+      "id": "SX-0737",
+      "name": "Starlink Group 31-03",
+      "date": "2026-12-21",
+      "family": "Starship",
+      "launcher": "Starship-Super Heavy v3",
+      "scope": "operational",
+      "originalPhase": "Operativo",
+      "class": "Starlink",
+      "pad": "Starbase Pad 2",
+      "padId": "PAD-STARBASE-2",
+      "orbit": "LEO",
+      "source": "lanci_spacex.xlsx · elenco · riga 766",
+      "sourceRow": 766,
+      "references": [
+        "https://www.spacex.com/launches/starship-flight-16",
+        "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/"
+      ],
+      "sourceNote": "https://www.spacex.com/launches/starship-flight-16 ; https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
+      "video": "https://www.spacex.com/launches/starship-flight-16",
+      "notes": "Starship Flight 16, decollo 21:13:57 UTC del 21/12/2026, dopo il rinvio del 20/12 per una perdita nell'impianto di terra del propellente. 24 Starlink V3 rilasciati in orbita. Booster B23 catturato dalla torre di Pad 2 circa sei minuti e mezzo dopo il decollo (prima cattura di un Super Heavy V3, quarta in totale). Ship S43 rientrata dopo circa 14 orbite e catturata dalla stessa torre il 22/12 (seconda cattura di una Ship). Primo recupero completo di un sistema di lancio orbitale. Successo confermato da Launch Library 2 (Launch Successful).",
+      "issues": [],
+      "programFlight": 16,
+      "attempt": {
+        "id": "SX-0737:decollo",
+        "missionId": "SX-0737",
+        "status": "decollato",
+        "ordinal": null,
+        "cancelledAttempts": null
+      },
+      "launch": {
+        "id": "SX-0737:lancio",
+        "missionId": "SX-0737",
+        "attemptId": "SX-0737:decollo",
+        "outcome": "successo",
+        "timeUTC": "21:13:57"
+      },
+      "payload": {
+        "outcome": "successo",
+        "count": 24,
+        "description": "Starlink Group 31-03",
+        "source": "lanci_spacex.xlsx · elenco · riga 766"
+      },
+      "flights": [
+        {
+          "id": "SX-0737:Super Heavy",
+          "launchId": "SX-0737:lancio",
+          "role": "Super Heavy",
+          "serial": "B23",
+          "ordinal": 1,
+          "source": "lanci_spacex.xlsx · recuperi_veicoli · riga 6",
+          "recovery": {
+            "id": "SX-0737:Super Heavy:recupero",
+            "attempt": 1,
+            "landed": 1,
+            "physical": null,
+            "mode": "Catch torre",
+            "notes": "Cattura alla torre di Pad 2 circa sei minuti e mezzo dopo il decollo. Prima cattura di un Super Heavy V3, quarta di un Super Heavy dopo i voli 5, 7 e 8.",
+            "recoveryDate": "2026-12-21",
+            "reference": "https://www.spacex.com/launches/starship-flight-16 ; https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/"
+          }
+        },
+        {
+          "id": "SX-0737:Ship",
+          "launchId": "SX-0737:lancio",
+          "role": "Ship",
+          "serial": "S43",
+          "ordinal": 1,
+          "source": "lanci_spacex.xlsx · recuperi_veicoli · riga 7",
+          "recovery": {
+            "id": "SX-0737:Ship:recupero",
+            "attempt": 1,
+            "landed": 1,
+            "physical": null,
+            "mode": "Catch torre",
+            "notes": "24 Starlink V3 rilasciati in orbita. Circa 14 orbite, poi rientro a Starbase e cattura in torre il 22/12/2026, circa 22 ore e mezza dopo il decollo. Primo recupero di entrambi gli stadi nella stessa missione.",
+            "recoveryDate": "2026-12-22",
+            "reference": "https://www.spacex.com/launches/starship-flight-16 ; https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/"
+          }
+        }
+      ],
+      "development": {
+        "source": "sviluppo_starship.xlsx · Voli integrati · riga 20",
+        "rawOutcome": "Successo",
+        "vehicle": "Booster 23 + Ship 43",
+        "booster": "Boostback completato; al landing burn un motore non disponibile, compensato; cattura alla torre di Pad 2 circa sei minuti e mezzo dopo il decollo, prima per un Super Heavy V3 e quarta in totale",
+        "ship": "24 Starlink V3 rilasciati; circa 14 orbite in 22 ore e mezza; cattura alla torre di Pad 2 il 22/12 verso le 19:46 UTC, seconda per una Ship",
+        "milestone": "Primo recupero completo di un sistema di lancio orbitale: booster e Ship catturati nella stessa missione; 24 Starlink V3 in orbita (Starlink Group 31-03)",
+        "monograph": {
+          "numero": 16,
+          "data": "2026-12-21",
+          "versione": "V3",
+          "profilo": "Orbitale, circa 14 orbite",
+          "booster": "Catturato alla torre di Pad 2",
+          "ship": "Catturata alla torre di Pad 2",
+          "carico": "24 V3 in orbita",
+          "nota": "Primo recupero di entrambi gli stadi nella stessa missione. Prima cattura di un Super Heavy V3.",
+          "traguardo": "Primo recupero completo"
+        },
+        "monographSource": "monografie/starship/voli.json · numero 16"
+      }
     }
   ]
 }
