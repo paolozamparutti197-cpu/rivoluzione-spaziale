@@ -858,3 +858,15 @@ Punti aperti:
 - Publish b540513 (772 file, creata SX-0736.html) su main e gh-pages (solo ff).
 - Verifica online anti-cache: spacex.html, storico-lanci.html, SX-0736.html 200; spacex.html 735, hero Starlink Group 15-21 2026-12-20T20:45:00Z,
   Flight 16 presente; storico 735/730; SX-0736 Amazon Leo (LF-04).
+
+22/12/2026 (giro manuale, Claude) - SX-0737 Starship Flight 16 / Starlink Group 31-03 (21/12/2026, successo). Workbook 737/731 -> sito 736/731.
+- Giro richiesto da Paolo. Fetch + ff-only 8879490 -> 128f8d2. Backup in 02_backup\pre_run_20261222. Stash non toccati.
+- Decollo 21/12 21:13:57 UTC (LL2; Wikipedia riporta 21:14:56), Starbase Pad 2, B23 + S43, 24 Starlink V3. B23 catturato circa 6,5 min dopo;
+  S43 catturata il 22/12 verso le 19:46 UTC dopo circa 14 orbite. Primo recupero completo di un sistema di lancio orbitale.
+- Workbook aggiornati: lanci_spacex.xlsx (riga 766, recuperi_veicoli 6-7), sviluppo_starship.xlsx (aggiunti Flight 15 mancante e Flight 16,
+  144 eventi), Lanci_Starship.xlsx e Lanci_Starship_v2.xlsx (Ship da "In volo" a "Cattura").
+- Sito: nuova pagina spacex_starship_flight16_recupero_completo.html, vigilia archiviata, sezione #flight-16 in starship.html, voli.json con volo 16.
+- Primo aggiorna_lanci_spacex_sito.py fallito per errore di scrittura temporaneo (OSError 22 su SX-0183.html); rigenerazione successiva exit 0.
+- Controlli pre-publish: 4 su 4 exit 0, ripetuti dopo il publish. spacex-restyle.css invariato.
+- Publish 49a4c7e (pagine breaking) e 6e76dc4 (775 file, creata SX-0737.html) su main e gh-pages (solo ff).
+- Verifica online anti-cache: 11 indirizzi 200; spacex.html 736, hero Starlink Group 15-21 2026-12-23T20:02:00Z; storico 736/731.
