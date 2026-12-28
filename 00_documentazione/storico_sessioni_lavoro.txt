@@ -870,3 +870,14 @@ Punti aperti:
 - Controlli pre-publish: 4 su 4 exit 0, ripetuti dopo il publish. spacex-restyle.css invariato.
 - Publish 49a4c7e (pagine breaking) e 6e76dc4 (775 file, creata SX-0737.html) su main e gh-pages (solo ff).
 - Verifica online anti-cache: 11 indirizzi 200; spacex.html 736, hero Starlink Group 15-21 2026-12-23T20:02:00Z; storico 736/731.
+
+28/12/2026 (giro manuale 23:22) - Bot C: SX-0738 Starlink Group 15-21 (26/12/2026, successo). SX-0737 Starship Flight 16 / Starlink Group 31-03 gia' pubblicata il 22/12. Workbook 738/732 -> sito 737/732.
+- Giro manuale richiesto da Paolo, via libera di paolospacex. Publish autorizzato (regola permanente).
+- All'avvio: fetch + ff-only, gia' aggiornato su 00bdd11. Nessuna divergenza, nessun file sovrapposto. Stash non toccati.
+  Backup pre-giro in 02_backup\pre_run_20261228.
+- genera_sito_rivoluzione.py exit 0; aggiorna_lanci_spacex_sito.py exit 0 (agenda +0/-5/3). Controlli: sito 737/732, ultimo Starlink Group 15-21 (SX-0738);
+  hero .sx-next USSF-494 data-iso 2026-12-30T01:20:00Z; spacex-restyle.css invariato (65373FF6...), classi sx-* identiche al backup.
+- Publish be84700 exit 0 (774 file, creata SX-0738.html) su main e gh-pages (solo ff). Lo script ha segnalato che GitHub Pages non aveva
+  confermato tutti i file entro 10 minuti.
+- Verifica online anti-cache: spacex.html, storico-lanci.html, SX-0737.html, SX-0738.html 200; spacex.html 737, hero USSF-494 2026-12-30T01:20:00Z;
+  storico 737/732. Countdown Flight 16 assente gia' prima del giro: flight16_pending lo nasconde perche' Flight 16 e' volato. Codice non modificato.
