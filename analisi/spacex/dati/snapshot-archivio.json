@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "imported": "2026-12-22",
-  "coverageEnd": "2026-12-21",
+  "imported": "2026-12-28",
+  "coverageEnd": "2026-12-26",
   "wikipedia": {
     "date": "2026-10-10",
     "principalLaunches": 713,
@@ -19,7 +19,7 @@
   "sources": [
     {
       "file": "01_workbook/lanci_spacex.xlsx",
-      "sha256": "c1662f1a43735494184625d0f06f138c346a56e0f7d871b1bcab935cc0831b94"
+      "sha256": "959d5055d43b3573fd592ed1a193279630e999f756be1e64b331506766d03b98"
     },
     {
       "file": "01_workbook/sviluppo_starship.xlsx",
@@ -31,12 +31,12 @@
     },
     {
       "file": "sezioni/storico-lanci.html",
-      "sha256": "3bc92315e67e4246d08fcab3a9cd90157ba27076ab251c9759ba89d98913534e"
+      "sha256": "c52a75c6ea532c891e7e7183b8a5b9f7d0309f0e3158d04cf8057e6593308ddc"
     }
   ],
   "coverage": {
-    "principal": 737,
-    "principalLaunches": 736,
+    "principal": 738,
+    "principalLaunches": 737,
     "prelaunchEvents": 1,
     "starshipOverlap": 3,
     "additional": 28,
@@ -71259,6 +71259,73 @@
         },
         "monographSource": "monografie/starship/voli.json · numero 16"
       }
+    },
+    {
+      "id": "SX-0738",
+      "name": "Starlink Group 15-21",
+      "date": "2026-12-26",
+      "family": "Falcon 9",
+      "launcher": "Falcon 9 bl 5",
+      "scope": "falcon",
+      "originalPhase": "Storico",
+      "class": "Starlink",
+      "pad": "SLC-4E",
+      "padId": "PAD-SLC4E",
+      "orbit": "LEO",
+      "source": "lanci_spacex.xlsx · elenco · riga 767",
+      "sourceRow": 767,
+      "references": [
+        "https://www.spacex.com/launches/sl-15-21",
+        "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/"
+      ],
+      "sourceNote": "https://www.spacex.com/launches/sl-15-21 ; https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
+      "video": "https://www.spacex.com/launches/sl-15-21",
+      "notes": "27 satelliti Starlink. Booster B1095 al 10° volo, atterrato su OCISLY. Successo confermato da Launch Library 2 (Launch Successful).",
+      "issues": [
+        "Esito del carico non documentato separatamente."
+      ],
+      "programFlight": null,
+      "attempt": {
+        "id": "SX-0738:decollo",
+        "missionId": "SX-0738",
+        "status": "decollato",
+        "ordinal": null,
+        "cancelledAttempts": null
+      },
+      "launch": {
+        "id": "SX-0738:lancio",
+        "missionId": "SX-0738",
+        "attemptId": "SX-0738:decollo",
+        "outcome": "successo",
+        "timeUTC": "22:28:02"
+      },
+      "payload": {
+        "outcome": null,
+        "count": null,
+        "description": "Starlink Group 15-21",
+        "source": "lanci_spacex.xlsx · elenco · riga 767"
+      },
+      "flights": [
+        {
+          "id": "SX-0738:booster",
+          "launchId": "SX-0738:lancio",
+          "role": "booster",
+          "serial": "B1095",
+          "serialOriginal": "B1095",
+          "ordinal": 10,
+          "ordinalOriginal": 10,
+          "source": "lanci_spacex.xlsx · elenco · riga 767",
+          "sourceRow": 767,
+          "recovery": {
+            "id": "SX-0738:booster:recupero",
+            "attempt": 1,
+            "landed": 1,
+            "physical": null,
+            "mode": "OCISLY",
+            "notes": "Flag di atterraggio del registro. Recupero fisico e sopravvivenza durante il trasporto non documentati separatamente."
+          }
+        }
+      ]
     }
   ]
 }

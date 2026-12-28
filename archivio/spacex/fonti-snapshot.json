@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-28",
   "sources": [
     {
       "file": "01_workbook/lanci_spacex.xlsx",
-      "sha256": "c1662f1a43735494184625d0f06f138c346a56e0f7d871b1bcab935cc0831b94"
+      "sha256": "959d5055d43b3573fd592ed1a193279630e999f756be1e64b331506766d03b98"
     },
     {
       "file": "01_workbook/sviluppo_starship.xlsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "sezioni/storico-lanci.html",
-      "sha256": "3bc92315e67e4246d08fcab3a9cd90157ba27076ab251c9759ba89d98913534e"
+      "sha256": "c52a75c6ea532c891e7e7183b8a5b9f7d0309f0e3158d04cf8057e6593308ddc"
     }
   ],
   "launches": [
@@ -32148,6 +32148,48 @@
       "esito_orbita": "successo",
       "esito_payload": "successo",
       "numero_payload": 24
+    },
+    {
+      "source_row": 767,
+      "nr": 738,
+      "data": "2026-12-26",
+      "year": 2026,
+      "lanciatore": "Falcon 9 bl 5",
+      "cliente": "Starlink Group 15-21",
+      "stato": "successo",
+      "video": "lancio",
+      "orbita": "LEO",
+      "landing": "OCISLY",
+      "booster": "B1095",
+      "voli": 10,
+      "dove": "SLC-4E",
+      "s.bl 5": 2026,
+      "s.f.h.": null,
+      "tipo_record": "Lancio principale",
+      "data_evento": "2026-12-26",
+      "anno_mese": "2026-12-01",
+      "famiglia_lanciatore": "Falcon 9",
+      "classe_missione": "Starlink",
+      "esito_lancio_num": 1,
+      "tentativo_recupero": 1,
+      "recupero_riuscito": 1,
+      "booster_riutilizzato": 1,
+      "area_lancio": "Vandenberg",
+      "video_url": "https://www.spacex.com/launches/sl-15-21",
+      "id_lancio": "SX-0738",
+      "fase_programma": "Storico",
+      "volo_programma": null,
+      "versione_veicolo": null,
+      "pad_id": "PAD-SLC4E",
+      "ora_utc": "22:28:02",
+      "ship": null,
+      "voli_ship": null,
+      "note_missione": "27 satelliti Starlink. Booster B1095 al 10° volo, atterrato su OCISLY. Successo confermato da Launch Library 2 (Launch Successful).",
+      "fonti_missione": "https://www.spacex.com/launches/sl-15-21 ; https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
+      "esito_definito_num": 1,
+      "esito_orbita": null,
+      "esito_payload": null,
+      "numero_payload": null
     }
   ],
   "recoveries": [
