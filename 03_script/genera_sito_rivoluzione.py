@@ -56,6 +56,15 @@ FLIGHT16_COUNTDOWN = {
         ("SpaceX · lanci", "https://www.spacex.com/launches"),
     ),
 }
+# Starship Flight 17: data indicativa, NON un T-0 annunciato da SpaceX.
+FLIGHT17_COUNTDOWN = {
+    "start": "2027-01-26T23:00:00Z",
+    "end": "2027-01-27T22:59:59Z",
+    "checked": "2026-12-28",
+    "note": ("Starship Flight 17 (Starlink Group 30-1) · primo lancio dalla Florida, LC-39A · "
+             "NET 27 gennaio 2027 secondo la lista FAA/CADENA, data non confermata da SpaceX"),
+}
+
 ROME_TZ = ZoneInfo("Europe/Rome")
 MONTHS_IT = {
     1: "gennaio",
@@ -2158,6 +2167,43 @@ def flight16_countdown(data, style="", *, compact=False):
     </div>'''
 
 
+def flight17_pending(data):
+    # Il countdown sparisce quando Flight 17 / Starlink Group 30-1 risulta registrato come volato.
+    try:
+        completed = int(data["starship"]["metrics"]["voli"])
+        latest = max((int(item.get("volo_programma") or 0) for item in data["starshipOperational"]), default=0)
+        recorded = any(
+            re.search(r"\bflight[\s-]*17\b|\bstarlink[\s-]+group[\s-]*30[-\s]*0?1\b",
+                      str(item.get("cliente") or ""), re.IGNORECASE)
+            for item in data["starshipOperational"]
+        )
+    except (KeyError, TypeError, ValueError):
+        return False
+    return completed < 17 and latest < 17 and not recorded
+
+
+def flight17_countdown(data, style="", *, compact=False):
+    if not flight17_pending(data):
+        return ""
+    cfg = FLIGHT17_COUNTDOWN
+    start = datetime.fromisoformat(cfg["start"].replace("Z", "+00:00"))
+    italy = start.astimezone(ZoneInfo("Europe/Rome"))
+    date_label = f"NET {italy.day} {MONTHS_IT[italy.month]} {italy.year} · data indicativa"
+    style_attr = f' style="{style}"' if style else ""
+    return f'''<div class="flight-window flight17-window" data-launch-window data-window-kind="notice" data-start="{cfg['start']}" data-end="{cfg['end']}" data-checked="{cfg['checked']}" aria-labelledby="flight17-window-title"{style_attr}>
+      <div class="flight-window-heading"><h4 id="flight17-window-title">Starship Flight 17</h4><span class="flight-window-badge">INDICATIVO</span></div>
+      <p class="flight-window-note">{escape(cfg['note'])}</p>
+      <p class="flight-window-state" data-window-state role="status" aria-live="polite">Conto alla rovescia alla prima finestra NOTAM · non al decollo</p>
+      <div class="flight-window-digits" role="timer" aria-label="Tempo rimanente alla data indicativa di Flight 17, non al decollo" aria-live="off">
+        <div><b data-window-part="days">--</b><span>giorni</span></div><div><b data-window-part="hours">--</b><span>ore</span></div><div><b data-window-part="minutes">--</b><span>minuti</span></div><div><b data-window-part="seconds">--</b><span>secondi</span></div>
+      </div>
+      <p class="flight-window-date"><time datetime="2027-01-27">{date_label}</time></p>
+      <p class="flight-window-zones">Il timer conta fino all’inizio del 27 gennaio 2027 (ora italiana), non all’orario del decollo.</p>
+      <p class="flight-window-links">Fonti (verifica {cfg['checked']}): lista FAA/CADENA del 24/12/2026 · NASASpaceflight</p>
+      <noscript><p class="flight-window-note">Per i secondi in tempo reale occorre JavaScript. Data e orario restano consultabili qui sopra.</p></noscript>
+    </div>'''
+
+
 FLIGHT16_HERO_STYLE = "background:rgba(8,12,16,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)"
 COUNTDOWN_ASSETS = ('<link rel="stylesheet" href="../css/countdown-finestra.css?v=20261108-1">'
                     '<script src="../js/countdown-finestra.js?v=20261213-notam-1" defer></script>')
@@ -4158,6 +4204,9 @@ def sx_starship(data):
     brief = f'<div class="sx-flight-brief">{card}</div>' if card else ""
     if flight15_pending(data):
         brief = flight15_window_countdown(data)
+    card17 = flight17_countdown(data, compact=True)
+    if card17:
+        brief += f'<div class="sx-flight-brief">{card17}</div>'
     if flight16_completed(data):
         report = """<a class="sx-report" href="starship.html#flight-16">
           <img alt="Starship di Flight 16 verso il pad di Starbase, prima del lancio. Foto: SpaceX" src="../documenti%20per%20sito/assets_starship_flight16_doppia_cattura/f16-pad2-stacking.jpg" loading="lazy" width="104" height="82">
@@ -4317,7 +4366,7 @@ def render_spacex(data):
     news = render_company_breaking("spacex")
     doors = "\n".join(sx_door(door) for door in SPACEX_DOORS)
     credits = ' · '.join(f'{door["title"]}: {door["credit"]}' for door in SPACEX_DOORS)
-    countdown_assets = COUNTDOWN_ASSETS if (flight15_pending(data) or flight16_pending(data)) else ""
+    countdown_assets = COUNTDOWN_ASSETS if (flight15_pending(data) or flight16_pending(data) or flight17_pending(data)) else ""
     assets = f"""<meta name="theme-color" content="#070e18">
 <meta name="description" content="Prossimi lanci di SpaceX in ora italiana, countdown, notizie, voli di Starship, statistiche e monografie.">
 <link rel="preload" href="../css/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -4810,6 +4859,7 @@ def render_launches_page(data):
     </div>
     {next_block}
     {flight16_countdown(data)}
+    {flight17_countdown(data)}
     {agenda_toolbar_html()}
   </div>
 </section>
@@ -4824,7 +4874,7 @@ def render_launches_page(data):
         body,
         agenda_script(),
         f'<meta name="space-data-version" content="{version}">'
-        + (COUNTDOWN_ASSETS if flight16_pending(data) else ""),
+        + (COUNTDOWN_ASSETS if (flight16_pending(data) or flight17_pending(data)) else ""),
     )
 
 
