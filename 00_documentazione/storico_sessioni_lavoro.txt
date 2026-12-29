@@ -893,3 +893,15 @@ Punti aperti:
 - Verifica online anti-cache: blocco Flight 17 presente in entrambe le pagine, countdown-finestra.js 200; sito 737/732, hero USSF-494;
   spacex-restyle.css invariato (65373FF6...).
 - Anomalia: con data-window-kind notice il JS mostra "Conto alla rovescia alla prima finestra NOTAM · non al decollo", sebbene per Flight 17 non ci sia un NOTAM.
+
+29/12/2026 (giro 12:51) - Bot C: correzione countdown indicativo Starship Flight 17.
+- Il tentativo della notte precedente (29/12 00:01) si era fermato al secondo script perche' The Space Devs aveva esaurito la quota di richieste fino alle 00:54.
+  File ripristinati dal backup, nessun commit.
+- Fetch + ff-only, gia' su 11503cb. Backup in 02_backup\pre_f17fix_20261229. Stash non toccati.
+- 03_script/genera_sito_rivoluzione.py: modificate due righe in flight17_countdown. data-window-kind da "notice" a "default";
+  testo statico "Conto alla rovescia all'apertura · data indicativa, non al decollo". JS, Flight 16 e restyling invariati.
+- genera_sito_rivoluzione.py exit 0; aggiorna_lanci_spacex_sito.py exit 0 (agenda +0/-0/1).
+- Publish fa897ec (772 file, soprattutto aggiornamento della data dal 28 al 29/12) su main e gh-pages (solo ff).
+  Exit code di --publish non osservato: il PC e' andato offline durante l'attesa di GitHub Pages; publish_exit.txt non presente.
+- Verifica online anti-cache: spacex.html e lanci-imminenti.html 200, blocco Flight 17 con data-window-kind default e senza NOTAM;
+  sito 737/732, hero USSF-494 2026-12-30T01:20:00Z.
