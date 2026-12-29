@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "imported": "2026-12-28",
+  "imported": "2026-12-29",
   "coverageEnd": "2026-12-26",
   "wikipedia": {
     "date": "2026-10-10",
@@ -31,7 +31,7 @@
     },
     {
       "file": "sezioni/storico-lanci.html",
-      "sha256": "c52a75c6ea532c891e7e7183b8a5b9f7d0309f0e3158d04cf8057e6593308ddc"
+      "sha256": "6fe0002cb541e5522b4bf22defdd7dc4a42d06c0ab26db49f668eb7f280e4e8b"
     }
   ],
   "coverage": {

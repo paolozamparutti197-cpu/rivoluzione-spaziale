@@ -2190,10 +2190,10 @@ def flight17_countdown(data, style="", *, compact=False):
     italy = start.astimezone(ZoneInfo("Europe/Rome"))
     date_label = f"NET {italy.day} {MONTHS_IT[italy.month]} {italy.year} · data indicativa"
     style_attr = f' style="{style}"' if style else ""
-    return f'''<div class="flight-window flight17-window" data-launch-window data-window-kind="notice" data-start="{cfg['start']}" data-end="{cfg['end']}" data-checked="{cfg['checked']}" aria-labelledby="flight17-window-title"{style_attr}>
+    return f'''<div class="flight-window flight17-window" data-launch-window data-window-kind="default" data-start="{cfg['start']}" data-end="{cfg['end']}" data-checked="{cfg['checked']}" aria-labelledby="flight17-window-title"{style_attr}>
       <div class="flight-window-heading"><h4 id="flight17-window-title">Starship Flight 17</h4><span class="flight-window-badge">INDICATIVO</span></div>
       <p class="flight-window-note">{escape(cfg['note'])}</p>
-      <p class="flight-window-state" data-window-state role="status" aria-live="polite">Conto alla rovescia alla prima finestra NOTAM · non al decollo</p>
+      <p class="flight-window-state" data-window-state role="status" aria-live="polite">Conto alla rovescia all’apertura · data indicativa, non al decollo</p>
       <div class="flight-window-digits" role="timer" aria-label="Tempo rimanente alla data indicativa di Flight 17, non al decollo" aria-live="off">
         <div><b data-window-part="days">--</b><span>giorni</span></div><div><b data-window-part="hours">--</b><span>ore</span></div><div><b data-window-part="minutes">--</b><span>minuti</span></div><div><b data-window-part="seconds">--</b><span>secondi</span></div>
       </div>
