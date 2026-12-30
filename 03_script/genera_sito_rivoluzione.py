@@ -206,6 +206,19 @@ NAV_UTILITY_SECTIONS = [
 # breaking=True + company: mostra anche come Breaking news sulla pagina compagnia (mai in home).
 SITE_NEWS = [
     {
+        "date": "2026-12-30",
+        "date_label": "30 dicembre 2026",
+        "tag": "SpaceX · Lunarlink",
+        "title": "Lunarlink: SpaceX chiede alla FCC 605 satelliti per portare internet e GPS sulla Luna",
+        "summary": "SpaceX presenta Lunarlink, una rete basata sulla tecnologia Starlink con fino a 288 satelliti in orbita lunare e 317 nello spazio cislunare: internet, navigazione e immagini per gli equipaggi di Starship e le future città sulla Luna. La domanda alla FCC, datata 28 dicembre, attende l'esame; non ci sono ancora date né velocità.",
+        "href": "../documenti%20per%20sito/spacex_lunarlink_luna.html",
+        "image": "../documenti%20per%20sito/assets_lunarlink/lnk-satellite-luna-spacex.jpg",
+        "image_alt": "Render SpaceX di un satellite Lunarlink in orbita attorno alla Luna, con collegamenti verso la Terra",
+        "badge": "Breaking",
+        "breaking": True,
+        "company": "spacex",
+    },
+    {
         "date": "2026-12-22",
         "date_label": "22 dicembre 2026",
         "tag": "Starship",
@@ -214,8 +227,8 @@ SITE_NEWS = [
         "href": "../documenti%20per%20sito/spacex_starship_flight16_recupero_completo.html",
         "image": "../documenti%20per%20sito/assets_starship_flight16_doppia_cattura/f16-pad2-stacking.jpg",
         "image_alt": "Starship di Flight 16 durante lo spostamento verso il pad di Starbase, prima del lancio.",
-        "badge": "Breaking",
-        "breaking": True,
+        "badge": "Dossier archiviato",
+        "breaking": False,
         "company": "spacex",
     },
     {
