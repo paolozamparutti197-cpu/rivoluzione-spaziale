@@ -206,6 +206,19 @@ NAV_UTILITY_SECTIONS = [
 # breaking=True + company: mostra anche come Breaking news sulla pagina compagnia (mai in home).
 SITE_NEWS = [
     {
+        "date": "2026-12-31",
+        "date_label": "31 dicembre 2026",
+        "tag": "SpaceX · Intelligenza artificiale",
+        "title": "SpaceX, Claude e Grok: l’inchiesta del New York Times e la replica di Musk",
+        "summary": "Il New York Times scrive che gli ingegneri di SpaceX hanno usato per oltre un anno i modelli Claude di Anthropic per addestrare Grok. Musk replica che è stato lui a tagliare l’accesso per una disputa sui dati e annuncia Grok 5 in beta. Il titolo SPCX chiude a 151 dollari, in calo del 2,27%.",
+        "href": "../documenti%20per%20sito/spacex_anthropic_claude_grok.html",
+        "image": "../documenti%20per%20sito/assets_anthropic_grok/ag-musk-2025.jpg",
+        "image_alt": "Elon Musk, amministratore delegato di SpaceX, fotografato nel febbraio 2025",
+        "badge": "Breaking",
+        "breaking": True,
+        "company": "spacex",
+    },
+    {
         "date": "2026-12-30",
         "date_label": "30 dicembre 2026",
         "tag": "SpaceX · Lunarlink",
@@ -214,8 +227,8 @@ SITE_NEWS = [
         "href": "../documenti%20per%20sito/spacex_lunarlink_luna.html",
         "image": "../documenti%20per%20sito/assets_lunarlink/lnk-satellite-luna-spacex.jpg",
         "image_alt": "Render SpaceX di un satellite Lunarlink in orbita attorno alla Luna, con collegamenti verso la Terra",
-        "badge": "Breaking",
-        "breaking": True,
+        "badge": "Dossier archiviato",
+        "breaking": False,
         "company": "spacex",
     },
     {
