@@ -206,6 +206,19 @@ NAV_UTILITY_SECTIONS = [
 # breaking=True + company: mostra anche come Breaking news sulla pagina compagnia (mai in home).
 SITE_NEWS = [
     {
+        "date": "2027-01-01",
+        "date_label": "1 gennaio 2027",
+        "tag": "SpaceX · Intelligenza artificiale",
+        "title": "SpaceX lancia Grok 5: la sfida ai modelli di OpenAI, Google e Anthropic",
+        "summary": "SpaceX Super Intelligence apre la beta di Grok 5: 60 punti sull’indice di Artificial Analysis, primo posto sui test di ingegneria di SpaceX e Tesla, prezzi API di 2 e 6 dollari per milione di token, scontati del 50% durante la prova. Musk: «There is now a clear path to #1».",
+        "href": "../documenti%20per%20sito/spacex_grok5_beta.html",
+        "image": "../documenti%20per%20sito/assets_grok5/g5-scena-3d.jpg",
+        "image_alt": "Lombard Street a San Francisco ricostruita da Grok 5 in un videogioco di guida",
+        "badge": "Breaking",
+        "breaking": True,
+        "company": "spacex",
+    },
+    {
         "date": "2026-12-31",
         "date_label": "31 dicembre 2026",
         "tag": "SpaceX · Intelligenza artificiale",
@@ -214,8 +227,8 @@ SITE_NEWS = [
         "href": "../documenti%20per%20sito/spacex_anthropic_claude_grok.html",
         "image": "../documenti%20per%20sito/assets_anthropic_grok/ag-musk-2025.jpg",
         "image_alt": "Elon Musk, amministratore delegato di SpaceX, fotografato nel febbraio 2025",
-        "badge": "Breaking",
-        "breaking": True,
+        "badge": "Dossier archiviato",
+        "breaking": False,
         "company": "spacex",
     },
     {
